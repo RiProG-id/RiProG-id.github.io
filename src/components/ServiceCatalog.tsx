@@ -1,0 +1,229 @@
+import React, { useState } from 'react';
+import {
+  Check,
+  Cpu,
+  HardDriveDownload,
+  Layers,
+  PackageCheck,
+  Plus,
+  Wrench,
+  ArrowRight,
+} from 'lucide-react';
+import { SERVICE_CATEGORIES, SERVICES } from '../data/services';
+import { PriceCalculationResult, ServiceCategoryId } from '../types';
+
+interface ServiceCatalogProps {
+  selectedServiceIds: string[];
+  onToggleService: (serviceId: string) => void;
+  onProceedToRequest: () => void;
+  priceCalc: PriceCalculationResult;
+}
+
+const CATEGORY_ICON_MAP: Record<ServiceCategoryId, React.ElementType> = {
+  'root-modification': Cpu,
+  'ubl-flashing': HardDriveDownload,
+  'custom-rom': Layers,
+  troubleshooting: Wrench,
+  bundling: PackageCheck,
+};
+
+export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
+  selectedServiceIds,
+  onToggleService,
+  onProceedToRequest,
+  priceCalc,
+}) => {
+  const [activeCategory, setActiveCategory] = useState<'all' | ServiceCategoryId>('all');
+
+  const visibleServices =
+    activeCategory === 'all'
+      ? SERVICES
+      : SERVICES.filter((service) => service.categoryId === activeCategory);
+
+  const activeCategoryMeta =
+    activeCategory === 'all'
+      ? null
+      : SERVICE_CATEGORIES.find((cat) => cat.id === activeCategory) ?? null;
+
+  return (
+    <section
+      id="services"
+      className="relative border-b border-slate-800/60 bg-[#080B12] py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-2.5">
+              Service Catalog
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-white">
+              Pilih Layanan Sesuai Kebutuhan Perangkat
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
+              Pilih satu atau beberapa layanan untuk otomatis masuk ke formulir
+              pemesanan dan estimasi biaya real-time.
+            </p>
+          </div>
+
+          {selectedServiceIds.length > 0 && (
+            <button
+              type="button"
+              onClick={onProceedToRequest}
+              className="inline-flex h-11 items-center justify-center gap-2 self-start md:self-auto rounded-lg bg-[#2583FF] px-5 text-sm font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#3B93FF] transition-colors tabular-nums"
+            >
+              <span>
+                Lanjut Request ({selectedServiceIds.length} · {priceCalc.totalLabel})
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Interactive Category Filter Bar */}
+        <div
+          role="tablist"
+          aria-label="Filter kategori layanan"
+          className="mb-8 flex items-center gap-1.5 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"
+        >
+          <button
+            role="tab"
+            type="button"
+            aria-selected={activeCategory === 'all'}
+            onClick={() => setActiveCategory('all')}
+            className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+              activeCategory === 'all'
+                ? 'bg-[#2583FF] text-white'
+                : 'bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white'
+            }`}
+          >
+            All Services ({SERVICES.length})
+          </button>
+
+          {SERVICE_CATEGORIES.map((category) => {
+            const count = SERVICES.filter((s) => s.categoryId === category.id).length;
+            const isActive = activeCategory === category.id;
+            return (
+              <button
+                key={category.id}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(category.id)}
+                className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  isActive
+                    ? 'bg-[#2583FF] text-white'
+                    : 'bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white'
+                }`}
+              >
+                {category.shortLabel} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        {activeCategoryMeta && (
+          <p className="mb-6 text-sm text-slate-400">
+            <span className="font-semibold text-slate-200">
+              {activeCategoryMeta.label}:
+            </span>{' '}
+            {activeCategoryMeta.description}
+          </p>
+        )}
+
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {visibleServices.map((service) => {
+            const isSelected = selectedServiceIds.includes(service.id);
+            const category = SERVICE_CATEGORIES.find(
+              (c) => c.id === service.categoryId
+            );
+            const CategoryIcon = CATEGORY_ICON_MAP[service.categoryId];
+
+            return (
+              <article
+                key={service.id}
+                className={`group flex flex-col justify-between rounded-xl p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 ${
+                  isSelected
+                    ? 'bg-[#121E33] border border-[#2583FF]'
+                    : 'bg-[#111827] border border-slate-800/80 hover:border-[#2583FF]/45'
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <span className="text-xs text-slate-400 flex items-center gap-2">
+                      <CategoryIcon
+                        className={`h-4 w-4 shrink-0 ${
+                          isSelected ? 'text-[#00D4FF]' : 'text-[#2583FF]'
+                        }`}
+                      />
+                      <span>{category?.label}</span>
+                    </span>
+
+                    <span
+                      className={`font-mono text-sm font-semibold tabular-nums whitespace-nowrap shrink-0 ${
+                        service.priceType === 'free'
+                          ? 'text-[#00D4FF]'
+                          : service.priceType === 'quotation'
+                            ? 'text-slate-200'
+                            : 'text-white'
+                      }`}
+                    >
+                      {service.priceLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base sm:text-[17px] font-semibold text-white tracking-tight">
+                    {service.name}
+                  </h3>
+
+                  {service.includes && (
+                    <p className="mt-1.5 font-mono text-xs text-[#00D4FF]">
+                      {service.includes}
+                    </p>
+                  )}
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                  <span className="text-xs text-slate-500">
+                    {service.priceType === 'fixed' && 'Harga tetap'}
+                    {service.priceType === 'starting' && 'Estimasi awal'}
+                    {service.priceType === 'free' && 'Tanpa biaya'}
+                    {service.priceType === 'quotation' && 'Konfirmasi admin'}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => onToggleService(service.id)}
+                    aria-pressed={isSelected}
+                    className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                      isSelected
+                        ? 'bg-[#2583FF] text-white hover:bg-[#3B93FF]'
+                        : 'border border-slate-700 bg-[#0B111E] text-slate-100 hover:border-[#2583FF] hover:text-white'
+                    }`}
+                  >
+                    {isSelected ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        Selected
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-3.5 w-3.5" />
+                        Select Service
+                      </>
+                    )}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
