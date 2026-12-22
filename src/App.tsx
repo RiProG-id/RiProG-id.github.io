@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { OrderFormData } from './types';
 import { calculatePrice, INITIAL_FORM_DATA } from './utils/orderUtils';
+import { useLanguage } from './i18n/LanguageContext';
 
 interface ToastState {
   message: string;
@@ -19,6 +20,7 @@ interface ToastState {
 }
 
 export function App() {
+  const { t } = useLanguage();
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
   const [formData, setFormData] = useState<OrderFormData>(INITIAL_FORM_DATA);
   const [currentStep, setCurrentStep] = useState<number>(1);
@@ -26,8 +28,8 @@ export function App() {
   const [toast, setToast] = useState<ToastState | null>(null);
 
   const calculation = useMemo(
-    () => calculatePrice(selectedServiceIds),
-    [selectedServiceIds]
+    () => calculatePrice(selectedServiceIds, t),
+    [selectedServiceIds, t]
   );
 
   useEffect(() => {
@@ -175,7 +177,7 @@ export function App() {
           </p>
           <button
             type="button"
-            aria-label="Tutup notifikasi"
+            aria-label={t.toast.closeAria}
             onClick={() => setToast(null)}
             className="text-slate-400 hover:text-white cursor-pointer shrink-0"
           >

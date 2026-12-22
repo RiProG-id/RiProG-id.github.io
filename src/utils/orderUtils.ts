@@ -1,4 +1,6 @@
 import { CONTACT, SERVICES } from '../data/services';
+import { formatTemplate } from '../i18n/translations';
+import type { TranslationDictionary } from '../i18n/types';
 import { OrderFormData, PriceCalculationResult, ServiceItem } from '../types';
 
 export function formatIDR(amount: number): string {
@@ -9,7 +11,38 @@ export function getServiceById(id: string): ServiceItem | undefined {
   return SERVICES.find((item) => item.id === id);
 }
 
-export function calculatePrice(selectedIds: string[]): PriceCalculationResult {
+export function getLocalizedServiceEntry(
+  service: ServiceItem,
+  t: TranslationDictionary
+): { name: string; description: string; includes?: string } {
+  const entry = t.catalog.services[service.id];
+  if (!entry) {
+    return {
+      name: service.name,
+      description: service.description,
+      includes: service.includes,
+    };
+  }
+  return {
+    name: entry.name,
+    description: entry.description,
+    includes: entry.includes ?? service.includes,
+  };
+}
+
+export function getLocalizedServicePriceLabel(
+  service: ServiceItem,
+  t: TranslationDictionary
+): string {
+  if (service.priceType === 'free') return t.catalog.freeLabel;
+  if (service.priceType === 'quotation') return t.catalog.quotationLabel;
+  return service.priceLabel;
+}
+
+export function calculatePrice(
+  selectedIds: string[],
+  t: TranslationDictionary
+): PriceCalculationResult {
   const selectedServices = selectedIds
     .map((id) => getServiceById(id))
     .filter((item): item is ServiceItem => Boolean(item));
@@ -37,26 +70,26 @@ export function calculatePrice(selectedIds: string[]): PriceCalculationResult {
   const requiresAdminConfirmation = hasStartingPrice || hasQuotation;
 
   let totalLabel = 'Rp0';
-  let statusLabel = 'Belum ada layanan dipilih';
+  let statusLabel = t.priceCalc.status.empty;
 
   if (selectedServices.length === 0) {
     totalLabel = 'Rp0';
-    statusLabel = 'Belum ada layanan dipilih';
+    statusLabel = t.priceCalc.status.empty;
   } else if (hasFreeOnly) {
-    totalLabel = 'GRATIS';
-    statusLabel = 'Diagnosis awal tanpa biaya';
+    totalLabel = t.catalog.freeLabel;
+    statusLabel = t.priceCalc.status.free;
   } else if (hasQuotation && numericTotal === 0) {
-    totalLabel = 'Perlu Konfirmasi';
-    statusLabel = 'By Quotation — harga final dikonfirmasi admin';
+    totalLabel = t.priceCalc.totalQuotation;
+    statusLabel = t.priceCalc.status.quotationOnly;
   } else if (hasQuotation && numericTotal > 0) {
     totalLabel = `${formatIDR(numericTotal)}+`;
-    statusLabel = 'Estimasi awal + layanan By Quotation (konfirmasi admin)';
+    statusLabel = t.priceCalc.status.quotationMixed;
   } else if (hasStartingPrice) {
     totalLabel = `${formatIDR(numericTotal)}+`;
-    statusLabel = 'Estimasi awal — harga final dikonfirmasi admin';
+    statusLabel = t.priceCalc.status.starting;
   } else {
     totalLabel = formatIDR(numericTotal);
-    statusLabel = 'Estimasi harga tetap (menunggu konfirmasi perangkat)';
+    statusLabel = t.priceCalc.status.fixed;
   }
 
   return {
@@ -73,29 +106,52 @@ export function calculatePrice(selectedIds: string[]): PriceCalculationResult {
 
 export function buildOrderMessage(
   formData: OrderFormData,
-  calc: PriceCalculationResult
+  calc: PriceCalculationResult,
+  t: TranslationDictionary
 ): string {
+  const m = t.message;
+  const s3 = t.form.step3;
+
+  const brandDisplay =
+    formData.brand === 'Others'
+      ? t.form.step1.othersBrand
+      : formData.brand || '-';
+
   const deviceLines = [
-    `Brand: ${formData.brand || '-'}`,
-    `Model: ${formData.model.trim() || '-'}`,
-    ...(formData.codename.trim() ? [`Codename: ${formData.codename.trim()}`] : []),
-    `Android Version: ${formData.androidVersion.trim() || '-'}`,
-    `Current ROM: ${formData.currentRom.trim() || '-'}`,
-    ...(formData.chipset.trim() ? [`Chipset: ${formData.chipset.trim()}`] : []),
+    `${m.brand}: ${brandDisplay}`,
+    `${m.model}: ${formData.model.trim() || '-'}`,
+    ...(formData.codename.trim()
+      ? [`${m.codename}: ${formData.codename.trim()}`]
+      : []),
+    `${m.androidVersion}: ${formData.androidVersion.trim() || '-'}`,
+    `${m.currentRom}: ${formData.currentRom.trim() || '-'}`,
+    ...(formData.chipset.trim()
+      ? [`${m.chipset}: ${formData.chipset.trim()}`]
+      : []),
   ];
 
   const serviceLines =
     calc.selectedServices.length > 0
-      ? calc.selectedServices.map((s) => `- ${s.name}: ${s.priceLabel}`)
-      : ['- Belum ada layanan dipilih'];
+      ? calc.selectedServices.map((s) => {
+          const localized = getLocalizedServiceEntry(s, t);
+          const priceLabel = getLocalizedServicePriceLabel(s, t);
+          return `- ${localized.name}: ${priceLabel}`;
+        })
+      : [m.noService];
+
+  const conditionDisplay =
+    s3.conditions[formData.condition] ?? formData.condition;
+  const methodDisplay =
+    t.form.step4.methods[formData.serviceMethod]?.title ??
+    formData.serviceMethod;
 
   const conditionLines = [
-    `Status: ${formData.condition}`,
-    `Masuk Homescreen: ${formData.canEnterHomescreen}`,
-    `Masuk Recovery: ${formData.canEnterRecovery}`,
-    `Masuk Fastboot: ${formData.canEnterFastboot}`,
-    `Bootloader: ${formData.bootloaderStatus}`,
-    `Root Status: ${formData.rootStatus}`,
+    `${m.status}: ${conditionDisplay}`,
+    `${m.homescreen}: ${s3.triOptions[formData.canEnterHomescreen]}`,
+    `${m.recovery}: ${s3.triOptions[formData.canEnterRecovery]}`,
+    `${m.fastboot}: ${s3.triOptions[formData.canEnterFastboot]}`,
+    `${m.bootloader}: ${s3.bootloaderOptions[formData.bootloaderStatus]}`,
+    `${m.rootStatus}: ${s3.rootOptions[formData.rootStatus]}`,
   ];
 
   const problemDetails: string[] = [];
@@ -103,69 +159,73 @@ export function buildOrderMessage(
     problemDetails.push(formData.issueSummary.trim());
   }
   if (formData.sinceWhen.trim()) {
-    problemDetails.push(`Sejak kapan: ${formData.sinceWhen.trim()}`);
+    problemDetails.push(`${m.sinceWhen}: ${formData.sinceWhen.trim()}`);
   }
   if (formData.alreadyTried.trim()) {
-    problemDetails.push(`Yang sudah dicoba: ${formData.alreadyTried.trim()}`);
+    problemDetails.push(`${m.alreadyTried}: ${formData.alreadyTried.trim()}`);
   }
   if (formData.detailedDescription.trim()) {
-    problemDetails.push(`Detail tambahan: ${formData.detailedDescription.trim()}`);
+    problemDetails.push(
+      `${m.additionalDetails}: ${formData.detailedDescription.trim()}`
+    );
   }
   if (problemDetails.length === 0) {
     problemDetails.push('-');
   }
 
   const customerLines = [
-    `Name: ${formData.customerName.trim() || 'Customer'}`,
-    `WhatsApp: ${formData.whatsapp.trim() || '-'}`,
-    `Telegram: ${formData.telegram.trim() || '-'}`,
+    `${m.name}: ${formData.customerName.trim() || m.customerFallback}`,
+    `${m.whatsapp}: ${formData.whatsapp.trim() || '-'}`,
+    `${m.telegram}: ${formData.telegram.trim() || '-'}`,
     ...(formData.preferredSchedule.trim()
-      ? [`Schedule: ${formData.preferredSchedule.trim()}`]
+      ? [`${m.schedule}: ${formData.preferredSchedule.trim()}`]
       : []),
     ...(formData.additionalNotes.trim()
-      ? [`Notes: ${formData.additionalNotes.trim()}`]
+      ? [`${m.notes}: ${formData.additionalNotes.trim()}`]
       : []),
     ...(formData.attachedPhotos.length > 0
       ? [
-          `Lampiran Foto: ${formData.attachedPhotos.length} file dipilih (akan dikirim manual di chat)`,
+          `${m.photoAttachments}: ${formatTemplate(m.photoAttachmentsValue, {
+            count: formData.attachedPhotos.length,
+          })}`,
         ]
       : []),
   ];
 
-  const priceLines = [`Estimated Total: ${calc.totalLabel}`];
+  const priceLines = [`${m.estimatedTotal}: ${calc.totalLabel}`];
   if (calc.requiresAdminConfirmation) {
-    priceLines.push(`Price Status: ${calc.statusLabel}`);
+    priceLines.push(`${m.priceStatus}: ${calc.statusLabel}`);
   }
 
   return [
-    'Halo HK-Z Lab!',
+    m.greeting,
     '',
-    'Saya ingin melakukan request layanan Android.',
+    m.intro,
     '',
-    '[ DEVICE INFORMATION ]',
+    m.deviceHeader,
     ...deviceLines,
     '',
-    '[ SERVICE REQUEST ]',
+    m.serviceHeader,
     ...serviceLines,
     '',
-    '[ DEVICE CONDITION ]',
+    m.conditionHeader,
     ...conditionLines,
     '',
-    '[ PROBLEM DESCRIPTION ]',
+    m.problemHeader,
     ...problemDetails,
     '',
-    '[ PREFERRED METHOD ]',
-    formData.serviceMethod,
+    m.methodHeader,
+    methodDisplay,
     '',
-    '[ CUSTOMER INFORMATION ]',
+    m.customerHeader,
     ...customerLines,
     '',
-    '[ PRICE ESTIMATION ]',
+    m.priceHeader,
     ...priceLines,
     '',
-    'Saya ingin konsultasi dan melakukan pengerjaan melalui HK-Z Lab.',
+    m.closing,
     '',
-    'Terima kasih!',
+    m.thanks,
   ].join('\n');
 }
 

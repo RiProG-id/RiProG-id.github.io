@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/services';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const FAQ: React.FC = () => {
+  const { t } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleItem = (index: number) => {
@@ -17,25 +18,24 @@ export const FAQ: React.FC = () => {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 sm:mb-12">
           <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-2.5">
-            Frequently Asked Questions
+            {t.faq.kicker}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-white">
-            Pertanyaan yang Sering Diajukan
+            {t.faq.heading}
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
-            Informasi penting mengenai kompatibilitas perangkat, risiko teknis,
-            dan alur pengerjaan remote di HK-Z LAB.
+            {t.faq.description}
           </p>
         </div>
 
         <div className="divide-y divide-slate-800/80 border-y border-slate-800/80">
-          {FAQ_ITEMS.map((item, index) => {
+          {t.faq.items.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
             const buttonId = `faq-btn-${index}`;
 
             return (
-              <div key={item.question}>
+              <div key={index}>
                 <button
                   id={buttonId}
                   type="button"

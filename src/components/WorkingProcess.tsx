@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { WORKING_PROCESS_STEPS } from '../data/services';
+import { formatTemplate, useLanguage } from '../i18n/LanguageContext';
 
 export const WorkingProcess: React.FC = () => {
+  const { t } = useLanguage();
   const [activeStep, setActiveStep] = useState<number>(1);
-  const current =
-    WORKING_PROCESS_STEPS.find((item) => item.step === activeStep) ??
-    WORKING_PROCESS_STEPS[0];
+  const steps = t.process.steps;
+  const current = steps.find((item) => item.step === activeStep) ?? steps[0];
 
   return (
     <section
@@ -15,20 +15,19 @@ export const WorkingProcess: React.FC = () => {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10 sm:mb-12">
           <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-2.5">
-            Working Process
+            {t.process.kicker}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-white">
-            Alur Pengerjaan Remote yang Terstruktur
+            {t.process.heading}
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
-            Klik setiap tahapan untuk melihat rincian proses dari pengajuan
-            hingga verifikasi akhir perangkat Anda.
+            {t.process.description}
           </p>
         </div>
 
         {/* Interactive Timeline Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {WORKING_PROCESS_STEPS.map((item) => {
+          {steps.map((item) => {
             const isActive = item.step === activeStep;
             return (
               <button
@@ -48,7 +47,7 @@ export const WorkingProcess: React.FC = () => {
                       isActive ? 'text-[#00D4FF]' : 'text-slate-500'
                     }`}
                   >
-                    Step {item.number}
+                    {formatTemplate(t.process.stepPrefix, { num: item.number })}
                   </span>
                   <span
                     className={`h-2 w-2 rounded-full transition-colors ${
@@ -72,14 +71,17 @@ export const WorkingProcess: React.FC = () => {
         <div className="mt-6 rounded-xl border border-slate-800/80 bg-[#111827] px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-mono text-xs text-[#00D4FF] mb-1">
-              Tahap {current.number} · {current.title}
+              {formatTemplate(t.process.detailPrefix, {
+                num: current.number,
+                title: current.title,
+              })}
             </p>
             <p className="text-sm text-slate-200 leading-relaxed">
               {current.detail}
             </p>
           </div>
           <span className="font-mono text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">
-            {current.step} / {WORKING_PROCESS_STEPS.length}
+            {current.step} / {steps.length}
           </span>
         </div>
       </div>

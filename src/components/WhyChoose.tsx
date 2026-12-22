@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { MonitorSmartphone } from 'lucide-react';
-import { BENCH_IMAGE_PATH, WHY_CHOOSE_ITEMS } from '../data/services';
+import { BENCH_IMAGE_PATH } from '../data/services';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const WhyChoose: React.FC = () => {
+  const { t } = useLanguage();
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
@@ -16,15 +18,13 @@ export const WhyChoose: React.FC = () => {
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
               <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-2.5">
-                Why Choose HK-Z LAB
+                {t.whyChoose.kicker}
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Pendekatan Laboratorium untuk Modifikasi Android Anda
+                {t.whyChoose.heading}
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
-                Setiap perangkat ditangani secara terukur dengan pemeriksaan
-                awal, estimasi terbuka, dan eksekusi remote yang dapat Anda
-                pantau langsung.
+                {t.whyChoose.description}
               </p>
             </div>
 
@@ -32,7 +32,7 @@ export const WhyChoose: React.FC = () => {
               {!imageFailed ? (
                 <img
                   src={BENCH_IMAGE_PATH}
-                  alt="Remote Android modification workstation with dark laptop and connected smartphone"
+                  alt={t.whyChoose.imageAlt}
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
                   className="h-full w-full object-cover"
@@ -41,13 +41,13 @@ export const WhyChoose: React.FC = () => {
                 <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#0D1320] to-[#111827] p-6 text-center">
                   <MonitorSmartphone className="h-9 w-9 text-[#2583FF]/80" />
                   <span className="text-xs text-slate-400">
-                    AnyDesk &amp; RustDesk Remote Session
+                    {t.whyChoose.imageFallback}
                   </span>
                 </div>
               )}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080B12]/85 to-transparent p-4">
                 <p className="font-mono text-[11px] text-slate-300">
-                  Direct Remote Session · Transparent Workflow
+                  {t.whyChoose.caption}
                 </p>
               </div>
             </div>
@@ -56,7 +56,7 @@ export const WhyChoose: React.FC = () => {
           {/* Right: Editorial numbered list separated by hairlines */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             <ul className="divide-y divide-slate-800/80 border-y border-slate-800/80">
-              {WHY_CHOOSE_ITEMS.map((item) => (
+              {t.whyChoose.items.map((item) => (
                 <li
                   key={item.number}
                   className="py-5 sm:py-6 flex items-start gap-5 sm:gap-7 group"

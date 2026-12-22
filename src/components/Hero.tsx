@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Cpu } from 'lucide-react';
 import { HERO_IMAGE_PATH } from '../data/services';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface HeroProps {
   onExploreServices: () => void;
@@ -11,6 +12,7 @@ export const Hero: React.FC<HeroProps> = ({
   onExploreServices,
   onRequestService,
 }) => {
+  const { t } = useLanguage();
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
@@ -29,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="lg:col-span-6 flex flex-col justify-between gap-8">
             <div>
               <p className="font-mono text-xs tracking-[0.18em] text-[#00D4FF] mb-4">
-                HK-Z LAB · Android Modification &amp; Repair
+                {t.hero.kicker}
               </p>
 
               <h1
@@ -39,17 +41,15 @@ export const Hero: React.FC<HeroProps> = ({
                   textWrap: 'balance',
                 }}
               >
-                Unlock Your Android&apos;s Full Potential.
+                {t.hero.headline}
               </h1>
 
               <p className="mt-5 text-lg font-medium text-slate-200 tracking-wide">
-                Modify. Optimize. Restore.
+                {t.hero.tagline}
               </p>
 
               <p className="mt-3 max-w-xl text-[15px] sm:text-base leading-relaxed text-slate-400">
-                Advanced Android Solutions. Professional Remote Service untuk Root,
-                Unlock Bootloader, Flashing Firmware, Custom ROM, dan pemulihan
-                software melalui AnyDesk atau RustDesk.
+                {t.hero.description}
               </p>
 
               {/* Action buttons */}
@@ -59,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({
                   onClick={onRequestService}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#2583FF] px-6 text-sm font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#3B93FF] active:scale-[0.98] transition-all"
                 >
-                  Request Service
+                  {t.hero.requestCta}
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
@@ -67,22 +67,22 @@ export const Hero: React.FC<HeroProps> = ({
                   onClick={onExploreServices}
                   className="inline-flex h-12 items-center justify-center rounded-lg border border-slate-700/90 bg-[#111827]/70 px-6 text-sm font-semibold text-slate-100 whitespace-nowrap shrink-0 cursor-pointer hover:border-[#2583FF]/60 hover:bg-[#111827] transition-all"
                 >
-                  Explore Services
+                  {t.hero.exploreCta}
                 </button>
               </div>
             </div>
 
             {/* Clean unboxed metadata strip (no pills, no pulsing dots) */}
             <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-[13px] text-slate-300">
-              <span>Remote Service Available</span>
+              <span>{t.hero.meta1}</span>
               <span className="text-slate-600" aria-hidden="true">
                 ·
               </span>
-              <span>Free Initial Diagnosis</span>
+              <span>{t.hero.meta2}</span>
               <span className="text-slate-600" aria-hidden="true">
                 ·
               </span>
-              <span>Professional Assistance</span>
+              <span>{t.hero.meta3}</span>
             </div>
           </div>
 
@@ -92,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({
               {!imageFailed ? (
                 <img
                   src={HERO_IMAGE_PATH}
-                  alt="Macro studio view of a modern Android smartphone motherboard and precision tools at HK-Z LAB"
+                  alt={t.hero.imageAlt}
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
                   className="h-full w-full object-cover aspect-[4/3] lg:aspect-auto"
@@ -101,7 +101,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="flex h-full w-full aspect-[4/3] lg:aspect-auto flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0D1320] via-[#111827] to-[#080B12] p-8 text-center">
                   <Cpu className="h-12 w-12 text-[#2583FF]/80" />
                   <p className="font-mono text-xs text-slate-400">
-                    HK-Z LAB Hardware &amp; Software Diagnostics
+                    {t.hero.imageFallback}
                   </p>
                 </div>
               )}
@@ -110,10 +110,10 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080B12]/90 via-[#080B12]/45 to-transparent p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
                   <span className="font-mono text-[#00D4FF]">
-                    AnyDesk · RustDesk
+                    {t.hero.captionLeft}
                   </span>
                   <span className="text-slate-300">
-                    Remote Software Laboratory
+                    {t.hero.captionRight}
                   </span>
                 </div>
               </div>

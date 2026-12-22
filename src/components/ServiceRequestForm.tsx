@@ -18,6 +18,7 @@ import {
   SERVICE_METHODS,
   SERVICES,
 } from '../data/services';
+import { formatTemplate, useLanguage } from '../i18n/LanguageContext';
 import {
   AttachedPhoto,
   OrderFormData,
@@ -27,12 +28,16 @@ import {
   buildOrderMessage,
   buildWhatsAppUrl,
   copyTextToClipboard,
+  getLocalizedServiceEntry,
+  getLocalizedServicePriceLabel,
   validateWhatsAppNumber,
 } from '../utils/orderUtils';
-import { DeviceInformation } from './DeviceInformation';
+import { DeviceErrorKey, DeviceInformation } from './DeviceInformation';
 import { ProblemDescription } from './ProblemDescription';
 import { PriceCalculator } from './PriceCalculator';
 import { OrderSummary } from './OrderSummary';
+
+type FormErrorKey = DeviceErrorKey | 'services' | 'whatsapp';
 
 interface ServiceRequestFormProps {
   formData: OrderFormData;
@@ -51,14 +56,6 @@ interface ServiceRequestFormProps {
   onNotify: (message: string, variant?: 'success' | 'error') => void;
 }
 
-const STEPS = [
-  { id: 1, short: 'Device', label: 'Device Information' },
-  { id: 2, short: 'Services', label: 'Service Selection' },
-  { id: 3, short: 'Problem', label: 'Problem Description' },
-  { id: 4, short: 'Method', label: 'Service Method' },
-  { id: 5, short: 'Details', label: 'Additional Info' },
-];
-
 export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
   formData,
   selectedServiceIds,
@@ -72,43 +69,55 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
   onShowSummary,
   onNotify,
 }) => {
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { t } = useLanguage();
+  const f = t.form;
+  const s2 = f.step2;
+  const s4 = f.step4;
+  const s5 = f.step5;
+
+  const [errors, setErrors] = useState<Partial<Record<FormErrorKey, boolean>>>(
+    {}
+  );
+  const [summaryServicesError, setSummaryServicesError] = useState(false);
   const [isPreparing, setIsPreparing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const formTopRef = useRef<HTMLDivElement | null>(null);
+
+  const steps = [
+    { id: 1, short: f.steps.s1Short, label: f.steps.s1Label },
+    { id: 2, short: f.steps.s2Short, label: f.steps.s2Label },
+    { id: 3, short: f.steps.s3Short, label: f.steps.s3Label },
+    { id: 4, short: f.steps.s4Short, label: f.steps.s4Label },
+    { id: 5, short: f.steps.s5Short, label: f.steps.s5Label },
+  ];
 
   const scrollToFormTop = () => {
     formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const validateStep = (step: number): boolean => {
-    const nextErrors: Record<string, string> = {};
+    const nextErrors: Partial<Record<FormErrorKey, boolean>> = {};
 
     if (step === 1) {
-      if (!formData.brand) {
-        nextErrors.brand = 'Pilih merek perangkat Anda.';
-      }
-      if (!formData.model.trim()) {
-        nextErrors.model = 'Masukkan model perangkat secara manual.';
-      }
-      if (!formData.androidVersion.trim()) {
-        nextErrors.androidVersion = 'Masukkan versi Android saat ini.';
-      }
-      if (!formData.currentRom.trim()) {
-        nextErrors.currentRom = 'Masukkan ROM yang digunakan saat ini.';
-      }
+      if (!formData.brand) nextErrors.brand = true;
+      if (!formData.model.trim()) nextErrors.model = true;
+      if (!formData.androidVersion.trim()) nextErrors.androidVersion = true;
+      if (!formData.currentRom.trim()) nextErrors.currentRom = true;
     }
 
     if (step === 2) {
       if (selectedServiceIds.length === 0) {
-        nextErrors.services = 'Pilih minimal satu layanan untuk melanjutkan.';
+        nextErrors.services = true;
+        setSummaryServicesError(false);
       }
     }
 
     if (step === 5) {
-      if (formData.whatsapp.trim() && !validateWhatsAppNumber(formData.whatsapp)) {
-        nextErrors.whatsapp =
-          'Format nomor WhatsApp tidak valid (contoh: 081234567890).';
+      if (
+        formData.whatsapp.trim() &&
+        !validateWhatsAppNumber(formData.whatsapp)
+      ) {
+        nextErrors.whatsapp = true;
       }
     }
 
@@ -118,7 +127,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
 
   const handleNext = () => {
     if (!validateStep(currentStep)) {
-      onNotify('Lengkapi kolom wajib yang ditandai terlebih dahulu.', 'error');
+      onNotify(f.validationToast, 'error');
       return;
     }
 
@@ -165,7 +174,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
 
     const remainingSlots = Math.max(0, 3 - formData.attachedPhotos.length);
     if (remainingSlots === 0) {
-      onNotify('Maksimal 3 foto dapat dilampirkan sebagai referensi.', 'error');
+      onNotify(s5.maxPhotosToast, 'error');
       event.target.value = '';
       return;
     }
@@ -173,11 +182,17 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
     const accepted: AttachedPhoto[] = [];
     for (const file of files.slice(0, remainingSlots)) {
       if (!file.type.startsWith('image/')) {
-        onNotify(`${file.name} bukan file gambar yang didukung.`, 'error');
+        onNotify(
+          formatTemplate(s5.invalidImageToast, { name: file.name }),
+          'error'
+        );
         continue;
       }
       if (file.size > 5 * 1024 * 1024) {
-        onNotify(`Ukuran ${file.name} melebihi batas 5 MB.`, 'error');
+        onNotify(
+          formatTemplate(s5.fileTooLargeToast, { name: file.name }),
+          'error'
+        );
         continue;
       }
       accepted.push({
@@ -206,19 +221,21 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
   };
 
   const handleQuickCopyTelegram = async () => {
-    const message = buildOrderMessage(formData, calculation);
+    const message = buildOrderMessage(formData, calculation, t);
     const ok = await copyTextToClipboard(message);
     if (ok) {
       onNotify(
-        `Pesan disalin. Tempel di Telegram ${CONTACT.telegramHandle}.`,
+        formatTemplate(f.quickSend.copiedToast, {
+          handle: CONTACT.telegramHandle,
+        }),
         'success'
       );
     } else {
-      onNotify('Gagal menyalin pesan. Silakan buka ringkasan pesanan.', 'error');
+      onNotify(f.quickSend.copyFailToast, 'error');
     }
   };
 
-  const formattedMessage = buildOrderMessage(formData, calculation);
+  const formattedMessage = buildOrderMessage(formData, calculation, t);
   const whatsappUrl = buildWhatsAppUrl(formattedMessage);
 
   return (
@@ -231,20 +248,20 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
         {/* Heading */}
         <div className="max-w-2xl mb-10">
           <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-2.5">
-            Interactive Service Order
+            {f.kicker}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-white">
-            Request Your Service
+            {f.heading}
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
-            Tell us about your device and let HK-Z Lab handle the rest.
+            {f.subtitle}
           </p>
         </div>
 
         {/* Progress Stepper */}
         <div className="mb-8 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
           <ol className="flex items-center gap-2 min-w-max sm:min-w-0 sm:grid sm:grid-cols-6">
-            {STEPS.map((step) => {
+            {steps.map((step) => {
               const isCompleted = showSummary || currentStep > step.id;
               const isActive = !showSummary && currentStep === step.id;
               return (
@@ -287,9 +304,8 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                     onShowSummary(true);
                   } else if (selectedServiceIds.length === 0) {
                     onStepChange(2);
-                    setErrors({
-                      services: 'Pilih minimal satu layanan untuk melihat ringkasan.',
-                    });
+                    setSummaryServicesError(true);
+                    setErrors({ services: true });
                   } else {
                     onStepChange(1);
                   }
@@ -310,7 +326,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                   6
                 </span>
                 <span className="text-xs font-medium whitespace-nowrap truncate">
-                  Summary
+                  {f.steps.s6Short}
                 </span>
               </button>
             </li>
@@ -340,12 +356,20 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                     errors={errors}
                     onChange={(field, value) => {
                       onFieldChange(field, value);
-                      if (errors[field]) {
-                        setErrors((prev) => {
-                          const copy = { ...prev };
-                          delete copy[field];
-                          return copy;
-                        });
+                      const key = field as string;
+                      if (
+                        key === 'brand' ||
+                        key === 'model' ||
+                        key === 'androidVersion' ||
+                        key === 'currentRom'
+                      ) {
+                        if (errors[key]) {
+                          setErrors((prev) => {
+                            const copy = { ...prev };
+                            delete copy[key];
+                            return copy;
+                          });
+                        }
                       }
                     }}
                   />
@@ -355,18 +379,16 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                   <div className="space-y-6">
                     <div>
                       <h3 className="text-lg font-semibold text-white">
-                        Step 2 — Service Selection
+                        {s2.title}
                       </h3>
                       <p className="mt-1 text-sm text-slate-400">
-                        Pilih satu atau lebih layanan. Layanan dengan tanda (+)
-                        atau By Quotation akan dikonfirmasi harga akhirnya oleh
-                        admin.
+                        {s2.subtitle}
                       </p>
                     </div>
 
                     {errors.services && (
                       <p className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-300">
-                        {errors.services}
+                        {summaryServicesError ? s2.errorSummary : s2.errorMinOne}
                       </p>
                     )}
 
@@ -375,15 +397,24 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                         const categoryServices = SERVICES.filter(
                           (s) => s.categoryId === category.id
                         );
+                        const catMeta = t.catalog.categories[category.id] ?? category;
                         return (
                           <div key={category.id}>
                             <h4 className="text-xs font-semibold tracking-wider text-slate-400 uppercase mb-3">
-                              {category.label}
+                              {catMeta.label}
                             </h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                               {categoryServices.map((service) => {
                                 const checked = selectedServiceIds.includes(
                                   service.id
+                                );
+                                const localized = getLocalizedServiceEntry(
+                                  service,
+                                  t
+                                );
+                                const priceLabel = getLocalizedServicePriceLabel(
+                                  service,
+                                  t
                                 );
                                 return (
                                   <button
@@ -393,6 +424,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                                     onClick={() => {
                                       onToggleService(service.id);
                                       if (errors.services) {
+                                        setSummaryServicesError(false);
                                         setErrors((prev) => {
                                           const next = { ...prev };
                                           delete next.services;
@@ -418,7 +450,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                                     <span className="min-w-0 flex-1">
                                       <span className="flex items-start justify-between gap-2">
                                         <span className="text-sm font-medium text-white leading-snug">
-                                          {service.name}
+                                          {localized.name}
                                         </span>
                                         <span
                                           className={`font-mono text-xs tabular-nums shrink-0 ${
@@ -427,12 +459,12 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                                               : 'text-slate-300'
                                           }`}
                                         >
-                                          {service.priceLabel}
+                                          {priceLabel}
                                         </span>
                                       </span>
-                                      {service.includes && (
+                                      {localized.includes && (
                                         <span className="block mt-1 font-mono text-[11px] text-[#00D4FF]">
-                                          {service.includes}
+                                          {localized.includes}
                                         </span>
                                       )}
                                     </span>
@@ -449,9 +481,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                       <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
                         <Info className="h-4 w-4 shrink-0 mt-0.5 text-amber-300" />
                         <p className="leading-relaxed">
-                          Pilihan Anda mencakup layanan dengan harga mulai dari
-                          (+) atau By Quotation. Harga final akan dikonfirmasi
-                          oleh admin HK-Z Lab setelah pemeriksaan perangkat.
+                          {s2.confirmationNotice}
                         </p>
                       </div>
                     )}
@@ -469,17 +499,17 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                   <div className="space-y-6">
                     <div>
                       <h3 className="text-lg font-semibold text-white">
-                        Step 4 — Service Method
+                        {s4.title}
                       </h3>
                       <p className="mt-1 text-sm text-slate-400">
-                        Pilih metode komunikasi dan akses remote yang paling
-                        nyaman bagi Anda.
+                        {s4.subtitle}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       {SERVICE_METHODS.map((method) => {
                         const selected = formData.serviceMethod === method.id;
+                        const meta = s4.methods[method.id] ?? method;
                         return (
                           <button
                             key={method.id}
@@ -494,7 +524,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           >
                             <div className="flex items-center justify-between gap-2 mb-2">
                               <span className="text-base font-semibold text-white">
-                                {method.title}
+                                {meta.title}
                               </span>
                               <span
                                 className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 ${
@@ -507,10 +537,10 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                               </span>
                             </div>
                             <p className="text-sm text-slate-300 leading-relaxed">
-                              {method.description}
+                              {meta.description}
                             </p>
                             <p className="mt-2.5 text-xs text-slate-400">
-                              {method.note}
+                              {meta.note}
                             </p>
                           </button>
                         );
@@ -519,11 +549,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
 
                     <div className="flex items-start gap-2.5 rounded-lg border border-slate-800 bg-[#0B111E] p-4 text-xs text-slate-300">
                       <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#00D4FF]" />
-                      <p className="leading-relaxed">
-                        Remote service requires a stable internet connection and
-                        user assistance when needed (seperti menekan kombinasi
-                        tombol Fastboot atau Recovery pada perangkat).
-                      </p>
+                      <p className="leading-relaxed">{s4.notice}</p>
                     </div>
                   </div>
                 )}
@@ -532,11 +558,10 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                   <div className="space-y-6">
                     <div>
                       <h3 className="text-lg font-semibold text-white">
-                        Step 5 — Additional Information
+                        {s5.title}
                       </h3>
                       <p className="mt-1 text-sm text-slate-400">
-                        Seluruh kolom di langkah ini bersifat opsional untuk
-                        memudahkan admin menghubungi Anda kembali.
+                        {s5.subtitle}
                       </p>
                     </div>
 
@@ -546,7 +571,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           htmlFor="customer-name"
                           className="block text-xs font-medium text-slate-300 mb-1.5"
                         >
-                          Nama Pelanggan
+                          {s5.nameLabel}
                         </label>
                         <input
                           id="customer-name"
@@ -555,7 +580,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           onChange={(e) =>
                             onFieldChange('customerName', e.target.value)
                           }
-                          placeholder="Nama panggilan Anda"
+                          placeholder={s5.namePlaceholder}
                           className="lab-input h-11 px-3.5"
                         />
                       </div>
@@ -565,7 +590,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           htmlFor="customer-wa"
                           className="block text-xs font-medium text-slate-300 mb-1.5"
                         >
-                          Nomor WhatsApp
+                          {s5.whatsappLabel}
                         </label>
                         <input
                           id="customer-wa"
@@ -581,14 +606,14 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                               });
                             }
                           }}
-                          placeholder="08xxxxxxxxxx"
+                          placeholder={s5.whatsappPlaceholder}
                           className={`lab-input h-11 px-3.5 font-mono text-sm ${
                             errors.whatsapp ? 'border-rose-500/80' : ''
                           }`}
                         />
                         {errors.whatsapp && (
                           <p className="mt-1.5 text-xs text-rose-400">
-                            {errors.whatsapp}
+                            {s5.whatsappError}
                           </p>
                         )}
                       </div>
@@ -598,7 +623,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           htmlFor="customer-tg"
                           className="block text-xs font-medium text-slate-300 mb-1.5"
                         >
-                          Telegram Username
+                          {s5.telegramLabel}
                         </label>
                         <input
                           id="customer-tg"
@@ -607,7 +632,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           onChange={(e) =>
                             onFieldChange('telegram', e.target.value)
                           }
-                          placeholder="@username"
+                          placeholder={s5.telegramPlaceholder}
                           className="lab-input h-11 px-3.5 font-mono text-sm"
                         />
                       </div>
@@ -617,7 +642,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           htmlFor="preferred-schedule"
                           className="block text-xs font-medium text-slate-300 mb-1.5"
                         >
-                          Preferred Schedule
+                          {s5.scheduleLabel}
                         </label>
                         <input
                           id="preferred-schedule"
@@ -626,7 +651,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                           onChange={(e) =>
                             onFieldChange('preferredSchedule', e.target.value)
                           }
-                          placeholder="Contoh: Malam ini jam 20.00 WIB"
+                          placeholder={s5.schedulePlaceholder}
                           className="lab-input h-11 px-3.5"
                         />
                       </div>
@@ -637,7 +662,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                         htmlFor="additional-notes"
                         className="block text-xs font-medium text-slate-300 mb-1.5"
                       >
-                        Additional Notes
+                        {s5.notesLabel}
                       </label>
                       <textarea
                         id="additional-notes"
@@ -646,7 +671,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                         onChange={(e) =>
                           onFieldChange('additionalNotes', e.target.value)
                         }
-                        placeholder="Catatan tambahan untuk admin..."
+                        placeholder={s5.notesPlaceholder}
                         className="lab-input p-3.5 resize-y"
                       />
                     </div>
@@ -654,8 +679,10 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                     {/* Optional screenshot/photo upload */}
                     <div>
                       <p className="text-xs font-medium text-slate-300 mb-2">
-                        Upload Bukti / Foto Kondisi HP{' '}
-                        <span className="text-slate-500">(Optional, maks 3 gambar)</span>
+                        {s5.uploadLabel}{' '}
+                        <span className="text-slate-500">
+                          {s5.uploadOptional}
+                        </span>
                       </p>
 
                       <input
@@ -673,7 +700,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                         className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-700 bg-[#0B111E] px-4 py-4 text-xs sm:text-sm text-slate-300 hover:border-[#2583FF] hover:text-white cursor-pointer transition-colors"
                       >
                         <ImagePlus className="h-4 w-4 text-[#2583FF]" />
-                        Pilih Screenshot / Foto Kondisi Perangkat
+                        {s5.uploadButton}
                       </button>
 
                       {formData.attachedPhotos.length > 0 && (
@@ -691,7 +718,9 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleRemovePhoto(photo.id)}
-                                aria-label={`Hapus foto ${photo.name}`}
+                                aria-label={formatTemplate(s5.removePhotoAria, {
+                                  name: photo.name,
+                                })}
                                 className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-[#080B12]/85 text-slate-200 flex items-center justify-center hover:bg-rose-600 cursor-pointer"
                               >
                                 <X className="h-3.5 w-3.5" />
@@ -705,20 +734,14 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                       )}
 
                       <p className="mt-2 text-[11.5px] text-slate-500">
-                        Pratinjau foto hanya disimpan di browser Anda. Anda dapat
-                        melampirkannya secara manual setelah chat WhatsApp atau
-                        Telegram terbuka.
+                        {s5.uploadHint}
                       </p>
                     </div>
 
                     {/* Security & privacy reminder */}
                     <div className="flex items-start gap-2.5 rounded-lg border border-slate-800 bg-[#0B111E] p-3.5 text-xs text-slate-300">
                       <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-[#00D4FF]" />
-                      <p className="leading-relaxed">
-                        Demi keamanan Anda, jangan pernah memasukkan password
-                        akun, OTP, PIN layar, atau kredensial sensitif lainnya
-                        di formulir ini.
-                      </p>
+                      <p className="leading-relaxed">{s5.securityNotice}</p>
                     </div>
                   </div>
                 )}
@@ -736,12 +759,15 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                     }`}
                   >
                     <ArrowLeft className="h-4 w-4" />
-                    Sebelumnya
+                    {f.back}
                   </button>
 
                   <div className="flex items-center gap-3">
                     <span className="hidden sm:inline font-mono text-xs text-slate-500 tabular-nums">
-                      Step {currentStep} of 5
+                      {formatTemplate(f.stepIndicator, {
+                        current: currentStep,
+                        total: 5,
+                      })}
                     </span>
                     <button
                       type="button"
@@ -750,10 +776,10 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                       className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#2583FF] px-6 text-sm font-semibold text-white hover:bg-[#3B93FF] disabled:opacity-60 cursor-pointer transition-colors"
                     >
                       {isPreparing
-                        ? 'Menyiapkan...'
+                        ? f.preparing
                         : currentStep === 5
-                          ? 'Review Order Summary'
-                          : 'Selanjutnya'}
+                          ? f.reviewSummary
+                          : f.next}
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -774,7 +800,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
             {!showSummary && (
               <div className="rounded-2xl border border-slate-800/80 bg-[#111827] p-5 space-y-2.5">
                 <p className="text-xs font-medium text-slate-400">
-                  Kirim Langsung
+                  {f.quickSend.label}
                 </p>
                 <a
                   href={whatsappUrl}
@@ -783,7 +809,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                   className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#2583FF]/15 border border-[#2583FF]/45 px-4 text-xs font-semibold text-white hover:bg-[#2583FF] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Send via WhatsApp
+                  {f.quickSend.whatsapp}
                   <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                 </a>
                 <div className="grid grid-cols-2 gap-2">
@@ -793,7 +819,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B111E] px-3 text-xs font-medium text-slate-200 hover:border-[#00D4FF]/60 hover:text-[#00D4FF] cursor-pointer transition-colors"
                   >
                     <Copy className="h-3.5 w-3.5" />
-                    Copy Message
+                    {f.quickSend.copyMessage}
                   </button>
                   <a
                     href={CONTACT.telegramUrl}
@@ -802,7 +828,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B111E] px-3 text-xs font-medium text-slate-200 hover:border-[#00D4FF]/60 hover:text-[#00D4FF] transition-colors"
                   >
                     <Send className="h-3.5 w-3.5" />
-                    Telegram
+                    {f.quickSend.telegram}
                   </a>
                 </div>
               </div>

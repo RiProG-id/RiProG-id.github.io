@@ -10,6 +10,11 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES } from '../data/services';
+import { formatTemplate, useLanguage } from '../i18n/LanguageContext';
+import {
+  getLocalizedServiceEntry,
+  getLocalizedServicePriceLabel,
+} from '../utils/orderUtils';
 import { PriceCalculationResult, ServiceCategoryId } from '../types';
 
 interface ServiceCatalogProps {
@@ -33,6 +38,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
   onProceedToRequest,
   priceCalc,
 }) => {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<'all' | ServiceCategoryId>('all');
 
   const visibleServices =
@@ -43,7 +49,9 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
   const activeCategoryMeta =
     activeCategory === 'all'
       ? null
-      : SERVICE_CATEGORIES.find((cat) => cat.id === activeCategory) ?? null;
+      : t.catalog.categories[activeCategory] ??
+        SERVICE_CATEGORIES.find((cat) => cat.id === activeCategory) ??
+        null;
 
   return (
     <section
@@ -55,14 +63,13 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-2.5">
-              Service Catalog
+              {t.catalog.kicker}
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-white">
-              Pilih Layanan Sesuai Kebutuhan Perangkat
+              {t.catalog.heading}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-slate-400">
-              Pilih satu atau beberapa layanan untuk otomatis masuk ke formulir
-              pemesanan dan estimasi biaya real-time.
+              {t.catalog.description}
             </p>
           </div>
 
@@ -73,7 +80,10 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
               className="inline-flex h-11 items-center justify-center gap-2 self-start md:self-auto rounded-lg bg-[#2583FF] px-5 text-sm font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#3B93FF] transition-colors tabular-nums"
             >
               <span>
-                Lanjut Request ({selectedServiceIds.length} · {priceCalc.totalLabel})
+                {formatTemplate(t.catalog.continueBtn, {
+                  count: selectedServiceIds.length,
+                  total: priceCalc.totalLabel,
+                })}
               </span>
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -83,7 +93,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
         {/* Interactive Category Filter Bar */}
         <div
           role="tablist"
-          aria-label="Filter kategori layanan"
+          aria-label={t.catalog.filterAriaLabel}
           className="mb-8 flex items-center gap-1.5 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"
         >
           <button
@@ -97,12 +107,13 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
                 : 'bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white'
             }`}
           >
-            All Services ({SERVICES.length})
+            {formatTemplate(t.catalog.allServices, { count: SERVICES.length })}
           </button>
 
           {SERVICE_CATEGORIES.map((category) => {
             const count = SERVICES.filter((s) => s.categoryId === category.id).length;
             const isActive = activeCategory === category.id;
+            const catMeta = t.catalog.categories[category.id] ?? category;
             return (
               <button
                 key={category.id}
@@ -116,7 +127,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
                     : 'bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-600 hover:text-white'
                 }`}
               >
-                {category.shortLabel} ({count})
+                {catMeta.shortLabel} ({count})
               </button>
             );
           })}
@@ -135,9 +146,11 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {visibleServices.map((service) => {
             const isSelected = selectedServiceIds.includes(service.id);
-            const category = SERVICE_CATEGORIES.find(
-              (c) => c.id === service.categoryId
-            );
+            const category =
+              t.catalog.categories[service.categoryId] ??
+              SERVICE_CATEGORIES.find((c) => c.id === service.categoryId);
+            const localized = getLocalizedServiceEntry(service, t);
+            const priceLabel = getLocalizedServicePriceLabel(service, t);
             const CategoryIcon = CATEGORY_ICON_MAP[service.categoryId];
 
             return (
@@ -169,31 +182,28 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
                             : 'text-white'
                       }`}
                     >
-                      {service.priceLabel}
+                      {priceLabel}
                     </span>
                   </div>
 
                   <h3 className="text-base sm:text-[17px] font-semibold text-white tracking-tight">
-                    {service.name}
+                    {localized.name}
                   </h3>
 
-                  {service.includes && (
+                  {localized.includes && (
                     <p className="mt-1.5 font-mono text-xs text-[#00D4FF]">
-                      {service.includes}
+                      {localized.includes}
                     </p>
                   )}
 
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-                    {service.description}
+                    {localized.description}
                   </p>
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
                   <span className="text-xs text-slate-500">
-                    {service.priceType === 'fixed' && 'Harga tetap'}
-                    {service.priceType === 'starting' && 'Estimasi awal'}
-                    {service.priceType === 'free' && 'Tanpa biaya'}
-                    {service.priceType === 'quotation' && 'Konfirmasi admin'}
+                    {t.catalog.priceTypes[service.priceType]}
                   </span>
 
                   <button
@@ -209,12 +219,12 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
                     {isSelected ? (
                       <>
                         <Check className="h-3.5 w-3.5" />
-                        Selected
+                        {t.catalog.selected}
                       </>
                     ) : (
                       <>
                         <Plus className="h-3.5 w-3.5" />
-                        Select Service
+                        {t.catalog.selectService}
                       </>
                     )}
                   </button>

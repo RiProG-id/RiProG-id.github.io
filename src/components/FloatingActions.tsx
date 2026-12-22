@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { CONTACT } from '../data/services';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface FloatingActionsProps {
   selectedCount: number;
@@ -13,8 +14,10 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
   totalLabel,
   onRequestService,
 }) => {
+  const { t } = useLanguage();
+
   const quickWaUrl = `https://wa.me/${CONTACT.whatsappIntl}?text=${encodeURIComponent(
-    'Halo HK-Z Lab! Saya ingin konsultasi layanan Android Modification & Repair.'
+    t.floating.quickWaMessage
   )}`;
 
   return (
@@ -24,11 +27,11 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
         href={quickWaUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat WhatsApp HK-Z LAB"
+        aria-label={t.floating.whatsappAria}
         className="hidden md:inline-flex fixed bottom-6 right-6 z-40 h-12 items-center gap-2 rounded-full bg-[#2583FF] px-4 text-sm font-semibold text-white shadow-lg shadow-[#2583FF]/25 hover:bg-[#3B93FF] hover:-translate-y-0.5 transition-all"
       >
         <MessageCircle className="h-5 w-5" />
-        <span className="whitespace-nowrap">WhatsApp</span>
+        <span className="whitespace-nowrap">{t.floating.whatsappLabel}</span>
       </a>
 
       {/* Compact mobile floating bottom CTA bar (48px tall; total sticky with 56px navbar stays <=15% of mobile viewport) */}
@@ -38,7 +41,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
             href={quickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat WhatsApp"
+            aria-label={t.floating.whatsappAriaMobile}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#111827] text-[#00D4FF]"
           >
             <MessageCircle className="h-4.5 w-4.5" />
@@ -50,8 +53,8 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
           >
             <span>
               {selectedCount > 0
-                ? `Request Service (${selectedCount} · ${totalLabel})`
-                : 'Request Service'}
+                ? `${t.floating.requestService} (${selectedCount} · ${totalLabel})`
+                : t.floating.requestService}
             </span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>

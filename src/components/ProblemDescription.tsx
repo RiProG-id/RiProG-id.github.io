@@ -1,5 +1,6 @@
 import React from 'react';
 import { DEVICE_CONDITIONS } from '../data/services';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   BootloaderStatus,
   DeviceCondition,
@@ -10,17 +11,25 @@ import {
 
 interface ProblemDescriptionProps {
   formData: OrderFormData;
-  onChange: <K extends keyof OrderFormData>(field: K, value: OrderFormData[K]) => void;
+  onChange: <K extends keyof OrderFormData>(
+    field: K,
+    value: OrderFormData[K]
+  ) => void;
 }
 
 const TRI_OPTIONS: TriStateAnswer[] = ['Ya', 'Tidak', 'Tidak yakin'];
-const BOOTLOADER_OPTIONS: BootloaderStatus[] = ['Unlocked', 'Locked', 'Tidak yakin'];
+const BOOTLOADER_OPTIONS: BootloaderStatus[] = [
+  'Unlocked',
+  'Locked',
+  'Tidak yakin',
+];
 const ROOT_OPTIONS: RootStatus[] = ['Rooted', 'Not Rooted', 'Tidak yakin'];
 
 interface SegmentedFieldProps<T extends string> {
   label: string;
   value: T;
   options: T[];
+  labelMap: Record<T, string>;
   onSelect: (val: T) => void;
 }
 
@@ -28,6 +37,7 @@ function SegmentedField<T extends string>({
   label,
   value,
   options,
+  labelMap,
   onSelect,
 }: SegmentedFieldProps<T>) {
   return (
@@ -48,7 +58,7 @@ function SegmentedField<T extends string>({
                   : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50'
               }`}
             >
-              {opt}
+              {labelMap[opt]}
             </button>
           );
         })}
@@ -61,16 +71,14 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
   formData,
   onChange,
 }) => {
+  const { t } = useLanguage();
+  const s3 = t.form.step3;
+
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold text-white">
-          Step 3 — Problem Description
-        </h3>
-        <p className="mt-1 text-sm text-slate-400">
-          Jelaskan kondisi perangkat saat ini untuk membantu proses pemeriksaan
-          awal oleh admin.
-        </p>
+        <h3 className="text-lg font-semibold text-white">{s3.title}</h3>
+        <p className="mt-1 text-sm text-slate-400">{s3.subtitle}</p>
       </div>
 
       {/* Condition selector */}
@@ -79,7 +87,7 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
           htmlFor="device-condition"
           className="block text-xs font-medium text-slate-300 mb-1.5"
         >
-          Kondisi Perangkat Saat Ini
+          {s3.conditionLabel}
         </label>
         <select
           id="device-condition"
@@ -95,7 +103,7 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
               value={condition}
               className="bg-[#0B111E] text-white"
             >
-              {condition}
+              {s3.conditions[condition] ?? condition}
             </option>
           ))}
         </select>
@@ -108,14 +116,14 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
             htmlFor="issue-summary"
             className="block text-xs font-medium text-slate-300 mb-1.5"
           >
-            Apa kendala HP kamu?
+            {s3.issueSummaryLabel}
           </label>
           <input
             id="issue-summary"
             type="text"
             value={formData.issueSummary}
             onChange={(e) => onChange('issueSummary', e.target.value)}
-            placeholder="Contoh: Bootloop setelah install module / ingin root"
+            placeholder={s3.issueSummaryPlaceholder}
             className="lab-input h-11 px-3.5"
           />
         </div>
@@ -125,14 +133,14 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
             htmlFor="since-when"
             className="block text-xs font-medium text-slate-300 mb-1.5"
           >
-            Sejak kapan masalah terjadi?
+            {s3.sinceWhenLabel}
           </label>
           <input
             id="since-when"
             type="text"
             value={formData.sinceWhen}
             onChange={(e) => onChange('sinceWhen', e.target.value)}
-            placeholder="Contoh: Kemarin malam / Baru saja / Normal"
+            placeholder={s3.sinceWhenPlaceholder}
             className="lab-input h-11 px-3.5"
           />
         </div>
@@ -143,14 +151,14 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
           htmlFor="already-tried"
           className="block text-xs font-medium text-slate-300 mb-1.5"
         >
-          Apa yang sudah dicoba?
+          {s3.alreadyTriedLabel}
         </label>
         <input
           id="already-tried"
           type="text"
           value={formData.alreadyTried}
           onChange={(e) => onChange('alreadyTried', e.target.value)}
-          placeholder="Contoh: Wipe cache, restart paksa, belum mencoba apapun"
+          placeholder={s3.alreadyTriedPlaceholder}
           className="lab-input h-11 px-3.5"
         />
       </div>
@@ -158,34 +166,39 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
       {/* Quick device state toggles */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
         <SegmentedField
-          label="Apakah HP masih bisa masuk homescreen?"
+          label={s3.homescreenLabel}
           value={formData.canEnterHomescreen}
           options={TRI_OPTIONS}
+          labelMap={s3.triOptions}
           onSelect={(val) => onChange('canEnterHomescreen', val)}
         />
         <SegmentedField
-          label="Apakah masih bisa masuk Recovery?"
+          label={s3.recoveryLabel}
           value={formData.canEnterRecovery}
           options={TRI_OPTIONS}
+          labelMap={s3.triOptions}
           onSelect={(val) => onChange('canEnterRecovery', val)}
         />
         <SegmentedField
-          label="Apakah masih bisa masuk Fastboot?"
+          label={s3.fastbootLabel}
           value={formData.canEnterFastboot}
           options={TRI_OPTIONS}
+          labelMap={s3.triOptions}
           onSelect={(val) => onChange('canEnterFastboot', val)}
         />
         <SegmentedField
-          label="Apakah bootloader sudah terbuka?"
+          label={s3.bootloaderLabel}
           value={formData.bootloaderStatus}
           options={BOOTLOADER_OPTIONS}
+          labelMap={s3.bootloaderOptions}
           onSelect={(val) => onChange('bootloaderStatus', val)}
         />
         <div className="md:col-span-2 md:max-w-[calc(50%-0.5rem)]">
           <SegmentedField
-            label="Apakah perangkat sudah di-root?"
+            label={s3.rootLabel}
             value={formData.rootStatus}
             options={ROOT_OPTIONS}
+            labelMap={s3.rootOptions}
             onSelect={(val) => onChange('rootStatus', val)}
           />
         </div>
@@ -197,14 +210,15 @@ export const ProblemDescription: React.FC<ProblemDescriptionProps> = ({
           htmlFor="detailed-description"
           className="block text-xs font-medium text-slate-300 mb-1.5"
         >
-          Penjelasan Lebih Detail <span className="text-slate-500">(Optional)</span>
+          {s3.detailsLabel}{' '}
+          <span className="text-slate-500">{t.form.optionalTag}</span>
         </label>
         <textarea
           id="detailed-description"
           rows={4}
           value={formData.detailedDescription}
           onChange={(e) => onChange('detailedDescription', e.target.value)}
-          placeholder="Tuliskan kronologi atau kebutuhan spesifik Anda (misalnya ROM yang diinginkan, modul tertentu, atau pesan error di layar)..."
+          placeholder={s3.detailsPlaceholder}
           className="lab-input p-3.5 resize-y"
         />
       </div>
