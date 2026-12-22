@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HK-Z LAB — Redirecting...</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var hash = window.location.hash || '';
+        var segments = path.split('/').filter(Boolean);
+        var target = '/';
+        if (segments.length > 1 && segments[0].indexOf('.') === -1) {
+          target = '/' + segments[0] + '/';
+        }
+        window.location.replace(target + hash);
+      })();
+    </script>
+  </head>
+  <body style="background:#080B12;color:#F8FAFC;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+    <p>Redirecting to HK-Z LAB...</p>
+  </body>
+</html>

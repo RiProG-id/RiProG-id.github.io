@@ -43,13 +43,27 @@ export function App() {
     []
   );
 
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (!hash || hash === 'top') return;
+    const timer = window.setTimeout(() => {
+      const element = document.getElementById(hash);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const scrollToSection = useCallback((sectionId: string) => {
     if (sectionId === 'top') {
+      window.history.replaceState(null, '', '#top');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     const element = document.getElementById(sectionId);
     if (element) {
+      window.history.replaceState(null, '', `#${sectionId}`);
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
