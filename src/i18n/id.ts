@@ -90,7 +90,7 @@ export const id: TranslationDictionary = {
       notes:
         'Ada informasi tambahan, perkiraan jadwal, atau pertanyaan lain untuk teknisi? (Opsional — jangan pernah tulis password, OTP, atau PIN.)',
       summary:
-        'Terima kasih — berikut ringkasan konsultasi beserta arahan dan estimasi awal kami. Anda dapat meninjau semuanya, mengirim langsung ke WhatsApp, atau menyalinnya untuk Telegram.',
+        'Terima kasih — berikut ringkasan konsultasi beserta arahan dan estimasi awal kami. Anda dapat meninjau semuanya dan mengirimnya langsung ke WhatsApp.',
     },
     acks: {
       goal: {
@@ -389,18 +389,11 @@ export const id: TranslationDictionary = {
       remoteLabel: 'Metode Remote',
       notesLabel: 'Catatan Tambahan',
       sendWhatsApp: 'Kirim Ringkasan via WhatsApp',
-      copyTelegram: 'Salin untuk Telegram',
-      copiedBtn: 'Ringkasan Disalin',
-      openTelegram: 'Buka Telegram ({{handle}})',
-      telegramHint:
-        'Link publik Telegram tidak mengisi teks otomatis — klik Salin untuk Telegram, lalu tempel (paste) ke chat.',
       restartBtn: 'Ulangi Konsultasi',
-      copiedToast: 'Ringkasan konsultasi disalin. Tempel di chat Telegram {{handle}}.',
-      copyFailToast: 'Gagal menyalin otomatis. Buka pratinjau teks untuk menyalin manual.',
       previewToggleShow: 'Lihat pratinjau teks ringkasan',
       previewToggleHide: 'Sembunyikan pratinjau teks',
       localNotice:
-        'Ringkasan ini disusun secara lokal di browser Anda. Tidak ada data terkirim sebelum Anda membuka WhatsApp atau menyalinnya ke Telegram.',
+        'Ringkasan ini disusun secara lokal di browser Anda. Tidak ada data terkirim sebelum Anda memilih mengirimnya melalui WhatsApp.',
     },
     privacyNote: 'Jangan pernah memasukkan password akun, kode OTP, PIN layar, atau kunci pribadi.',
     message: {
@@ -515,7 +508,7 @@ export const id: TranslationDictionary = {
           step: 2,
           number: '02',
           title: 'Peninjauan Teknisi',
-          description: 'Kirim ringkasan ke WhatsApp atau Telegram untuk pengecekan kompatibilitas awal secara gratis.',
+          description: 'Kirim ringkasan ke WhatsApp untuk pengecekan kompatibilitas awal secara gratis.',
           detail: 'Kami menjelaskan opsi realistis serta persiapan teknis yang diperlukan.',
         },
         {
@@ -592,7 +585,7 @@ export const id: TranslationDictionary = {
         {
           question: 'Apakah website ini menggunakan AI atau mengirim jawaban ke server?',
           answer:
-            'Tidak. Asisten konsultasi berjalan sepenuhnya secara lokal di browser menggunakan alur percakapan terpandu tanpa API AI eksternal maupun database. Tidak ada data yang terkirim sebelum Anda memilih mengirim ringkasan ke WhatsApp atau menyalinnya ke Telegram.',
+            'Tidak. Asisten konsultasi berjalan sepenuhnya secara lokal di browser menggunakan alur percakapan terpandu tanpa API AI eksternal maupun database. Tidak ada data yang terkirim sebelum Anda memilih mengirim ringkasan ke WhatsApp.',
         },
         {
           question: 'Bagaimana jika saya tidak tahu nama layanan atau istilah teknisnya?',
@@ -632,7 +625,7 @@ export const id: TranslationDictionary = {
         {
           question: 'Bagaimana cara menghubungi teknisi HK-Z LAB?',
           answer:
-            'Tekan tombol "Mulai Konsultasi" dan selesaikan obrolan singkat. Di bagian akhir, tersedia opsi langsung untuk mengirim ringkasan via WhatsApp atau menyalinnya untuk Telegram.',
+            'Tekan tombol "Mulai Konsultasi" dan selesaikan obrolan singkat. Di bagian akhir, tersedia tombol langsung untuk mengirim ringkasan Anda via WhatsApp.',
         },
       ],
     },
@@ -663,7 +656,7 @@ export const id: TranslationDictionary = {
         },
         {
           title: '6. Fitur Konsultasi Berjalan Lokal',
-          body: 'Asisten konsultasi berjalan statis di browser tanpa API AI eksternal, backend, ataupun database penyimpanan. Ringkasan hanya dibagikan saat Anda sendiri mengirimkannya melalui WhatsApp atau Telegram.',
+          body: 'Asisten konsultasi berjalan statis di browser tanpa API AI eksternal, backend, ataupun database penyimpanan. Ringkasan hanya dibagikan saat Anda sendiri mengirimkannya melalui WhatsApp.',
         },
       ],
     },
