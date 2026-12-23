@@ -8,6 +8,8 @@ export const CONTACT = {
   tagline: 'Modify. Optimize. Restore.',
   whatsappLocal: '0895377760600',
   whatsappIntl: '62895377760600',
+  telegramHandle: '@miuzuka_kiyotaka',
+  telegramUrl: 'https://t.me/miuzuka_kiyotaka',
 };
 
 export const HERO_IMAGE_PATH = heroLabImage;

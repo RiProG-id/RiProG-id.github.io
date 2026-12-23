@@ -171,7 +171,13 @@ export interface TranslationDictionary {
       remoteLabel: string;
       notesLabel: string;
       sendWhatsApp: string;
+      copyTelegram: string;
+      copiedBtn: string;
+      openTelegram: string;
+      telegramHint: string;
       restartBtn: string;
+      copiedToast: string;
+      copyFailToast: string;
       previewToggleShow: string;
       previewToggleHide: string;
       localNotice: string;

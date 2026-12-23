@@ -341,7 +341,7 @@ export const InfoPages: React.FC<InfoPagesProps> = ({
         </div>
       )}
 
-      {/* Subtle single-CTA invitation at bottom of info pages (no WhatsApp) */}
+      {/* Subtle single-CTA invitation at bottom of info pages (no WhatsApp/Telegram) */}
       <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm sm:text-base font-medium text-slate-200">
           {t.pages.ctaPrompt}

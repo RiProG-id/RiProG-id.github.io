@@ -3,15 +3,19 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Check,
+  Copy,
   Edit3,
   ExternalLink,
   MessageCircle,
   RotateCcw,
+  Send,
   ShieldAlert,
   SkipForward,
   Wrench,
   X,
 } from 'lucide-react';
+import { CONTACT } from '../data/services';
 import { formatTemplate, useLanguage } from '../i18n/LanguageContext';
 import {
   ConditionId,
@@ -25,6 +29,7 @@ import {
   buildConsultationRecommendation,
   buildWhatsAppUrl,
   classifyGoalFromText,
+  copyTextToClipboard,
   detectConditionFromText,
   getActiveSteps,
   getNextStep,
@@ -36,6 +41,7 @@ import {
 interface ConsultationChatbotProps {
   isOpen: boolean;
   onClose: () => void;
+  onNotify: (message: string, variant?: 'success' | 'error') => void;
 }
 
 const QUICK_BRANDS = ['Xiaomi', 'Redmi', 'POCO', 'Samsung', 'Realme', 'OPPO', 'Vivo', 'OnePlus', 'Pixel'];
@@ -43,6 +49,7 @@ const QUICK_BRANDS = ['Xiaomi', 'Redmi', 'POCO', 'Samsung', 'Realme', 'OPPO', 'V
 export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
   isOpen,
   onClose,
+  onNotify,
 }) => {
   const { t } = useLanguage();
   const c = t.chat;
@@ -53,6 +60,7 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [introStage, setIntroStage] = useState<0 | 1 | 2>(0);
+  const [copied, setCopied] = useState<boolean>(false);
   const [showPreview, setShowPreview] = useState<boolean>(false);
 
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
@@ -200,6 +208,7 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
     setErrorMsg('');
     setAnswers(nextAnswers);
     setShowPreview(false);
+    setCopied(false);
     setIsTyping(true);
 
     typingTimerRef.current = window.setTimeout(() => {
@@ -367,9 +376,24 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
     setDraft('');
     setErrorMsg('');
     setIsTyping(false);
+    setCopied(false);
     setShowPreview(false);
     setCurrentStep('goal');
     setIntroStage(2);
+  };
+
+  const handleCopyTelegram = async () => {
+    const ok = await copyTextToClipboard(formattedMessage);
+    if (ok) {
+      setCopied(true);
+      onNotify(
+        formatTemplate(c.summary.copiedToast, { handle: CONTACT.telegramHandle }),
+        'success'
+      );
+      window.setTimeout(() => setCopied(false), 3000);
+    } else {
+      onNotify(c.summary.copyFailToast, 'error');
+    }
   };
 
   const getBotPromptText = (step: ConsultationStepId): string => {
@@ -888,29 +912,53 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
                     )}
                   </dl>
 
-                  {/* WhatsApp Handoff (ONLY inside chatbot) */}
+                  {/* WhatsApp & Telegram Handoff (ONLY inside chatbot) */}
                   <div className="pt-4 border-t border-slate-800/80 space-y-3">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#2583FF] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#3B93FF] transition-colors whitespace-nowrap"
-                    >
-                      <MessageCircle className="h-4 w-4 shrink-0" />
-                      <span className="truncate">{c.summary.sendWhatsApp}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
-                    </a>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#2583FF] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#3B93FF] transition-colors whitespace-nowrap"
+                      >
+                        <MessageCircle className="h-4 w-4 shrink-0" />
+                        <span className="truncate">{c.summary.sendWhatsApp}</span>
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                      </a>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <button
                         type="button"
-                        onClick={() => setShowPreview((prev) => !prev)}
-                        className="text-xs text-slate-400 hover:text-white underline underline-offset-4 cursor-pointer"
+                        onClick={handleCopyTelegram}
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[#00D4FF]/45 bg-[#0C1D2E] px-4 text-xs sm:text-sm font-semibold text-[#00D4FF] hover:bg-[#122940] cursor-pointer transition-colors whitespace-nowrap"
                       >
-                        {showPreview
-                          ? c.summary.previewToggleHide
-                          : c.summary.previewToggleShow}
+                        {copied ? (
+                          <>
+                            <Check className="h-4 w-4 shrink-0" />
+                            <span>{c.summary.copiedBtn}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-4 w-4 shrink-0" />
+                            <span>{c.summary.copyTelegram}</span>
+                          </>
+                        )}
                       </button>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <a
+                        href={CONTACT.telegramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00D4FF] transition-colors"
+                      >
+                        <Send className="h-3.5 w-3.5" />
+                        <span>
+                          {formatTemplate(c.summary.openTelegram, {
+                            handle: CONTACT.telegramHandle,
+                          })}
+                        </span>
+                      </a>
 
                       <button
                         type="button"
@@ -921,6 +969,20 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
                         <span>{c.summary.restartBtn}</span>
                       </button>
                     </div>
+
+                    <p className="text-[11.5px] leading-relaxed text-slate-500">
+                      {c.summary.telegramHint}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowPreview((prev) => !prev)}
+                      className="text-xs text-slate-400 hover:text-white underline underline-offset-4 cursor-pointer"
+                    >
+                      {showPreview
+                        ? c.summary.previewToggleHide
+                        : c.summary.previewToggleShow}
+                    </button>
 
                     {showPreview && (
                       <pre className="rounded-xl border border-slate-800 bg-[#080B12] p-3.5 whitespace-pre-wrap break-words font-mono text-[11.5px] leading-relaxed text-slate-300 max-h-60 overflow-y-auto">

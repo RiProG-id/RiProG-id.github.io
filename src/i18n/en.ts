@@ -90,7 +90,7 @@ export const en: TranslationDictionary = {
       notes:
         'Any extra notes, preferred time, or questions for our technician? (Optional — please never share passwords, OTP codes, or PINs.)',
       summary:
-        'Thank you — here is your consultation summary along with our initial direction and estimate. You can review everything and send it straight to WhatsApp.',
+        'Thank you — here is your consultation summary along with our initial direction and estimate. You can review everything, send it straight to WhatsApp, or copy it for Telegram.',
     },
     acks: {
       goal: {
@@ -389,11 +389,18 @@ export const en: TranslationDictionary = {
       remoteLabel: 'Remote Option',
       notesLabel: 'Additional Notes',
       sendWhatsApp: 'Send Summary via WhatsApp',
+      copyTelegram: 'Copy for Telegram',
+      copiedBtn: 'Summary Copied',
+      openTelegram: 'Open Telegram ({{handle}})',
+      telegramHint:
+        'Telegram public links do not pre-fill text automatically — click Copy for Telegram, then paste into chat.',
       restartBtn: 'Restart Consultation',
+      copiedToast: 'Consultation summary copied. Paste it into Telegram {{handle}}.',
+      copyFailToast: 'Could not copy automatically. Open the preview to copy manually.',
       previewToggleShow: 'Preview formatted summary text',
       previewToggleHide: 'Hide text preview',
       localNotice:
-        'This summary is prepared locally in your browser. Nothing is sent until you choose to send it via WhatsApp.',
+        'This summary is prepared locally in your browser. Nothing is sent until you choose WhatsApp or copy it for Telegram.',
     },
     privacyNote: 'Never enter passwords, OTP codes, screen PINs, or private account keys.',
     message: {
@@ -508,7 +515,7 @@ export const en: TranslationDictionary = {
           step: 2,
           number: '02',
           title: 'Technician Review',
-          description: 'Send your summary via WhatsApp for a free initial compatibility check.',
+          description: 'Send your summary via WhatsApp or Telegram for a free initial compatibility check.',
           detail: 'We explain realistic options and technical prerequisites clearly.',
         },
         {
@@ -585,7 +592,7 @@ export const en: TranslationDictionary = {
         {
           question: 'Does this website use AI or send my answers to a server?',
           answer:
-            'No. The consultation assistant runs completely locally in your browser using predefined guided logic. Nothing is sent anywhere until you choose to send your summary via WhatsApp.',
+            'No. The consultation assistant runs completely locally in your browser using predefined guided logic. Nothing is sent anywhere until you choose to send your summary via WhatsApp or copy it for Telegram.',
         },
         {
           question: 'How do I know which service or technical term I need?',
@@ -625,7 +632,7 @@ export const en: TranslationDictionary = {
         {
           question: 'How do I reach HK-Z LAB?',
           answer:
-            'Click "Start Consultation" to complete the short guided chat. At the end, you will get a ready-to-use WhatsApp button with your summary already prepared.',
+            'Click "Start Consultation" to complete the short guided chat. At the end, you will get ready-to-use WhatsApp and Telegram handoff options with your summary already prepared.',
         },
       ],
     },
@@ -656,7 +663,7 @@ export const en: TranslationDictionary = {
         },
         {
           title: '6. Local-Only Consultation Tool',
-          body: 'The consultation chat runs statically in your browser without external AI APIs, backend storage, or tracking databases. Summaries are shared only when you actively send them through WhatsApp.',
+          body: 'The consultation chat runs statically in your browser without external AI APIs, backend storage, or tracking databases. Summaries are shared only when you actively send them through WhatsApp or Telegram.',
         },
       ],
     },
