@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   ChevronDown,
   Monitor,
-  ShieldAlert,
+  ShieldCheck,
 } from 'lucide-react';
 import { BENCH_IMAGE_PATH } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -12,349 +11,323 @@ import { PageId } from '../types';
 
 interface InfoPagesProps {
   page: Exclude<PageId, 'home'>;
-  onBackHome: () => void;
   onStartConsultation: () => void;
 }
 
-export const InfoPages: React.FC<InfoPagesProps> = ({
-  page,
-  onBackHome,
-  onStartConsultation,
-}) => {
+export const InfoPages: React.FC<InfoPagesProps> = ({ page, onStartConsultation }) => {
   const { t } = useLanguage();
-  const [imageFailed, setImageFailed] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [imageError, setImageError] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  return (
-    <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-      {/* Return link */}
+  const renderCtaPanel = () => (
+    <section className="lab-panel mt-12 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <p className="max-w-[46ch] text-[15.5px] font-medium leading-relaxed text-[var(--color-ink-secondary)]">
+        {t.pages.ctaPrompt}
+      </p>
       <button
         type="button"
-        onClick={onBackHome}
-        className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white cursor-pointer transition-colors mb-8"
+        onClick={onStartConsultation}
+        className="lab-btn-accent h-12 px-6"
       >
-        <ArrowLeft className="h-4 w-4" />
-        <span>{t.nav.backHome}</span>
+        <span>{t.pages.ctaButton}</span>
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
+    </section>
+  );
 
-      {page === 'about' && (
-        <div className="space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-3">
-                {t.pages.about.kicker}
-              </p>
-              <h1
-                className="font-bold tracking-tight text-white leading-[1.12]"
-                style={{
-                  fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                  textWrap: 'balance',
-                }}
-              >
-                {t.pages.about.heading}
-              </h1>
-              <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-slate-400">
-                {t.pages.about.lead}
-              </p>
-            </div>
+  if (page === 'about') {
+    const a = t.pages.about;
+    return (
+      <div className="lab-workbench-grid flex-1 py-12 sm:py-16">
+        <article className="lab-shell-narrow">
+          <header className="space-y-4">
+            <p className="lab-kicker">{a.kicker}</p>
+            <h1 className="lab-heading-page">{a.heading}</h1>
+            <p className="max-w-[65ch] text-[16px] leading-[1.7] text-[var(--color-ink-secondary)]">
+              {a.lead}
+            </p>
+          </header>
 
-            <div className="lg:col-span-6 flex">
-              <div className="relative w-full overflow-hidden rounded-2xl border border-slate-800/80 bg-[#111827] min-h-[240px]">
-                {!imageFailed ? (
-                  <img
-                    src={BENCH_IMAGE_PATH}
-                    alt={t.pages.about.imageAlt}
-                    referrerPolicy="no-referrer"
-                    onError={() => setImageFailed(true)}
-                    className="h-full w-full object-cover aspect-[4/3] lg:aspect-auto"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#0D1320] via-[#111827] to-[#080B12] p-8 text-center">
-                    <Monitor className="h-10 w-10 text-[#2583FF]/80" />
-                    <p className="font-mono text-xs text-slate-400">
-                      {t.pages.about.imageFallback}
-                    </p>
-                  </div>
-                )}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080B12]/90 via-[#080B12]/40 to-transparent p-5">
-                  <p className="text-xs text-slate-200">{t.pages.about.caption}</p>
+          <figure className="mt-8 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-sm)]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-recessed)] sm:aspect-[16/9]">
+              {imageError ? (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center text-[var(--color-ink-muted)]">
+                  <Monitor className="h-8 w-8 text-[var(--color-accent)]" aria-hidden="true" />
+                  <span className="text-sm font-medium">{a.imageFallback}</span>
                 </div>
-              </div>
-            </div>
-          </div>
+              ) : (
+                <img
+                  src={BENCH_IMAGE_PATH}
+                  alt={a.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setImageError(true)}
+                  className="h-full w-full object-cover object-center"
+                />
+              )}
 
-          <div className="pt-8 border-t border-slate-800/80">
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">
-              {t.pages.about.principlesHeading}
+              {!imageError && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B1220]/82 via-[#0B1220]/42 to-transparent"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 px-4 py-3 font-mono text-[11.5px] font-medium tracking-[0.05em] uppercase text-white">
+                    {a.caption}
+                  </figcaption>
+                </>
+              )}
+            </div>
+          </figure>
+
+          <section className="mt-12 space-y-5">
+            <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--color-ink)]">
+              {a.principlesHeading}
             </h2>
-            <div className="divide-y divide-slate-800/70">
-              {t.pages.about.principles.map((item) => (
-                <div
-                  key={item.number}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-5"
-                >
-                  <div className="md:col-span-4 flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-[#00D4FF] tabular-nums">
-                      {item.number}.
-                    </span>
-                    <h3 className="text-base font-semibold text-white">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="md:col-span-8 text-sm sm:text-[15px] leading-relaxed text-slate-400">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {a.principles.map((item) => (
+                <div key={item.number} className="lab-panel flex flex-col gap-2.5 p-5 sm:p-6">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[var(--color-accent)]">
+                    {item.number}
+                  </span>
+                  <h3 className="text-base font-bold text-[var(--color-ink)]">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
                     {item.description}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      )}
+          </section>
 
-      {page === 'info' && (
-        <div className="space-y-12">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-3">
-              {t.pages.info.kicker}
-            </p>
-            <h1
-              className="font-bold tracking-tight text-white leading-[1.12]"
-              style={{
-                fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                textWrap: 'balance',
-              }}
-            >
-              {t.pages.info.heading}
-            </h1>
-            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-slate-400">
-              {t.pages.info.lead}
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300 border-t border-slate-800/80 pt-4">
-              {t.pages.info.noteNoCatalog}
-            </p>
-          </div>
+          {renderCtaPanel()}
+        </article>
+      </div>
+    );
+  }
 
-          <div className="space-y-5">
-            <h2 className="text-xl font-bold text-white">
-              {t.pages.info.domainsHeading}
+  if (page === 'info') {
+    const info = t.pages.info;
+    return (
+      <div className="lab-workbench-grid flex-1 py-12 sm:py-16">
+        <article className="lab-shell-narrow">
+          <header className="space-y-4">
+            <p className="lab-kicker">{info.kicker}</p>
+            <h1 className="lab-heading-page">{info.heading}</h1>
+            <p className="max-w-[65ch] text-[16px] leading-[1.7] text-[var(--color-ink-secondary)]">
+              {info.lead}
+            </p>
+          </header>
+
+          <p className="lab-panel mt-6 max-w-[65ch] px-5 py-4 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+            {info.noteNoCatalog}
+          </p>
+
+          <section className="mt-10 space-y-5">
+            <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--color-ink)]">
+              {info.domainsHeading}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {t.pages.info.domains.map((domain) => (
-                <article
-                  key={domain.title}
-                  className="rounded-xl border border-slate-800/80 bg-[#111827] p-5 sm:p-6 space-y-2.5"
-                >
-                  <h3 className="text-base font-semibold text-white">
-                    {domain.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-slate-400">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {info.domains.map((domain, idx) => (
+                <div key={domain.title} className="lab-panel flex flex-col gap-2.5 p-5 sm:p-6">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[var(--color-accent)]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="text-base font-bold text-[var(--color-ink)]">{domain.title}</h3>
+                  <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
                     {domain.summary}
                   </p>
-                  <p className="text-xs text-slate-500 pt-1">
+                  <p className="mt-auto pt-2 font-mono text-xs leading-relaxed text-[var(--color-ink-muted)]">
                     {domain.examples}
                   </p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="pt-8 border-t border-slate-800/80 space-y-6">
-            <div>
-              <h2 className="text-xl font-bold text-white">
-                {t.pages.info.processHeading}
-              </h2>
-              <p className="mt-1.5 text-sm text-slate-400">
-                {t.pages.info.processLead}
-              </p>
-            </div>
-
-            <div className="divide-y divide-slate-800/70">
-              {t.pages.info.steps.map((step) => (
-                <div
-                  key={step.number}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-4"
-                >
-                  <div className="md:col-span-4 flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-[#00D4FF] tabular-nums">
-                      {step.number}.
-                    </span>
-                    <h3 className="text-[15px] font-semibold text-white">
-                      {step.title}
-                    </h3>
-                  </div>
-                  <div className="md:col-span-8 space-y-1">
-                    <p className="text-sm text-slate-300 leading-relaxed">
-                      {step.description}
-                    </p>
-                    <p className="text-xs text-slate-500">{step.detail}</p>
-                  </div>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      )}
+          </section>
 
-      {page === 'guide' && (
-        <div className="space-y-10 max-w-3xl">
-          <div>
-            <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-3">
-              {t.pages.guide.kicker}
-            </p>
-            <h1
-              className="font-bold tracking-tight text-white leading-[1.12]"
-              style={{
-                fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                textWrap: 'balance',
-              }}
-            >
-              {t.pages.guide.heading}
-            </h1>
-            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-slate-400">
-              {t.pages.guide.lead}
-            </p>
-          </div>
+          <section className="mt-12 space-y-5">
+            <div className="space-y-2">
+              <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--color-ink)]">
+                {info.processHeading}
+              </h2>
+              <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                {info.processLead}
+              </p>
+            </div>
+            <ol className="divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]">
+              {info.steps.map((step) => (
+                <li
+                  key={step.number}
+                  className="grid grid-cols-1 gap-2 p-5 sm:grid-cols-[56px_1fr] sm:gap-4 sm:p-6"
+                >
+                  <span className="font-mono text-sm font-semibold tabular-nums text-[var(--color-accent)]">
+                    {step.number}
+                  </span>
+                  <div className="space-y-1.5">
+                    <h3 className="text-base font-bold text-[var(--color-ink)]">{step.title}</h3>
+                    <p className="max-w-[60ch] text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                      {step.description}
+                    </p>
+                    <p className="font-mono text-xs text-[var(--color-ink-muted)]">{step.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-          <div className="divide-y divide-slate-800/70 border-t border-b border-slate-800/70">
-            {t.pages.guide.steps.map((step) => (
-              <div key={step.number} className="py-5 flex items-start gap-4">
-                <span className="font-mono text-xs text-[#00D4FF] tabular-nums mt-1 shrink-0">
-                  {step.number}.
+          {renderCtaPanel()}
+        </article>
+      </div>
+    );
+  }
+
+  if (page === 'guide') {
+    const g = t.pages.guide;
+    return (
+      <div className="lab-workbench-grid flex-1 py-12 sm:py-16">
+        <article className="lab-shell-narrow">
+          <header className="space-y-4">
+            <p className="lab-kicker">{g.kicker}</p>
+            <h1 className="lab-heading-page">{g.heading}</h1>
+            <p className="max-w-[65ch] text-[16px] leading-[1.7] text-[var(--color-ink-secondary)]">
+              {g.lead}
+            </p>
+          </header>
+
+          <ol className="mt-10 divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]">
+            {g.steps.map((step) => (
+              <li
+                key={step.number}
+                className="grid grid-cols-1 gap-2 p-5 sm:grid-cols-[56px_1fr] sm:gap-4 sm:p-6"
+              >
+                <span className="font-mono text-sm font-semibold tabular-nums text-[var(--color-accent)]">
+                  {step.number}
                 </span>
-                <div>
-                  <h2 className="text-base font-semibold text-white">
-                    {step.title}
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                <div className="space-y-1.5">
+                  <h2 className="text-base font-bold text-[var(--color-ink)]">{step.title}</h2>
+                  <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-ink-secondary)]">
                     {step.description}
                   </p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
 
-          <div className="rounded-xl border border-slate-800/80 bg-[#111827] p-5 sm:p-6 space-y-3">
-            <div className="flex items-center gap-2 text-white">
-              <ShieldAlert className="h-4 w-4 text-[#00D4FF]" />
-              <h2 className="text-sm font-semibold">
-                {t.pages.guide.safetyHeading}
-              </h2>
+          <section className="lab-panel mt-8 p-6 sm:p-7">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
+              <h2 className="text-base font-bold text-[var(--color-ink)]">{g.safetyHeading}</h2>
             </div>
-            <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
-              {t.pages.guide.safetyItems.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="text-slate-500 mt-0.5" aria-hidden="true">
-                    ·
-                  </span>
+            <ul className="mt-4 space-y-2.5">
+              {g.safetyItems.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-[var(--color-ink-secondary)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      )}
+          </section>
 
-      {page === 'faq' && (
-        <div className="space-y-8 max-w-3xl">
-          <div>
-            <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-3">
-              {t.pages.faq.kicker}
-            </p>
-            <h1
-              className="font-bold tracking-tight text-white leading-[1.12]"
-              style={{
-                fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                textWrap: 'balance',
-              }}
-            >
-              {t.pages.faq.heading}
-            </h1>
-            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-slate-400">
-              {t.pages.faq.lead}
-            </p>
-          </div>
+          {renderCtaPanel()}
+        </article>
+      </div>
+    );
+  }
 
-          <div className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80">
-            {t.pages.faq.items.map((item, idx) => {
-              const isOpen = openFaq === idx;
+  if (page === 'faq') {
+    const f = t.pages.faq;
+    return (
+      <div className="lab-workbench-grid flex-1 py-12 sm:py-16">
+        <article className="lab-shell-narrow">
+          <header className="space-y-4">
+            <p className="lab-kicker">{f.kicker}</p>
+            <h1 className="lab-heading-page">{f.heading}</h1>
+            <p className="max-w-[65ch] text-[16px] leading-[1.7] text-[var(--color-ink-secondary)]">
+              {f.lead}
+            </p>
+          </header>
+
+          <div className="mt-10 divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]">
+            {f.items.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              const triggerId = `faq-trigger-${idx}`;
+              const panelId = `faq-panel-${idx}`;
               return (
                 <div key={item.question}>
                   <button
+                    id={triggerId}
                     type="button"
                     aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 py-4 sm:py-5 text-left cursor-pointer group"
+                    aria-controls={panelId}
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-150 hover:bg-[var(--color-canvas)] sm:px-6"
                   >
-                    <span className="text-sm sm:text-[15px] font-semibold text-slate-100 group-hover:text-white transition-colors">
+                    <span className="text-[15px] font-semibold leading-snug text-[var(--color-ink)]">
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#00D4FF]' : ''
+                      aria-hidden="true"
+                      className={`h-4 w-4 shrink-0 text-[var(--color-ink-muted)] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[var(--color-accent)]' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <p className="pb-5 text-sm leading-relaxed text-slate-400 pr-8">
-                      {item.answer}
-                    </p>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      className="anim-message px-5 pb-5 sm:px-6 sm:pb-6"
+                    >
+                      <p className="max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-secondary)]">
+                        {item.answer}
+                      </p>
+                    </div>
                   )}
                 </div>
               );
             })}
           </div>
-        </div>
-      )}
 
-      {page === 'terms' && (
-        <div className="space-y-8 max-w-3xl">
-          <div>
-            <p className="font-mono text-xs tracking-[0.16em] text-[#00D4FF] mb-3">
-              {t.pages.terms.kicker}
-            </p>
-            <h1
-              className="font-bold tracking-tight text-white leading-[1.12]"
-              style={{
-                fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
-                textWrap: 'balance',
-              }}
-            >
-              {t.pages.terms.heading}
-            </h1>
-            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-slate-400">
-              {t.pages.terms.lead}
-            </p>
-          </div>
-
-          <div className="divide-y divide-slate-800/70 border-t border-b border-slate-800/70">
-            {t.pages.terms.sections.map((section) => (
-              <div key={section.title} className="py-5 space-y-2">
-                <h2 className="text-base font-semibold text-white">
-                  {section.title}
-                </h2>
-                <p className="text-sm leading-relaxed text-slate-400">
-                  {section.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Subtle single-CTA invitation at bottom of info pages (no WhatsApp) */}
-      <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm sm:text-base font-medium text-slate-200">
-          {t.pages.ctaPrompt}
-        </p>
-        <button
-          type="button"
-          onClick={onStartConsultation}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#2583FF] px-6 text-sm font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#3B93FF] active:scale-[0.98] transition-all"
-        >
-          <span>{t.pages.ctaButton}</span>
-          <ArrowRight className="h-4 w-4" />
-        </button>
+          {renderCtaPanel()}
+        </article>
       </div>
-    </section>
+    );
+  }
+
+  // page === 'terms'
+  const terms = t.pages.terms;
+  return (
+    <div className="lab-workbench-grid flex-1 py-12 sm:py-16">
+      <article className="lab-shell-narrow">
+        <header className="space-y-4">
+          <p className="lab-kicker">{terms.kicker}</p>
+          <h1 className="lab-heading-page">{terms.heading}</h1>
+          <p className="max-w-[65ch] text-[16px] leading-[1.7] text-[var(--color-ink-secondary)]">
+            {terms.lead}
+          </p>
+        </header>
+
+        <div className="mt-10 divide-y divide-[var(--color-border)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]">
+          {terms.sections.map((section) => (
+            <section key={section.title} className="space-y-2 p-5 sm:p-6">
+              <h2 className="text-base font-bold text-[var(--color-ink)]">{section.title}</h2>
+              <p className="max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-secondary)]">
+                {section.body}
+              </p>
+            </section>
+          ))}
+        </div>
+
+        {renderCtaPanel()}
+      </article>
+    </div>
   );
 };
+
+export default InfoPages;

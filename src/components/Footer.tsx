@@ -9,49 +9,57 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { t } = useLanguage();
 
-  const links: { label: string; page: Exclude<PageId, 'home'> }[] = [
-    { label: t.nav.about, page: 'about' },
-    { label: t.nav.info, page: 'info' },
-    { label: t.nav.guide, page: 'guide' },
-    { label: t.nav.faq, page: 'faq' },
-    { label: t.nav.terms, page: 'terms' },
+  const links: Array<{ id: PageId; label: string }> = [
+    { id: 'about', label: t.nav.about },
+    { id: 'info', label: t.nav.info },
+    { id: 'guide', label: t.nav.guide },
+    { id: 'faq', label: t.nav.faq },
+    { id: 'terms', label: t.nav.terms },
   ];
 
   return (
-    <footer className="border-t border-slate-800/70 bg-[#080B12] py-10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 border-b border-slate-800/70">
-          <div className="space-y-1">
-            <p className="text-sm font-bold tracking-tight text-white">
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)]">
+      <div className="lab-shell py-8 sm:py-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div className="space-y-1.5">
+            <p className="font-sans text-sm font-bold tracking-[-0.01em] text-[var(--color-ink)]">
               {t.footer.copyright}
             </p>
-            <p className="text-xs text-slate-400">
-              {t.footer.subtitle} · {t.footer.tagline}
+            <p className="text-sm text-[var(--color-ink-secondary)]">
+              {t.footer.subtitle}{' '}
+              <span className="font-mono text-xs text-[var(--color-ink-muted)]">
+                {t.footer.tagline}
+              </span>
             </p>
-            <p className="text-xs text-slate-500">{t.footer.remoteInfo}</p>
+            <p className="font-mono text-xs text-[var(--color-ink-muted)]">{t.footer.remoteInfo}</p>
           </div>
 
           <nav
             aria-label={t.footer.navAriaLabel}
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1"
           >
             {links.map((link) => (
-              <button
-                key={link.page}
-                type="button"
-                onClick={() => onNavigate(link.page)}
-                className="hover:text-white cursor-pointer transition-colors"
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(link.id);
+                }}
+                className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap text-sm font-medium text-[var(--color-ink-muted)] transition-colors duration-150 hover:text-[var(--color-accent)]"
               >
                 {link.label}
-              </button>
+              </a>
             ))}
           </nav>
         </div>
 
-        <p className="pt-5 text-xs leading-relaxed text-slate-500 max-w-3xl">
+        <p className="mt-6 max-w-[72ch] border-t border-[var(--color-border-subtle)] pt-5 text-xs leading-relaxed text-[var(--color-ink-muted)]">
           {t.footer.disclaimer}
         </p>
       </div>
     </footer>
   );
 };
+
+export default Footer;

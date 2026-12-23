@@ -670,7 +670,18 @@ export const en: TranslationDictionary = {
     disclaimer:
       'Estimates shown during consultation are not final quotes. All remote work requires customer authorization and initial technician review.',
   },
-  toast: {
-    closeAria: 'Close notification',
+  ui: {
+    skipToContent: 'Skip to main content',
+    progressLabel: 'Consultation progress',
+    typingStatus: 'HK-Z Assistant is preparing the next question',
+    expandAssistant: 'Expand view',
+    collapseAssistant: 'Exit expanded view',
+    jumpToAssistant: 'Start Consultation',
+    workflowLabel: 'How it works',
+    workflowSteps: [
+      { index: '01', title: 'Describe device & symptoms' },
+      { index: '02', title: 'Review recommendation & estimate' },
+      { index: '03', title: 'Send summary to WhatsApp' },
+    ],
   },
 };

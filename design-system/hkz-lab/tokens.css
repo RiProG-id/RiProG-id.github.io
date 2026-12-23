@@ -1,0 +1,37 @@
+/* HK-Z LAB Design Tokens — Reference Mirror of src/index.css */
+
+:root {
+  --color-canvas: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-surface-recessed: #EBEEF3;
+  --color-surface-tint: #EDF7F6;
+  --color-backdrop: rgba(11, 18, 32, 0.48);
+
+  --color-border-subtle: #E2E7EF;
+  --color-border: #D5DCE6;
+  --color-border-strong: #B8C3D2;
+  --color-border-accent: #0F766E;
+
+  --color-ink: #0B1220;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #526072;
+
+  --color-cta: #0B1220;
+  --color-cta-hover: #1F2937;
+  --color-accent: #0F766E;
+  --color-accent-hover: #0D5F59;
+
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: rgba(217, 119, 6, 0.42);
+  --color-warning-text: #92400E;
+
+  --color-error-bg: #FFF1F2;
+  --color-error-border: rgba(190, 18, 60, 0.35);
+  --color-error-text: #BE123C;
+
+  --ease-lab: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 200ms;
+  --duration-dialog: 240ms;
+}

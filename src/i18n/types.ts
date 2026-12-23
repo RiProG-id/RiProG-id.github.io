@@ -250,7 +250,14 @@ export interface TranslationDictionary {
     navAriaLabel: string;
     disclaimer: string;
   };
-  toast: {
-    closeAria: string;
+  ui: {
+    skipToContent: string;
+    progressLabel: string;
+    typingStatus: string;
+    expandAssistant: string;
+    collapseAssistant: string;
+    jumpToAssistant: string;
+    workflowLabel: string;
+    workflowSteps: Array<{ index: string; title: string }>;
   };
 }

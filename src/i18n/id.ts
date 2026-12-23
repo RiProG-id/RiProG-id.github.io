@@ -670,7 +670,18 @@ export const id: TranslationDictionary = {
     disclaimer:
       'Estimasi biaya selama konsultasi bukan harga final. Seluruh pengerjaan remote memerlukan persetujuan pelanggan dan pemeriksaan awal teknisi.',
   },
-  toast: {
-    closeAria: 'Tutup notifikasi',
+  ui: {
+    skipToContent: 'Loncat ke konten utama',
+    progressLabel: 'Progres konsultasi',
+    typingStatus: 'Asisten HK-Z sedang menyiapkan pertanyaan berikutnya',
+    expandAssistant: 'Perluas tampilan',
+    collapseAssistant: 'Tutup tampilan penuh',
+    jumpToAssistant: 'Mulai Konsultasi',
+    workflowLabel: 'Alur konsultasi',
+    workflowSteps: [
+      { index: '01', title: 'Ceritakan perangkat & keluhan' },
+      { index: '02', title: 'Lihat rekomendasi & estimasi' },
+      { index: '03', title: 'Kirim ringkasan ke WhatsApp' },
+    ],
   },
 };

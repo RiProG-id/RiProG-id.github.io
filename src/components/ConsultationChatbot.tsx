@@ -5,7 +5,9 @@ import {
   ArrowRight,
   Edit3,
   ExternalLink,
+  Maximize2,
   MessageCircle,
+  Minimize2,
   RotateCcw,
   ShieldAlert,
   SkipForward,
@@ -30,36 +32,89 @@ import {
   getNextStep,
   getPreviousStep,
   getStepProgress,
-  INITIAL_CONSULTATION_ANSWERS,
 } from '../utils/consultationEngine';
 
 interface ConsultationChatbotProps {
-  isOpen: boolean;
-  onClose: () => void;
+  mode: 'embedded' | 'modal';
+  answers: ConsultationAnswers;
+  setAnswers: React.Dispatch<React.SetStateAction<ConsultationAnswers>>;
+  currentStep: ConsultationStepId;
+  setCurrentStep: React.Dispatch<React.SetStateAction<ConsultationStepId>>;
+  hasIntroduced: boolean;
+  setHasIntroduced: React.Dispatch<React.SetStateAction<boolean>>;
+  onRestart: () => void;
+  onToggleExpand?: () => void;
+  onClose?: () => void;
 }
 
-const QUICK_BRANDS = ['Xiaomi', 'Redmi', 'POCO', 'Samsung', 'Realme', 'OPPO', 'Vivo', 'OnePlus', 'Pixel'];
+const QUICK_BRANDS = [
+  'Xiaomi',
+  'Redmi',
+  'POCO',
+  'Samsung',
+  'Realme',
+  'OPPO',
+  'Vivo',
+  'OnePlus',
+  'Pixel',
+];
+
+function getInitialDraft(step: ConsultationStepId, answers: ConsultationAnswers): string {
+  switch (step) {
+    case 'goal':
+      return answers.goalCustomText;
+    case 'name':
+      return answers.name;
+    case 'device':
+      return answers.device;
+    case 'androidVersion':
+      return answers.androidVersion;
+    case 'condition':
+      return answers.conditionCustomText;
+    case 'issueDetail':
+      return answers.issueDetail;
+    case 'priorActions':
+      return answers.priorActions;
+    case 'notes':
+      return answers.notes;
+    default:
+      return '';
+  }
+}
 
 export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
-  isOpen,
+  mode,
+  answers,
+  setAnswers,
+  currentStep,
+  setCurrentStep,
+  hasIntroduced,
+  setHasIntroduced,
+  onRestart,
+  onToggleExpand,
   onClose,
 }) => {
   const { t } = useLanguage();
   const c = t.chat;
+  const isModal = mode === 'modal';
 
-  const [answers, setAnswers] = useState<ConsultationAnswers>(INITIAL_CONSULTATION_ANSWERS);
-  const [currentStep, setCurrentStep] = useState<ConsultationStepId>('goal');
-  const [draft, setDraft] = useState<string>('');
+  const titleId = `hkz-chat-title-${mode}`;
+  const inputId = `hkz-chat-input-${mode}`;
+  const errorId = `hkz-chat-error-${mode}`;
+  const previewId = `hkz-chat-preview-${mode}`;
+
+  const [draft, setDraft] = useState<string>(() => getInitialDraft(currentStep, answers));
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [isTyping, setIsTyping] = useState<boolean>(false);
-  const [introStage, setIntroStage] = useState<0 | 1 | 2>(0);
+  const [introStage, setIntroStage] = useState<0 | 1 | 2>(() =>
+    hasIntroduced || currentStep !== 'goal' ? 2 : 0
+  );
   const [showPreview, setShowPreview] = useState<boolean>(false);
 
-  const scrollEndRef = useRef<HTMLDivElement | null>(null);
+  const threadRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
   const typingTimerRef = useRef<number | null>(null);
   const introTimerRef = useRef<number | null>(null);
-  const wasOpenRef = useRef<boolean>(false);
 
   const clearTimers = () => {
     if (typingTimerRef.current !== null) {
@@ -72,29 +127,31 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
     }
   };
 
-  // Gentle greeting cadence on first open
+  // Gentle greeting cadence only once per session
   useEffect(() => {
-    if (isOpen && !wasOpenRef.current) {
-      wasOpenRef.current = true;
-      if (currentStep === 'goal' && introStage === 0) {
-        introTimerRef.current = window.setTimeout(() => {
-          setIntroStage(1);
-          introTimerRef.current = window.setTimeout(() => {
-            setIntroStage(2);
-          }, 320);
-        }, 280);
-      } else {
+    if (hasIntroduced || currentStep !== 'goal') {
+      setIntroStage(2);
+      return;
+    }
+    introTimerRef.current = window.setTimeout(() => {
+      setIntroStage(1);
+      introTimerRef.current = window.setTimeout(() => {
         setIntroStage(2);
-      }
-    }
-    if (!isOpen) {
-      wasOpenRef.current = false;
-    }
-  }, [isOpen, currentStep, introStage]);
+        setHasIntroduced(true);
+      }, 280);
+    }, 240);
 
-  // Body scroll lock & Escape handler while open
+    return () => {
+      if (introTimerRef.current !== null) {
+        window.clearTimeout(introTimerRef.current);
+        introTimerRef.current = null;
+      }
+    };
+  }, [hasIntroduced, currentStep, setHasIntroduced]);
+
+  // Body scroll lock & Escape handler while in expanded modal mode
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isModal || !onClose) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -109,64 +166,38 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isModal, onClose]);
 
   useEffect(() => {
     return () => clearTimers();
   }, []);
 
-  // Auto-scroll smoothly when messages or typing state changes
+  // Scroll only the internal conversation thread — never yank the outer page window
   useEffect(() => {
-    if (!isOpen) return;
+    const el = threadRef.current;
+    if (!el) return;
+    if (!hasIntroduced && currentStep === 'goal' && !isModal && !isTyping) {
+      return;
+    }
     const timer = window.setTimeout(() => {
-      scrollEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     }, 60);
     return () => window.clearTimeout(timer);
-  }, [isOpen, currentStep, isTyping, introStage, showPreview]);
+  }, [currentStep, isTyping, introStage, showPreview, isModal, hasIntroduced]);
 
-  // Keep draft synchronized when jumping to a step to edit
-  const syncDraftForStep = (step: ConsultationStepId, nextAnswers: ConsultationAnswers) => {
-    switch (step) {
-      case 'goal':
-        setDraft(nextAnswers.goalCustomText);
-        break;
-      case 'name':
-        setDraft(nextAnswers.name);
-        break;
-      case 'device':
-        setDraft(nextAnswers.device);
-        break;
-      case 'androidVersion':
-        setDraft(nextAnswers.androidVersion);
-        break;
-      case 'condition':
-        setDraft(nextAnswers.conditionCustomText);
-        break;
-      case 'issueDetail':
-        setDraft(nextAnswers.issueDetail);
-        break;
-      case 'priorActions':
-        setDraft(nextAnswers.priorActions);
-        break;
-      case 'notes':
-        setDraft(nextAnswers.notes);
-        break;
-      default:
-        setDraft('');
-    }
-  };
-
-  // Focus text input gently after typing indicator settles
+  // Focus text input gently only in modal mode or after user starts interacting
   useEffect(() => {
-    if (!isOpen || isTyping || currentStep === 'summary' || currentStep === 'remoteMethod') return;
+    if (isTyping || currentStep === 'summary' || currentStep === 'remoteMethod') return;
     if (currentStep === 'goal' && introStage < 2) return;
+    if (!isModal && currentStep === 'goal') return;
+
     const timer = window.setTimeout(() => {
       if (window.matchMedia('(min-width: 640px)').matches) {
         inputRef.current?.focus({ preventScroll: true });
       }
-    }, 120);
+    }, 100);
     return () => window.clearTimeout(timer);
-  }, [isOpen, isTyping, currentStep, introStage]);
+  }, [isModal, isTyping, currentStep, introStage]);
 
   const activeSteps = useMemo(() => getActiveSteps(answers), [answers]);
   const completedSteps = useMemo(() => {
@@ -199,14 +230,15 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
     clearTimers();
     setErrorMsg('');
     setAnswers(nextAnswers);
+    setHasIntroduced(true);
     setShowPreview(false);
     setIsTyping(true);
 
     typingTimerRef.current = window.setTimeout(() => {
       setIsTyping(false);
       setCurrentStep(nextStep);
-      syncDraftForStep(nextStep, nextAnswers);
-    }, 340);
+      setDraft(getInitialDraft(nextStep, nextAnswers));
+    }, 300);
   };
 
   const handleSelectGoal = (goalId: ConsultationGoalId) => {
@@ -215,8 +247,7 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       goal: goalId,
       goalCustomText: '',
     };
-    const nextStep = getNextStep('goal', nextAnswers);
-    transitionToStep(nextStep, nextAnswers);
+    transitionToStep(getNextStep('goal', nextAnswers), nextAnswers);
   };
 
   const handleSubmitGoalText = () => {
@@ -234,8 +265,7 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       condition: detectedCondition ?? answers.condition,
       issueDetail: answers.issueDetail || text,
     };
-    const nextStep = getNextStep('goal', nextAnswers);
-    transitionToStep(nextStep, nextAnswers);
+    transitionToStep(getNextStep('goal', nextAnswers), nextAnswers);
   };
 
   const handleSelectCondition = (conditionId: ConditionId) => {
@@ -244,8 +274,7 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       condition: conditionId,
       conditionCustomText: '',
     };
-    const nextStep = getNextStep('condition', nextAnswers);
-    transitionToStep(nextStep, nextAnswers);
+    transitionToStep(getNextStep('condition', nextAnswers), nextAnswers);
   };
 
   const handleSubmitConditionText = () => {
@@ -260,8 +289,7 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       condition: detected ?? 'unknown',
       conditionCustomText: text,
     };
-    const nextStep = getNextStep('condition', nextAnswers);
-    transitionToStep(nextStep, nextAnswers);
+    transitionToStep(getNextStep('condition', nextAnswers), nextAnswers);
   };
 
   const handleSelectRemote = (remoteId: RemoteOptionId) => {
@@ -269,8 +297,7 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       ...answers,
       remoteMethod: remoteId,
     };
-    const nextStep = getNextStep('remoteMethod', nextAnswers);
-    transitionToStep(nextStep, nextAnswers);
+    transitionToStep(getNextStep('remoteMethod', nextAnswers), nextAnswers);
   };
 
   const handleNextTextStep = () => {
@@ -284,7 +311,6 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       handleSubmitConditionText();
       return;
     }
-
     if (currentStep === 'device') {
       if (!val) {
         setErrorMsg(c.requiredValidation);
@@ -294,7 +320,6 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       transitionToStep(getNextStep('device', nextAnswers), nextAnswers);
       return;
     }
-
     if (currentStep === 'issueDetail') {
       if (!val) {
         setErrorMsg(c.requiredValidation);
@@ -304,25 +329,21 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
       transitionToStep(getNextStep('issueDetail', nextAnswers), nextAnswers);
       return;
     }
-
     if (currentStep === 'name') {
       const nextAnswers = { ...answers, name: val };
       transitionToStep(getNextStep('name', nextAnswers), nextAnswers);
       return;
     }
-
     if (currentStep === 'androidVersion') {
       const nextAnswers = { ...answers, androidVersion: val };
       transitionToStep(getNextStep('androidVersion', nextAnswers), nextAnswers);
       return;
     }
-
     if (currentStep === 'priorActions') {
       const nextAnswers = { ...answers, priorActions: val };
       transitionToStep(getNextStep('priorActions', nextAnswers), nextAnswers);
       return;
     }
-
     if (currentStep === 'notes') {
       const nextAnswers = { ...answers, notes: val };
       transitionToStep(getNextStep('notes', nextAnswers), nextAnswers);
@@ -351,31 +372,28 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
     setErrorMsg('');
     setShowPreview(false);
     setCurrentStep(targetStep);
-    syncDraftForStep(targetStep, answers);
+    setDraft(getInitialDraft(targetStep, answers));
   };
 
   const handleBack = () => {
     const prev = getPreviousStep(currentStep, answers);
-    if (prev) {
-      handleJumpBackToStep(prev);
-    }
+    if (prev) handleJumpBackToStep(prev);
   };
 
   const handleRestart = () => {
     clearTimers();
-    setAnswers(INITIAL_CONSULTATION_ANSWERS);
     setDraft('');
     setErrorMsg('');
     setIsTyping(false);
     setShowPreview(false);
-    setCurrentStep('goal');
     setIntroStage(2);
+    onRestart();
+    setHasIntroduced(true);
   };
 
   const getBotPromptText = (step: ConsultationStepId): string => {
     if (step === 'issueDetail') {
-      const goalKey = answers.goal ?? 'consult';
-      return c.prompts.issueDetail[goalKey];
+      return c.prompts.issueDetail[answers.goal ?? 'consult'];
     }
     return c.prompts[step];
   };
@@ -424,7 +442,10 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
           ? formatTemplate(c.acks.androidWithVal, { value: answers.androidVersion.trim() })
           : c.acks.androidSkipped;
       case 'condition':
-        if (answers.conditionCustomText.trim() && (!answers.condition || answers.condition === 'unknown')) {
+        if (
+          answers.conditionCustomText.trim() &&
+          (!answers.condition || answers.condition === 'unknown')
+        ) {
           return c.acks.conditionCustom;
         }
         return answers.condition ? c.acks.condition[answers.condition] : null;
@@ -443,7 +464,9 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
     }
   };
 
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleNextTextStep();
@@ -462,574 +485,659 @@ export const ConsultationChatbot: React.FC<ConsultationChatbotProps> = ({
   const activeGoalKey: ConsultationGoalId = answers.goal ?? 'consult';
   const prevStepAvailable = getPreviousStep(currentStep, answers) !== null;
   const direction = c.directions[recommendation.directionKey];
+  const inputDisabled = isTyping || (currentStep === 'goal' && introStage < 2);
 
-  if (!isOpen) return null;
-
-  return (
+  const workbenchContent = (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#04060A]/80 backdrop-blur-sm sm:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label={c.modalAria}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      className={
+        isModal
+          ? 'anim-dialog flex h-[100dvh] w-full flex-col overflow-hidden bg-[var(--color-surface)] sm:h-[min(88vh,780px)] sm:max-w-[760px] sm:rounded-[var(--radius-xl)] sm:border sm:border-[var(--color-border)] sm:shadow-[var(--shadow-lg)]'
+          : 'lab-workbench-frame flex h-[600px] max-h-[82svh] w-full flex-col overflow-hidden lg:h-[640px]'
+      }
     >
-      <div className="chat-modal-in flex flex-col w-full h-[100dvh] sm:h-[min(88vh,780px)] sm:max-w-3xl bg-[#0B101B] sm:rounded-2xl border-0 sm:border sm:border-slate-800/90 shadow-2xl overflow-hidden">
-        {/* Header */}
-        <header className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 h-16 border-b border-slate-800/80 bg-[#080B12]">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="h-9 w-9 rounded-lg bg-[#111D30] border border-slate-700/70 flex items-center justify-center shrink-0">
-              <Wrench className="h-4 w-4 text-[#00D4FF]" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-white truncate">
-                {c.assistantName}
-              </p>
-              <p className="text-[11.5px] text-slate-400 truncate">
-                {c.assistantSubtitle}
-              </p>
-            </div>
+      {/* Instrument Header */}
+      <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--color-accent)]/20 bg-[var(--color-surface-tint)] text-[var(--color-accent)]">
+            <Wrench className="h-4 w-4" aria-hidden="true" />
           </div>
+          <div className="min-w-0">
+            <h2
+              id={titleId}
+              className="truncate font-sans text-sm font-bold tracking-[-0.01em] text-[var(--color-ink)]"
+            >
+              {c.assistantName}
+            </h2>
+            <p className="truncate text-[11.5px] font-medium text-[var(--color-ink-muted)]">
+              {c.assistantSubtitle}
+            </p>
+          </div>
+        </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            {prevStepAvailable && (
+        <div className="flex shrink-0 items-center gap-1">
+          {prevStepAvailable && (
+            <button
+              type="button"
+              onClick={handleBack}
+              className="lab-btn-ghost h-11 min-w-[44px] px-2.5 sm:h-9 sm:min-w-0"
+              aria-label={c.back}
+              title={c.back}
+            >
+              <ArrowLeft className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{c.back}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={handleRestart}
+            className="lab-btn-ghost h-11 min-w-[44px] px-2.5 sm:h-9 sm:min-w-0"
+            aria-label={c.restart}
+            title={c.restart}
+          >
+            <RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">{c.restart}</span>
+          </button>
+
+          {!isModal && onToggleExpand && (
+            <button
+              type="button"
+              onClick={onToggleExpand}
+              className="lab-btn-ghost h-11 w-11 sm:h-9 sm:w-9"
+              aria-label={t.ui.expandAssistant}
+              title={t.ui.expandAssistant}
+            >
+              <Maximize2 className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+
+          {isModal && onClose && (
+            <>
               <button
                 type="button"
-                onClick={handleBack}
-                className="inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 cursor-pointer transition-colors"
-                aria-label={c.back}
+                onClick={onClose}
+                className="lab-btn-ghost hidden h-9 w-9 sm:inline-flex"
+                aria-label={t.ui.collapseAssistant}
+                title={t.ui.collapseAssistant}
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{c.back}</span>
+                <Minimize2 className="h-4 w-4" aria-hidden="true" />
               </button>
-            )}
-
-            <button
-              type="button"
-              onClick={handleRestart}
-              className="inline-flex h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/70 cursor-pointer transition-colors"
-              aria-label={c.restart}
-              title={c.restart}
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{c.restart}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/70 cursor-pointer transition-colors"
-              aria-label={c.close}
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        </header>
-
-        {/* Subtle Progress Hairline */}
-        <div className="shrink-0 bg-[#080B12] px-4 sm:px-6 pb-2.5 pt-2 border-b border-slate-800/60">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
-            <span className="tabular-nums">
-              {currentStep === 'summary'
-                ? c.summary.heading
-                : formatTemplate(c.stepLabel, {
-                    current: progress.current,
-                    total: progress.total,
-                  })}
-            </span>
-            <span className="font-mono tabular-nums text-[#00D4FF]">
-              {progress.percent}%
-            </span>
-          </div>
-          <div className="h-1 w-full rounded-full bg-slate-800/80 overflow-hidden">
-            <div
-              className="h-full bg-[#2583FF] transition-all duration-300 ease-out"
-              style={{ width: `${progress.percent}%` }}
-            />
-          </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="lab-btn-ghost h-11 w-11 sm:h-9 sm:w-9"
+                aria-label={c.close}
+                title={c.close}
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </>
+          )}
         </div>
+      </header>
 
-        {/* Scrollable Conversation Area */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
-          {/* Opening Greeting */}
-          <div className="chat-message-in flex flex-col items-start gap-2 max-w-[88%] sm:max-w-[82%]">
-            <div className="rounded-2xl rounded-tl-sm bg-[#121A29] border border-slate-800/80 px-4 py-3 text-sm leading-relaxed text-slate-200">
-              {c.greeting1}
-            </div>
-            {introStage >= 1 && (
-              <div className="chat-message-in rounded-2xl rounded-tl-sm bg-[#121A29] border border-slate-800/80 px-4 py-3 text-sm leading-relaxed text-slate-200">
-                {c.greeting2}
-              </div>
-            )}
+      {/* Progress Readout */}
+      <div className="shrink-0 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-4 pt-2.5 pb-2.5 sm:px-6">
+        <div className="mb-1.5 flex items-center justify-between gap-2 text-[11.5px] font-medium text-[var(--color-ink-muted)]">
+          <span className="tabular-nums">
+            {currentStep === 'summary'
+              ? c.summary.heading
+              : formatTemplate(c.stepLabel, {
+                  current: progress.current,
+                  total: progress.total,
+                })}
+          </span>
+          <span className="font-mono font-semibold tabular-nums text-[var(--color-accent)]">
+            {progress.percent}%
+          </span>
+        </div>
+        <div
+          role="progressbar"
+          aria-label={t.ui.progressLabel}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress.percent}
+          className="lab-progress-track rounded-full"
+        >
+          <div
+            className="lab-progress-bar rounded-full"
+            style={{ transform: `scaleX(${progress.percent / 100})` }}
+          />
+        </div>
+      </div>
+
+      {/* Scrollable Conversation Thread */}
+      <div
+        ref={threadRef}
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        className="flex-1 space-y-4 overflow-y-auto bg-[var(--color-surface)] px-4 py-5 sm:px-6"
+      >
+        {/* Opening Greeting */}
+        <div className="anim-message flex max-w-[90%] flex-col items-start gap-2 sm:max-w-[82%]">
+          <div className="rounded-2xl rounded-tl-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] px-4 py-3 text-[14px] leading-[1.6] text-[var(--color-ink)]">
+            {c.greeting1}
           </div>
-
-          {/* Answered Step History */}
-          {completedSteps.map((stepId) => {
-            const ack = getBotAckText(stepId);
-            return (
-              <React.Fragment key={stepId}>
-                {/* Assistant question */}
-                <div className="flex flex-col items-start max-w-[88%] sm:max-w-[82%]">
-                  <div className="rounded-2xl rounded-tl-sm bg-[#121A29] border border-slate-800/80 px-4 py-3 text-sm leading-relaxed text-slate-200">
-                    {getBotPromptText(stepId)}
-                  </div>
-                </div>
-
-                {/* User reply with edit affordance */}
-                <div className="flex flex-col items-end gap-1 ml-auto max-w-[88%] sm:max-w-[80%]">
-                  <div className="rounded-2xl rounded-tr-sm bg-[#2583FF] px-4 py-2.5 text-sm leading-relaxed text-white">
-                    {getUserBubbleText(stepId)}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleJumpBackToStep(stepId)}
-                    className="inline-flex items-center gap-1 px-1 text-[11px] text-slate-500 hover:text-[#00D4FF] cursor-pointer transition-colors"
-                  >
-                    <Edit3 className="h-3 w-3" />
-                    {c.edit}
-                  </button>
-                </div>
-
-                {/* Assistant contextual acknowledgment */}
-                {ack && (
-                  <div className="flex flex-col items-start max-w-[88%] sm:max-w-[82%]">
-                    <div className="rounded-2xl rounded-tl-sm bg-[#121A29] border border-slate-800/80 px-4 py-3 text-sm leading-relaxed text-slate-300">
-                      {ack}
-                    </div>
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })}
-
-          {/* Typing indicator */}
-          {(isTyping || (currentStep === 'goal' && introStage < 2)) && (
-            <div className="chat-message-in flex items-center gap-1.5 rounded-2xl rounded-tl-sm bg-[#121A29] border border-slate-800/80 px-4 py-3 w-fit">
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-400 typing-dot-1" />
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-400 typing-dot-2" />
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-400 typing-dot-3" />
+          {introStage >= 1 && (
+            <div className="anim-message rounded-2xl rounded-tl-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] px-4 py-3 text-[14px] leading-[1.6] text-[var(--color-ink)]">
+              {c.greeting2}
             </div>
           )}
-
-          {/* Current Active Bot Prompt */}
-          {!isTyping && !(currentStep === 'goal' && introStage < 2) && (
-            <div className="chat-message-in flex flex-col items-start gap-2.5 w-full">
-              <div className="max-w-[90%] sm:max-w-[82%] rounded-2xl rounded-tl-sm bg-[#121A29] border border-slate-800/80 px-4 py-3 text-sm leading-relaxed text-slate-100">
-                {getBotPromptText(currentStep)}
-              </div>
-
-              {/* Contextual inline options for Goal step */}
-              {currentStep === 'goal' && (
-                <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  {c.goalOptions.map((option) => {
-                    const isSelected = answers.goal === option.id && !answers.goalCustomText;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => handleSelectGoal(option.id)}
-                        className={`text-left rounded-xl border px-3.5 py-3 transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'border-[#2583FF] bg-[#13223A]'
-                            : 'border-slate-800 bg-[#0E1524] hover:border-[#2583FF]/60 hover:bg-[#121D31]'
-                        }`}
-                      >
-                        <p className="text-[13px] font-semibold text-white leading-snug">
-                          {option.label}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-400 leading-snug">
-                          {option.desc}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Contextual inline options for Condition step */}
-              {currentStep === 'condition' && (
-                <div className="w-full flex flex-wrap gap-2 pt-1">
-                  {c.conditionOptions.map((option) => {
-                    const isSelected =
-                      answers.condition === option.id && !answers.conditionCustomText;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => handleSelectCondition(option.id)}
-                        className={`rounded-lg border px-3.5 py-2 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'border-[#2583FF] bg-[#13223A] text-white'
-                            : 'border-slate-800 bg-[#0E1524] text-slate-200 hover:border-[#2583FF]/60 hover:text-white'
-                        }`}
-                      >
-                        {option.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Contextual quick-fill brands for Device step */}
-              {currentStep === 'device' && (
-                <div className="w-full flex flex-wrap gap-1.5 pt-0.5">
-                  {QUICK_BRANDS.map((brand) => (
-                    <button
-                      key={brand}
-                      type="button"
-                      onClick={() => {
-                        setErrorMsg('');
-                        setDraft((prev) =>
-                          prev.toLowerCase().startsWith(brand.toLowerCase())
-                            ? prev
-                            : `${brand} `
-                        );
-                        inputRef.current?.focus();
-                      }}
-                      className="rounded-lg border border-slate-800 bg-[#0E1524] px-2.5 py-1.5 text-xs text-slate-300 hover:border-[#2583FF]/60 hover:text-white cursor-pointer transition-colors"
-                    >
-                      {brand}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Contextual chips for Issue Detail */}
-              {currentStep === 'issueDetail' && (
-                <div className="w-full flex flex-wrap gap-2 pt-0.5">
-                  {c.detailChips[activeGoalKey].map((chip) => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={() => appendChip(chip)}
-                      className="rounded-lg border border-slate-800 bg-[#0E1524] px-3 py-1.5 text-xs text-slate-200 hover:border-[#2583FF]/60 hover:text-white cursor-pointer transition-colors"
-                    >
-                      {chip}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Contextual chips for Prior Actions */}
-              {currentStep === 'priorActions' && (
-                <div className="w-full flex flex-wrap gap-2 pt-0.5">
-                  {c.priorActionChips.map((chip) => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={() => appendChip(chip)}
-                      className="rounded-lg border border-slate-800 bg-[#0E1524] px-3 py-1.5 text-xs text-slate-200 hover:border-[#2583FF]/60 hover:text-white cursor-pointer transition-colors"
-                    >
-                      {chip}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Remote Method options */}
-              {currentStep === 'remoteMethod' && (
-                <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  {c.remoteOptions.map((option) => {
-                    const isSelected = answers.remoteMethod === option.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => handleSelectRemote(option.id)}
-                        className={`text-left rounded-xl border px-3.5 py-3 transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'border-[#2583FF] bg-[#13223A]'
-                            : 'border-slate-800 bg-[#0E1524] hover:border-[#2583FF]/60 hover:bg-[#121D31]'
-                        }`}
-                      >
-                        <p className="text-[13px] font-semibold text-white">
-                          {option.label}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-400">
-                          {option.desc}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* SUMMARY VIEW inside chatbot */}
-              {currentStep === 'summary' && (
-                <div className="w-full rounded-2xl border border-slate-800 bg-[#0F1726] p-4 sm:p-6 space-y-5 mt-1">
-                  <div>
-                    <h3 className="text-base sm:text-lg font-bold text-white">
-                      {c.summary.heading}
-                    </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-400">
-                      {c.summary.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Direction & Estimate */}
-                  <div className="space-y-3 pb-4 border-b border-slate-800/80">
-                    <div>
-                      <p className="text-[11.5px] font-medium text-slate-400">
-                        {c.summary.directionLabel}
-                      </p>
-                      <p className="mt-1 text-sm sm:text-[15px] font-semibold text-white">
-                        {direction.title}
-                      </p>
-                      <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-slate-300">
-                        {direction.explanation}
-                      </p>
-                      <p className="mt-1.5 text-xs text-slate-400">
-                        {direction.nextNote}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 pt-3 border-t border-slate-800/60">
-                      <span className="text-xs sm:text-sm text-slate-300">
-                        {c.summary.estimateLabel}
-                      </span>
-                      <span
-                        className={`font-mono text-lg sm:text-xl font-bold tabular-nums ${
-                          recommendation.isFreeDiagnosis
-                            ? 'text-[#00D4FF]'
-                            : 'text-white'
-                        }`}
-                      >
-                        {recommendation.calculation.totalLabel}
-                      </span>
-                    </div>
-
-                    {/* Mandatory Price Estimation Warning */}
-                    <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-200">
-                      <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-300" />
-                      <p>{c.priceWarning}</p>
-                    </div>
-                  </div>
-
-                  {/* Collected Details with inline Edit actions */}
-                  <dl className="space-y-2.5 text-xs sm:text-[13px]">
-                    {answers.name.trim() && (
-                      <SummaryRow
-                        label={c.summary.nameLabel}
-                        value={answers.name.trim()}
-                        editLabel={c.edit}
-                        onEdit={() => handleJumpBackToStep('name')}
-                      />
-                    )}
-                    <SummaryRow
-                      label={c.summary.deviceLabel}
-                      value={answers.device.trim() || '-'}
-                      editLabel={c.edit}
-                      onEdit={() => handleJumpBackToStep('device')}
-                    />
-                    {answers.androidVersion.trim() && (
-                      <SummaryRow
-                        label={c.summary.androidLabel}
-                        value={answers.androidVersion.trim()}
-                        editLabel={c.edit}
-                        onEdit={() => handleJumpBackToStep('androidVersion')}
-                      />
-                    )}
-                    <SummaryRow
-                      label={c.summary.goalLabel}
-                      value={
-                        answers.goal
-                          ? c.goalLabels[answers.goal]
-                          : c.goalLabels.consult
-                      }
-                      editLabel={c.edit}
-                      onEdit={() => handleJumpBackToStep('goal')}
-                    />
-                    {activeSteps.includes('condition') &&
-                      (answers.condition || answers.conditionCustomText.trim()) && (
-                        <SummaryRow
-                          label={c.summary.conditionLabel}
-                          value={
-                            answers.condition
-                              ? c.conditionLabels[answers.condition]
-                              : answers.conditionCustomText.trim()
-                          }
-                          editLabel={c.edit}
-                          onEdit={() => handleJumpBackToStep('condition')}
-                        />
-                      )}
-                    {answers.issueDetail.trim() && (
-                      <SummaryRow
-                        label={c.summary.issueLabel}
-                        value={answers.issueDetail.trim()}
-                        editLabel={c.edit}
-                        onEdit={() => handleJumpBackToStep('issueDetail')}
-                      />
-                    )}
-                    {activeSteps.includes('priorActions') &&
-                      answers.priorActions.trim() && (
-                        <SummaryRow
-                          label={c.summary.priorActionsLabel}
-                          value={answers.priorActions.trim()}
-                          editLabel={c.edit}
-                          onEdit={() => handleJumpBackToStep('priorActions')}
-                        />
-                      )}
-                    {answers.remoteMethod && (
-                      <SummaryRow
-                        label={c.summary.remoteLabel}
-                        value={c.remoteLabels[answers.remoteMethod]}
-                        editLabel={c.edit}
-                        onEdit={() => handleJumpBackToStep('remoteMethod')}
-                      />
-                    )}
-                    {answers.notes.trim() && (
-                      <SummaryRow
-                        label={c.summary.notesLabel}
-                        value={answers.notes.trim()}
-                        editLabel={c.edit}
-                        onEdit={() => handleJumpBackToStep('notes')}
-                      />
-                    )}
-                  </dl>
-
-                  {/* WhatsApp Handoff (ONLY inside chatbot) */}
-                  <div className="pt-4 border-t border-slate-800/80 space-y-3">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#2583FF] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#3B93FF] transition-colors whitespace-nowrap"
-                    >
-                      <MessageCircle className="h-4 w-4 shrink-0" />
-                      <span className="truncate">{c.summary.sendWhatsApp}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
-                    </a>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <button
-                        type="button"
-                        onClick={() => setShowPreview((prev) => !prev)}
-                        className="text-xs text-slate-400 hover:text-white underline underline-offset-4 cursor-pointer"
-                      >
-                        {showPreview
-                          ? c.summary.previewToggleHide
-                          : c.summary.previewToggleShow}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handleRestart}
-                        className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white cursor-pointer transition-colors"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" />
-                        <span>{c.summary.restartBtn}</span>
-                      </button>
-                    </div>
-
-                    {showPreview && (
-                      <pre className="rounded-xl border border-slate-800 bg-[#080B12] p-3.5 whitespace-pre-wrap break-words font-mono text-[11.5px] leading-relaxed text-slate-300 max-h-60 overflow-y-auto">
-                        {formattedMessage}
-                      </pre>
-                    )}
-
-                    <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
-                      {c.summary.localNotice}
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          <div ref={scrollEndRef} />
         </div>
 
-        {/* Sticky Composer Footer (hidden on summary and remoteMethod steps) */}
-        {currentStep !== 'summary' && currentStep !== 'remoteMethod' && (
-          <footer className="shrink-0 border-t border-slate-800/80 bg-[#080B12] px-4 sm:px-6 py-3.5 space-y-2">
-            {errorMsg && (
-              <p className="text-xs text-rose-400">{errorMsg}</p>
-            )}
+        {/* Answered Step History */}
+        {completedSteps.map((stepId) => {
+          const ack = getBotAckText(stepId);
+          return (
+            <React.Fragment key={stepId}>
+              <div className="flex max-w-[90%] flex-col items-start sm:max-w-[82%]">
+                <div className="rounded-2xl rounded-tl-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] px-4 py-3 text-[14px] leading-[1.6] text-[var(--color-ink)]">
+                  {getBotPromptText(stepId)}
+                </div>
+              </div>
 
-            <div className="flex items-end gap-2">
-              {currentStep === 'issueDetail' || currentStep === 'notes' ? (
-                <textarea
-                  ref={inputRef as React.RefObject<HTMLTextAreaElement>}
-                  rows={2}
-                  value={draft}
-                  onChange={(e) => {
-                    setDraft(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
-                  onKeyDown={handleInputKeyDown}
-                  placeholder={
-                    currentStep === 'notes'
-                      ? c.notesPlaceholder
-                      : c.issuePlaceholder
-                  }
-                  disabled={isTyping}
-                  className="lab-input flex-1 px-3.5 py-2.5 text-sm resize-none"
-                />
-              ) : (
-                <input
-                  ref={inputRef as React.RefObject<HTMLInputElement>}
-                  type="text"
-                  value={draft}
-                  onChange={(e) => {
-                    setDraft(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
-                  onKeyDown={handleInputKeyDown}
-                  placeholder={
-                    currentStep === 'goal'
-                      ? c.goalPlaceholder
-                      : currentStep === 'name'
-                        ? c.namePlaceholder
-                        : currentStep === 'device'
-                          ? c.devicePlaceholder
-                          : currentStep === 'androidVersion'
-                            ? c.androidPlaceholder
-                            : currentStep === 'condition'
-                              ? c.conditionPlaceholder
-                              : c.priorActionsPlaceholder
-                  }
-                  disabled={isTyping || (currentStep === 'goal' && introStage < 2)}
-                  className="lab-input flex-1 h-11 px-3.5 text-sm"
-                />
-              )}
-
-              {(currentStep === 'name' ||
-                currentStep === 'androidVersion' ||
-                currentStep === 'priorActions' ||
-                currentStep === 'notes') && (
+              <div className="ml-auto flex max-w-[88%] flex-col items-end gap-1 sm:max-w-[80%]">
+                <div className="rounded-2xl rounded-tr-[4px] bg-[var(--color-cta)] px-4 py-2.5 text-[14px] leading-[1.55] text-white">
+                  {getUserBubbleText(stepId)}
+                </div>
                 <button
                   type="button"
-                  onClick={handleSkipOptional}
-                  disabled={isTyping}
-                  className="inline-flex h-11 items-center justify-center gap-1 rounded-lg border border-slate-700/90 bg-[#111827] px-3 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white cursor-pointer transition-colors shrink-0 whitespace-nowrap"
+                  onClick={() => handleJumpBackToStep(stepId)}
+                  className="inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] px-2 text-[11.5px] font-medium text-[var(--color-ink-muted)] transition-colors duration-150 hover:bg-[var(--color-surface-recessed)] hover:text-[var(--color-accent)]"
                 >
-                  <SkipForward className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">{c.skip}</span>
+                  <Edit3 className="h-3 w-3" aria-hidden="true" />
+                  <span>{c.edit}</span>
                 </button>
-              )}
+              </div>
 
-              <button
-                type="button"
-                onClick={handleNextTextStep}
-                disabled={isTyping || (currentStep === 'goal' && introStage < 2)}
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-[#2583FF] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#3B93FF] disabled:opacity-50 cursor-pointer transition-colors shrink-0 whitespace-nowrap"
-              >
-                <span>{c.next}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              {ack && (
+                <div className="flex max-w-[90%] flex-col items-start sm:max-w-[82%]">
+                  <div className="rounded-2xl rounded-tl-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] px-4 py-3 text-[14px] leading-[1.6] text-[var(--color-ink-secondary)]">
+                    {ack}
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
+
+        {/* Typing Indicator */}
+        {(isTyping || (currentStep === 'goal' && introStage < 2)) && (
+          <div
+            role="status"
+            className="anim-message flex w-fit items-center gap-1.5 rounded-2xl rounded-tl-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] px-4 py-3"
+          >
+            <span className="sr-only">{t.ui.typingStatus}</span>
+            <span
+              aria-hidden="true"
+              className="anim-dot h-1.5 w-1.5 rounded-full bg-[var(--color-ink-muted)]"
+            />
+            <span
+              aria-hidden="true"
+              className="anim-dot anim-dot-2 h-1.5 w-1.5 rounded-full bg-[var(--color-ink-muted)]"
+            />
+            <span
+              aria-hidden="true"
+              className="anim-dot anim-dot-3 h-1.5 w-1.5 rounded-full bg-[var(--color-ink-muted)]"
+            />
+          </div>
+        )}
+
+        {/* Active Step Prompt & Interactive Controls */}
+        {!isTyping && !(currentStep === 'goal' && introStage < 2) && (
+          <div className="anim-message flex w-full flex-col items-start gap-3">
+            <div className="max-w-[92%] rounded-2xl rounded-tl-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-recessed)] px-4 py-3 text-[14px] font-medium leading-[1.6] text-[var(--color-ink)] sm:max-w-[84%]">
+              {getBotPromptText(currentStep)}
             </div>
 
-            {currentStep === 'notes' && (
-              <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                <ShieldAlert className="h-3.5 w-3.5 text-[#00D4FF] shrink-0" />
-                <span>{c.privacyNote}</span>
-              </p>
+            {/* Goal Step Options */}
+            {currentStep === 'goal' && (
+              <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+                {c.goalOptions.map((option) => {
+                  const isSelected = answers.goal === option.id && !answers.goalCustomText;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handleSelectGoal(option.id)}
+                      className={`lab-option-card min-h-[60px] px-4 py-3 ${
+                        isSelected ? 'lab-option-card-active' : ''
+                      }`}
+                    >
+                      <p className="text-[13.5px] font-bold leading-snug text-[var(--color-ink)]">
+                        {option.label}
+                      </p>
+                      <p className="mt-1 text-xs leading-snug text-[var(--color-ink-muted)]">
+                        {option.desc}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
             )}
-          </footer>
+
+            {/* Condition Step Chips */}
+            {currentStep === 'condition' && (
+              <div className="flex w-full flex-wrap gap-2">
+                {c.conditionOptions.map((option) => {
+                  const isSelected =
+                    answers.condition === option.id && !answers.conditionCustomText;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handleSelectCondition(option.id)}
+                      className={`lab-chip min-h-[42px] px-3.5 sm:min-h-[38px] ${
+                        isSelected ? 'lab-chip-active' : ''
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Device Quick-Fill Brand Chips */}
+            {currentStep === 'device' && (
+              <div className="flex w-full flex-wrap gap-1.5">
+                {QUICK_BRANDS.map((brand) => (
+                  <button
+                    key={brand}
+                    type="button"
+                    onClick={() => {
+                      setErrorMsg('');
+                      setDraft((prev) =>
+                        prev.toLowerCase().startsWith(brand.toLowerCase()) ? prev : `${brand} `
+                      );
+                      inputRef.current?.focus();
+                    }}
+                    className="lab-chip min-h-[40px] px-3 sm:min-h-[34px]"
+                  >
+                    {brand}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Issue Detail Chips */}
+            {currentStep === 'issueDetail' && (
+              <div className="flex w-full flex-wrap gap-2">
+                {c.detailChips[activeGoalKey].map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => appendChip(chip)}
+                    className="lab-chip min-h-[40px] px-3 sm:min-h-[36px]"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Prior Actions Chips */}
+            {currentStep === 'priorActions' && (
+              <div className="flex w-full flex-wrap gap-2">
+                {c.priorActionChips.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => appendChip(chip)}
+                    className="lab-chip min-h-[40px] px-3 sm:min-h-[36px]"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Remote Method Options */}
+            {currentStep === 'remoteMethod' && (
+              <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+                {c.remoteOptions.map((option) => {
+                  const isSelected = answers.remoteMethod === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handleSelectRemote(option.id)}
+                      className={`lab-option-card min-h-[60px] px-4 py-3 ${
+                        isSelected ? 'lab-option-card-active' : ''
+                      }`}
+                    >
+                      <p className="text-[13.5px] font-bold leading-snug text-[var(--color-ink)]">
+                        {option.label}
+                      </p>
+                      <p className="mt-1 text-xs leading-snug text-[var(--color-ink-muted)]">
+                        {option.desc}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Consultation Summary Sheet (WhatsApp-only handoff) */}
+            {currentStep === 'summary' && (
+              <div className="mt-1 w-full space-y-5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas)] p-4 sm:p-6">
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold tracking-[-0.01em] text-[var(--color-ink)] sm:text-lg">
+                    {c.summary.heading}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[var(--color-ink-muted)] sm:text-sm">
+                    {c.summary.subtitle}
+                  </p>
+                </div>
+
+                {/* Recommendation & Estimate */}
+                <div className="space-y-3 border-b border-[var(--color-border)] pb-4">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] font-semibold tracking-[0.06em] uppercase text-[var(--color-ink-subtle)]">
+                      {c.summary.directionLabel}
+                    </p>
+                    <p className="text-[15px] font-bold text-[var(--color-ink)]">
+                      {direction.title}
+                    </p>
+                    <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)] sm:text-[13.5px]">
+                      {direction.explanation}
+                    </p>
+                    <p className="text-xs leading-relaxed text-[var(--color-ink-muted)]">
+                      {direction.nextNote}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-3">
+                    <span className="text-xs font-medium text-[var(--color-ink-secondary)] sm:text-sm">
+                      {c.summary.estimateLabel}
+                    </span>
+                    <span
+                      className={`font-mono text-lg font-semibold tabular-nums sm:text-xl ${
+                        recommendation.isFreeDiagnosis
+                          ? 'text-[var(--color-accent)]'
+                          : 'text-[var(--color-ink)]'
+                      }`}
+                    >
+                      {recommendation.calculation.totalLabel}
+                    </span>
+                  </div>
+
+                  {/* Mandatory Price Estimation Warning */}
+                  <div
+                    role="note"
+                    className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-3.5 text-xs leading-relaxed text-[var(--color-warning-ink)]"
+                  >
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <p className="font-medium">{c.priceWarning}</p>
+                  </div>
+                </div>
+
+                {/* Collected Details */}
+                <dl className="divide-y divide-[var(--color-border-subtle)] text-xs sm:text-[13px]">
+                  {answers.name.trim() && (
+                    <SummaryRow
+                      label={c.summary.nameLabel}
+                      value={answers.name.trim()}
+                      editLabel={c.edit}
+                      onEdit={() => handleJumpBackToStep('name')}
+                    />
+                  )}
+                  <SummaryRow
+                    label={c.summary.deviceLabel}
+                    value={answers.device.trim() || '-'}
+                    editLabel={c.edit}
+                    onEdit={() => handleJumpBackToStep('device')}
+                  />
+                  {answers.androidVersion.trim() && (
+                    <SummaryRow
+                      label={c.summary.androidLabel}
+                      value={answers.androidVersion.trim()}
+                      editLabel={c.edit}
+                      onEdit={() => handleJumpBackToStep('androidVersion')}
+                    />
+                  )}
+                  <SummaryRow
+                    label={c.summary.goalLabel}
+                    value={answers.goal ? c.goalLabels[answers.goal] : c.goalLabels.consult}
+                    editLabel={c.edit}
+                    onEdit={() => handleJumpBackToStep('goal')}
+                  />
+                  {activeSteps.includes('condition') &&
+                    (answers.condition || answers.conditionCustomText.trim()) && (
+                      <SummaryRow
+                        label={c.summary.conditionLabel}
+                        value={
+                          answers.condition
+                            ? c.conditionLabels[answers.condition]
+                            : answers.conditionCustomText.trim()
+                        }
+                        editLabel={c.edit}
+                        onEdit={() => handleJumpBackToStep('condition')}
+                      />
+                    )}
+                  {answers.issueDetail.trim() && (
+                    <SummaryRow
+                      label={c.summary.issueLabel}
+                      value={answers.issueDetail.trim()}
+                      editLabel={c.edit}
+                      onEdit={() => handleJumpBackToStep('issueDetail')}
+                    />
+                  )}
+                  {activeSteps.includes('priorActions') && answers.priorActions.trim() && (
+                    <SummaryRow
+                      label={c.summary.priorActionsLabel}
+                      value={answers.priorActions.trim()}
+                      editLabel={c.edit}
+                      onEdit={() => handleJumpBackToStep('priorActions')}
+                    />
+                  )}
+                  {answers.remoteMethod && (
+                    <SummaryRow
+                      label={c.summary.remoteLabel}
+                      value={c.remoteLabels[answers.remoteMethod]}
+                      editLabel={c.edit}
+                      onEdit={() => handleJumpBackToStep('remoteMethod')}
+                    />
+                  )}
+                  {answers.notes.trim() && (
+                    <SummaryRow
+                      label={c.summary.notesLabel}
+                      value={answers.notes.trim()}
+                      editLabel={c.edit}
+                      onEdit={() => handleJumpBackToStep('notes')}
+                    />
+                  )}
+                </dl>
+
+                {/* Primary WhatsApp Handoff */}
+                <div className="space-y-3 border-t border-[var(--color-border)] pt-4">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lab-btn-accent h-12 w-full px-5"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{c.summary.sendWhatsApp}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-90" aria-hidden="true" />
+                  </a>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <button
+                      type="button"
+                      aria-expanded={showPreview}
+                      aria-controls={previewId}
+                      onClick={() => setShowPreview((prev) => !prev)}
+                      className="inline-flex min-h-[36px] cursor-pointer items-center font-medium text-[var(--color-ink-secondary)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
+                    >
+                      {showPreview
+                        ? c.summary.previewToggleHide
+                        : c.summary.previewToggleShow}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleRestart}
+                      className="lab-btn-ghost min-h-[36px] px-2"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{c.summary.restartBtn}</span>
+                    </button>
+                  </div>
+
+                  {showPreview && (
+                    <pre
+                      id={previewId}
+                      className="max-h-60 overflow-y-auto whitespace-pre-wrap break-words rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5 font-mono text-[11.5px] leading-relaxed text-[var(--color-ink-secondary)]"
+                    >
+                      {formattedMessage}
+                    </pre>
+                  )}
+
+                  <p className="pt-1 text-[11.5px] leading-relaxed text-[var(--color-ink-muted)]">
+                    {c.summary.localNotice}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </div>
+
+      {/* Composer Footer */}
+      {currentStep !== 'summary' && currentStep !== 'remoteMethod' && (
+        <footer className="shrink-0 space-y-2 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 sm:px-6">
+          {errorMsg && (
+            <p
+              id={errorId}
+              role="alert"
+              className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-error-ink)]"
+            >
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{errorMsg}</span>
+            </p>
+          )}
+
+          <div className="flex items-end gap-2">
+            <label htmlFor={inputId} className="sr-only">
+              {getBotPromptText(currentStep)}
+            </label>
+
+            {currentStep === 'issueDetail' || currentStep === 'notes' ? (
+              <textarea
+                id={inputId}
+                ref={inputRef as React.RefObject<HTMLTextAreaElement>}
+                rows={2}
+                value={draft}
+                aria-invalid={Boolean(errorMsg)}
+                aria-describedby={errorMsg ? errorId : undefined}
+                onChange={(e) => {
+                  setDraft(e.target.value);
+                  if (errorMsg) setErrorMsg('');
+                }}
+                onKeyDown={handleInputKeyDown}
+                placeholder={
+                  currentStep === 'notes' ? c.notesPlaceholder : c.issuePlaceholder
+                }
+                disabled={isTyping}
+                className="lab-input flex-1 resize-none"
+              />
+            ) : (
+              <input
+                id={inputId}
+                ref={inputRef as React.RefObject<HTMLInputElement>}
+                type="text"
+                value={draft}
+                aria-invalid={Boolean(errorMsg)}
+                aria-describedby={errorMsg ? errorId : undefined}
+                onChange={(e) => {
+                  setDraft(e.target.value);
+                  if (errorMsg) setErrorMsg('');
+                }}
+                onKeyDown={handleInputKeyDown}
+                placeholder={
+                  currentStep === 'goal'
+                    ? c.goalPlaceholder
+                    : currentStep === 'name'
+                      ? c.namePlaceholder
+                      : currentStep === 'device'
+                        ? c.devicePlaceholder
+                        : currentStep === 'androidVersion'
+                          ? c.androidPlaceholder
+                          : currentStep === 'condition'
+                            ? c.conditionPlaceholder
+                            : c.priorActionsPlaceholder
+                }
+                disabled={inputDisabled}
+                className="lab-input h-11 flex-1"
+              />
+            )}
+
+            {(currentStep === 'name' ||
+              currentStep === 'androidVersion' ||
+              currentStep === 'priorActions' ||
+              currentStep === 'notes') && (
+              <button
+                type="button"
+                onClick={handleSkipOptional}
+                disabled={isTyping}
+                aria-label={c.skip}
+                title={c.skip}
+                className="lab-btn-secondary h-11 min-w-[44px] px-3 text-xs"
+              >
+                <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">{c.skip}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={handleNextTextStep}
+              disabled={inputDisabled}
+              className="lab-btn-primary h-11 px-4"
+            >
+              <span>{c.next}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          {currentStep === 'notes' && (
+            <p className="flex items-start gap-1.5 text-[11.5px] leading-relaxed text-[var(--color-ink-muted)]">
+              <ShieldAlert
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
+                aria-hidden="true"
+              />
+              <span>{c.privacyNote}</span>
+            </p>
+          )}
+        </footer>
+      )}
     </div>
+  );
+
+  if (isModal) {
+    return (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--color-backdrop)] backdrop-blur-[2px] sm:items-center sm:p-4"
+        onClick={(e) => {
+          if (e.target === e.currentTarget && onClose) {
+            onClose();
+          }
+        }}
+      >
+        {workbenchContent}
+      </div>
+    );
+  }
+
+  return (
+    <section id="assistant-workbench" aria-labelledby={titleId} className="w-full">
+      {workbenchContent}
+    </section>
   );
 };
 
@@ -1041,18 +1149,20 @@ interface SummaryRowProps {
 }
 
 const SummaryRow: React.FC<SummaryRowProps> = ({ label, value, editLabel, onEdit }) => (
-  <div className="flex items-start justify-between gap-3 py-1.5 border-b border-slate-800/50 last:border-b-0">
-    <dt className="text-slate-400 shrink-0 w-28 sm:w-36">{label}</dt>
-    <dd className="text-slate-100 flex-1 text-left sm:text-right break-words min-w-0">
+  <div className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-0.5 py-2.5 sm:grid-cols-[136px_1fr_auto] sm:gap-x-4">
+    <dt className="font-medium text-[var(--color-ink-muted)]">{label}</dt>
+    <dd className="col-span-2 order-3 min-w-0 break-words font-medium text-[var(--color-ink)] sm:col-span-1 sm:order-2 sm:text-right">
       {value}
     </dd>
     <button
       type="button"
       onClick={onEdit}
-      className="text-[11px] text-slate-500 hover:text-[#00D4FF] cursor-pointer shrink-0 transition-colors"
       aria-label={`${editLabel} ${label}`}
+      className="order-2 inline-flex min-h-[32px] shrink-0 cursor-pointer items-center justify-self-end rounded-[var(--radius-sm)] px-2 text-[11.5px] font-semibold text-[var(--color-accent)] transition-colors duration-150 hover:bg-[var(--color-surface-tint)] hover:text-[var(--color-accent-hover)] sm:order-3"
     >
       {editLabel}
     </button>
   </div>
 );
+
+export default ConsultationChatbot;

@@ -1,6 +1,6 @@
 import { ServiceCategory, ServiceItem } from '../types';
-import heroLabImage from '../assets/images/hkz_hero_lab_1797946691306.jpg';
-import remoteBenchImage from '../assets/images/hkz_remote_bench_1797946694514.jpg';
+import heroLabImage from '../assets/images/hkz_clinical_hero_1798032665674.jpg';
+import remoteBenchImage from '../assets/images/hkz_clinical_bench_1798032671560.jpg';
 
 export const CONTACT = {
   brand: 'HK-Z LAB',
