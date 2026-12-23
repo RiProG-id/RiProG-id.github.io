@@ -9,6 +9,8 @@ import {
   Info,
   MessageCircle,
   Copy,
+  Minus,
+  Plus,
   Send,
   ExternalLink,
 } from 'lucide-react';
@@ -346,6 +348,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                   onStepChange(step);
                   scrollToFormTop();
                 }}
+                onRemoveService={onToggleService}
                 onNotify={onNotify}
               />
             ) : (
@@ -447,7 +450,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                                     >
                                       {checked && <Check className="h-3.5 w-3.5" />}
                                     </span>
-                                    <span className="min-w-0 flex-1">
+                                    <span className="min-w-0 flex-1 space-y-2">
                                       <span className="flex items-start justify-between gap-2">
                                         <span className="text-sm font-medium text-white leading-snug">
                                           {localized.name}
@@ -456,17 +459,41 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({
                                           className={`font-mono text-xs tabular-nums shrink-0 ${
                                             service.priceType === 'free'
                                               ? 'text-[#00D4FF]'
-                                              : 'text-slate-300'
+                                              : 'text-slate-200'
                                           }`}
                                         >
                                           {priceLabel}
                                         </span>
                                       </span>
-                                      {localized.includes && (
-                                        <span className="block mt-1 font-mono text-[11px] text-[#00D4FF]">
-                                          {localized.includes}
+                                      <span className="block text-xs leading-relaxed text-slate-400">
+                                        {localized.description}
+                                      </span>
+                                      <span className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/70">
+                                        <span
+                                          className={`text-[11px] font-medium ${
+                                            checked ? 'text-[#00D4FF]' : 'text-slate-500'
+                                          }`}
+                                        >
+                                          {checked ? t.catalog.selected : t.catalog.notSelected}
                                         </span>
-                                      )}
+                                        <span
+                                          className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
+                                            checked ? 'text-rose-300' : 'text-[#2583FF]'
+                                          }`}
+                                        >
+                                          {checked ? (
+                                            <>
+                                              <Minus className="h-3 w-3" />
+                                              {t.catalog.removeService}
+                                            </>
+                                          ) : (
+                                            <>
+                                              <Plus className="h-3 w-3" />
+                                              {t.catalog.addService}
+                                            </>
+                                          )}
+                                        </span>
+                                      </span>
                                     </span>
                                   </button>
                                 );

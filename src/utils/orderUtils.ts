@@ -14,19 +14,17 @@ export function getServiceById(id: string): ServiceItem | undefined {
 export function getLocalizedServiceEntry(
   service: ServiceItem,
   t: TranslationDictionary
-): { name: string; description: string; includes?: string } {
+): { name: string; description: string } {
   const entry = t.catalog.services[service.id];
   if (!entry) {
     return {
       name: service.name,
       description: service.description,
-      includes: service.includes,
     };
   }
   return {
     name: entry.name,
     description: entry.description,
-    includes: entry.includes ?? service.includes,
   };
 }
 
@@ -35,39 +33,40 @@ export function getLocalizedServicePriceLabel(
   t: TranslationDictionary
 ): string {
   if (service.priceType === 'free') return t.catalog.freeLabel;
-  if (service.priceType === 'quotation') return t.catalog.quotationLabel;
-  return service.priceLabel;
+  if (service.priceType === 'starting') {
+    return formatTemplate(t.catalog.startingLabel, {
+      price: formatIDR(service.price),
+    });
+  }
+  return formatIDR(service.price);
 }
 
 export function calculatePrice(
   selectedIds: string[],
   t: TranslationDictionary
 ): PriceCalculationResult {
-  const selectedServices = selectedIds
+  const uniqueIds = Array.from(new Set(selectedIds));
+  const selectedServices = uniqueIds
     .map((id) => getServiceById(id))
     .filter((item): item is ServiceItem => Boolean(item));
 
   let numericTotal = 0;
   let hasStartingPrice = false;
-  let hasQuotation = false;
-  let hasPaidOrQuoted = false;
+  let hasPaidService = false;
 
   for (const service of selectedServices) {
-    if (service.priceType === 'fixed' && service.price !== null) {
+    if (service.priceType === 'fixed') {
       numericTotal += service.price;
-      hasPaidOrQuoted = true;
-    } else if (service.priceType === 'starting' && service.price !== null) {
+      hasPaidService = true;
+    } else if (service.priceType === 'starting') {
       numericTotal += service.price;
       hasStartingPrice = true;
-      hasPaidOrQuoted = true;
-    } else if (service.priceType === 'quotation') {
-      hasQuotation = true;
-      hasPaidOrQuoted = true;
+      hasPaidService = true;
     }
   }
 
-  const hasFreeOnly = selectedServices.length > 0 && !hasPaidOrQuoted;
-  const requiresAdminConfirmation = hasStartingPrice || hasQuotation;
+  const hasFreeOnly = selectedServices.length > 0 && !hasPaidService;
+  const requiresAdminConfirmation = hasStartingPrice;
 
   let totalLabel = 'Rp0';
   let statusLabel = t.priceCalc.status.empty;
@@ -78,14 +77,10 @@ export function calculatePrice(
   } else if (hasFreeOnly) {
     totalLabel = t.catalog.freeLabel;
     statusLabel = t.priceCalc.status.free;
-  } else if (hasQuotation && numericTotal === 0) {
-    totalLabel = t.priceCalc.totalQuotation;
-    statusLabel = t.priceCalc.status.quotationOnly;
-  } else if (hasQuotation && numericTotal > 0) {
-    totalLabel = `${formatIDR(numericTotal)}+`;
-    statusLabel = t.priceCalc.status.quotationMixed;
   } else if (hasStartingPrice) {
-    totalLabel = `${formatIDR(numericTotal)}+`;
+    totalLabel = formatTemplate(t.priceCalc.startingTotal, {
+      total: formatIDR(numericTotal),
+    });
     statusLabel = t.priceCalc.status.starting;
   } else {
     totalLabel = formatIDR(numericTotal);
@@ -96,7 +91,6 @@ export function calculatePrice(
     selectedServices,
     numericTotal,
     hasStartingPrice,
-    hasQuotation,
     hasFreeOnly,
     totalLabel,
     statusLabel,
@@ -192,10 +186,10 @@ export function buildOrderMessage(
       : []),
   ];
 
-  const priceLines = [`${m.estimatedTotal}: ${calc.totalLabel}`];
-  if (calc.requiresAdminConfirmation) {
-    priceLines.push(`${m.priceStatus}: ${calc.statusLabel}`);
-  }
+  const priceLines = [
+    `${m.estimatedTotal}: ${calc.totalLabel}`,
+    `${m.priceStatus}: ${calc.statusLabel}`,
+  ];
 
   return [
     m.greeting,

@@ -47,20 +47,21 @@ export const en: TranslationDictionary = {
     kicker: 'Service Catalog',
     heading: 'Choose Services Tailored to Your Device',
     description:
-      'Select one or more services to automatically populate your order form and real-time price estimate.',
+      'Select individual services one by one to automatically update your order form and real-time price estimate.',
     continueBtn: 'Continue Request ({{count}} · {{total}})',
     filterAriaLabel: 'Filter service categories',
     allServices: 'All Services ({{count}})',
     priceTypes: {
       fixed: 'Fixed price',
-      starting: 'Starting estimate',
+      starting: 'Minimum estimate',
       free: 'No charge',
-      quotation: 'Admin quote',
     },
-    selectService: 'Select Service',
+    addService: 'Add Service',
+    removeService: 'Remove Service',
     selected: 'Selected',
+    notSelected: 'Not Selected',
     freeLabel: 'FREE',
-    quotationLabel: 'By Quotation',
+    startingLabel: 'From {{price}}',
     categories: {
       'root-modification': {
         label: 'Root & Modification',
@@ -78,19 +79,13 @@ export const en: TranslationDictionary = {
         label: 'Custom ROM',
         shortLabel: 'Custom ROM',
         description:
-          'Installation, updates, and Custom ROM porting matched to device compatibility.',
+          'Installation and updates for Custom ROMs matched to device compatibility.',
       },
       troubleshooting: {
         label: 'Troubleshooting',
         shortLabel: 'Troubleshoot',
         description:
           'Free initial diagnosis and recovery for bootloop, softbrick, or system errors.',
-      },
-      bundling: {
-        label: 'Bundling Package',
-        shortLabel: 'Bundling',
-        description:
-          'Combined packages offering better value for complete device modifications.',
       },
     },
     services: {
@@ -149,11 +144,6 @@ export const en: TranslationDictionary = {
         description:
           'Updating an existing Custom ROM build while preserving your main configuration.',
       },
-      'port-rom': {
-        name: 'Port ROM',
-        description:
-          'Custom ROM porting or adaptation based on source and chipset availability.',
-      },
       'initial-diagnosis': {
         name: 'Initial Diagnosis',
         description:
@@ -174,30 +164,6 @@ export const en: TranslationDictionary = {
         description:
           'System restoration from softbrick, stuck Fastboot, or failed firmware flashing.',
       },
-      'bundle-root': {
-        name: 'HK-Z Root Package',
-        description:
-          'Complete root setup package including root verification and system stability checks.',
-        includes: 'Root + Verification',
-      },
-      'bundle-performance': {
-        name: 'HK-Z Performance',
-        description:
-          'Combined bloatware cleanup and system tuning for lighter, faster daily performance.',
-        includes: 'Debloat + Optimization',
-      },
-      'bundle-full': {
-        name: 'Full Package',
-        description:
-          'End-to-end setup from custom Recovery installation and Custom ROM migration to root access.',
-        includes: 'Custom ROM + Root + Recovery',
-      },
-      'bundle-full-mod': {
-        name: 'HK-Z Full Modification',
-        description:
-          'All-in-one modification covering root access, module installation, and full optimization.',
-        includes: 'Root + Module + Optimization',
-      },
     },
   },
   priceCalc: {
@@ -207,23 +173,20 @@ export const en: TranslationDictionary = {
     reset: 'Reset',
     selectedServices: 'Selected Services ({{count}})',
     emptyState:
-      'No services selected yet. Choose from the catalog or in Step 2.',
+      'No services selected yet. Choose individual services from the catalog or in Step 2.',
     removeAria: 'Remove {{name}}',
     estimatedTotal: 'Estimated Total',
-    priceStatus: 'Price Status',
+    startingTotal: 'From {{total}}',
+    priceStatus: 'Price Confirmation Status',
     additionalNotes: 'Additional Notes',
     disclaimer:
-      'Estimated pricing may vary depending on device condition, complexity, and technical requirements. Final pricing will be confirmed by HK-Z LAB admin.',
+      'Estimated pricing reflects individual services selected. Final pricing for starting-price services will be confirmed by HK-Z LAB admin based on device condition and complexity.',
     status: {
       empty: 'No services selected yet',
-      free: 'Free initial diagnosis',
-      quotationOnly: 'By Quotation — final price confirmed by admin',
-      quotationMixed:
-        'Initial estimate + By Quotation service (admin confirmation)',
-      starting: 'Initial estimate — final price confirmed by admin',
-      fixed: 'Fixed price estimate (pending device verification)',
+      free: 'No charge — free initial diagnosis',
+      starting: 'Minimum estimate — final price requires admin confirmation',
+      fixed: 'Fixed estimate — pending device compatibility check',
     },
-    totalQuotation: 'Quote Needed',
   },
   form: {
     kicker: 'Interactive Service Order',
@@ -274,11 +237,11 @@ export const en: TranslationDictionary = {
     step2: {
       title: 'Step 2 — Service Selection',
       subtitle:
-        'Select one or more services. Items marked (+) or By Quotation will receive final price confirmation from our admin.',
+        'Select individual services one by one. Items marked "From" show a minimum estimate and require final price confirmation from our admin.',
       errorMinOne: 'Select at least one service to continue.',
       errorSummary: 'Select at least one service to view the summary.',
       confirmationNotice:
-        'Your selection includes starting (+) or By Quotation services. Final pricing will be confirmed by HK-Z LAB admin after checking your device.',
+        'Your selection includes starting-price services. The total shown is a minimum estimate — final pricing will be confirmed by HK-Z LAB admin after checking your device.',
     },
     step3: {
       title: 'Step 3 — Problem Description',
@@ -415,6 +378,10 @@ export const en: TranslationDictionary = {
     chipset: 'Chipset',
     servicesTitle: 'Selected Services',
     estimatedTotal: 'Estimated Total',
+    priceStatus: 'Price Confirmation Status',
+    removeAria: 'Remove {{name}} from order summary',
+    emptyServices: 'No services selected yet. Add at least one service to complete your order.',
+    addServicesBtn: 'Select Services',
     problemTitle: 'Problem & Condition',
     status: 'Status',
     accessTriLabel: 'Homescreen / Recovery / Fastboot',
@@ -606,7 +573,7 @@ export const en: TranslationDictionary = {
       {
         question: 'Do catalog prices cover everything?',
         answer:
-          'Catalog prices represent estimated labor fees. For complex cases, services marked (+), or Port ROM (By Quotation), final pricing will be confirmed by our admin before the session begins.',
+          'Catalog prices reflect individual service labor fees. For troubleshooting services marked "From" (Fix Bootloop, Software Troubleshooting, or Software Recovery), final pricing will be confirmed by our admin before the session begins based on device condition.',
       },
     ],
   },

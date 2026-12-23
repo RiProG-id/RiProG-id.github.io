@@ -2,20 +2,18 @@ export type ServiceCategoryId =
   | 'root-modification'
   | 'ubl-flashing'
   | 'custom-rom'
-  | 'troubleshooting'
-  | 'bundling';
+  | 'troubleshooting';
 
-export type PriceType = 'fixed' | 'starting' | 'free' | 'quotation';
+export type PriceType = 'fixed' | 'starting' | 'free';
 
 export interface ServiceItem {
   id: string;
   categoryId: ServiceCategoryId;
   name: string;
   description: string;
-  price: number | null;
+  price: number;
   priceType: PriceType;
   priceLabel: string;
-  includes?: string;
 }
 
 export interface ServiceCategory {
@@ -89,7 +87,6 @@ export interface PriceCalculationResult {
   selectedServices: ServiceItem[];
   numericTotal: number;
   hasStartingPrice: boolean;
-  hasQuotation: boolean;
   hasFreeOnly: boolean;
   totalLabel: string;
   statusLabel: string;

@@ -95,19 +95,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: 'custom-rom',
     label: 'Custom ROM',
     shortLabel: 'Custom ROM',
-    description: 'Instalasi, pembaruan, dan porting custom ROM sesuai kompatibilitas perangkat.',
+    description: 'Instalasi dan pembaruan custom ROM sesuai kompatibilitas perangkat.',
   },
   {
     id: 'troubleshooting',
     label: 'Troubleshooting',
     shortLabel: 'Troubleshoot',
     description: 'Diagnosis awal gratis dan pemulihan perangkat bootloop atau error sistem.',
-  },
-  {
-    id: 'bundling',
-    label: 'Bundling Package',
-    shortLabel: 'Bundling',
-    description: 'Paket terpadu dengan biaya lebih efisien untuk kebutuhan modifikasi menyeluruh.',
   },
 ];
 
@@ -216,15 +210,6 @@ export const SERVICES: ServiceItem[] = [
     priceType: 'fixed',
     priceLabel: 'Rp60.000',
   },
-  {
-    id: 'port-rom',
-    categoryId: 'custom-rom',
-    name: 'Port ROM',
-    description: 'Layanan porting atau penyesuaian ROM khusus berdasarkan ketersediaan source dan chipset.',
-    price: null,
-    priceType: 'quotation',
-    priceLabel: 'By Quotation',
-  },
 
   // TROUBLESHOOTING
   {
@@ -243,7 +228,7 @@ export const SERVICES: ServiceItem[] = [
     description: 'Penanganan perangkat yang gagal masuk sistem atau restart berulang akibat error software.',
     price: 50000,
     priceType: 'starting',
-    priceLabel: 'Rp50.000+',
+    priceLabel: 'Mulai Rp50.000',
   },
   {
     id: 'software-troubleshooting',
@@ -252,7 +237,7 @@ export const SERVICES: ServiceItem[] = [
     description: 'Identifikasi dan perbaikan error sistem, crash aplikasi, atau konflik modul modifikasi.',
     price: 50000,
     priceType: 'starting',
-    priceLabel: 'Rp50.000+',
+    priceLabel: 'Mulai Rp50.000',
   },
   {
     id: 'software-recovery',
@@ -261,49 +246,7 @@ export const SERVICES: ServiceItem[] = [
     description: 'Pemulihan sistem dari kondisi softbrick, stuck fastboot, atau gagal flashing firmware.',
     price: 65000,
     priceType: 'starting',
-    priceLabel: 'Rp65.000+',
-  },
-
-  // BUNDLING PACKAGE
-  {
-    id: 'bundle-root',
-    categoryId: 'bundling',
-    name: 'HK-Z Root Package',
-    description: 'Paket praktis untuk akses root lengkap dengan verifikasi status dan kestabilan sistem.',
-    includes: 'Root + Verification',
-    price: 70000,
-    priceType: 'fixed',
-    priceLabel: 'Rp70.000',
-  },
-  {
-    id: 'bundle-performance',
-    categoryId: 'bundling',
-    name: 'HK-Z Performance',
-    description: 'Kombinasi pembersihan bloatware dan tuning sistem untuk performa harian lebih ringan.',
-    includes: 'Debloat + Optimization',
-    price: 65000,
-    priceType: 'fixed',
-    priceLabel: 'Rp65.000',
-  },
-  {
-    id: 'bundle-full',
-    categoryId: 'bundling',
-    name: 'Full Package',
-    description: 'Setup lengkap dari pemasangan recovery, migrasi custom ROM, hingga aktivasi root.',
-    includes: 'Custom ROM + Root + Recovery',
-    price: 280000,
-    priceType: 'fixed',
-    priceLabel: 'Rp280.000',
-  },
-  {
-    id: 'bundle-full-mod',
-    categoryId: 'bundling',
-    name: 'HK-Z Full Modification',
-    description: 'Solusi modifikasi terpadu mencakup root, pemasangan modul, dan optimasi menyeluruh.',
-    includes: 'Root + Module + Optimization',
-    price: 100000,
-    priceType: 'fixed',
-    priceLabel: 'Rp100.000',
+    priceLabel: 'Mulai Rp65.000',
   },
 ];
 
@@ -429,6 +372,6 @@ export const FAQ_ITEMS = [
   {
     question: 'Apakah harga sudah termasuk semua kebutuhan?',
     answer:
-      'Harga pada katalog merupakan estimasi biaya jasa pengerjaan. Apabila ada kasus dengan tingkat kesulitan khusus, layanan berlabel (+), atau Port ROM (By Quotation), harga final akan dikonfirmasi oleh admin sebelum sesi dimulai.',
+      'Harga pada katalog merupakan biaya jasa per layanan individual. Untuk layanan berlabel "Mulai" seperti Fix Bootloop, Software Troubleshooting, atau Software Recovery, harga final akan dikonfirmasi oleh admin sebelum sesi dimulai sesuai kondisi perangkat.',
   },
 ];

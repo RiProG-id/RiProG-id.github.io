@@ -47,20 +47,21 @@ export const id: TranslationDictionary = {
     kicker: 'Katalog Layanan',
     heading: 'Pilih Layanan Sesuai Kebutuhan Perangkat',
     description:
-      'Pilih satu atau beberapa layanan untuk otomatis masuk ke formulir pemesanan dan estimasi biaya real-time.',
+      'Pilih layanan satu per satu sesuai kebutuhan perangkat Anda untuk memperbarui formulir dan estimasi biaya secara real-time.',
     continueBtn: 'Lanjut Pesan ({{count}} · {{total}})',
     filterAriaLabel: 'Filter kategori layanan',
     allServices: 'Semua Layanan ({{count}})',
     priceTypes: {
       fixed: 'Harga tetap',
-      starting: 'Estimasi awal',
+      starting: 'Estimasi minimum',
       free: 'Tanpa biaya',
-      quotation: 'Konfirmasi admin',
     },
-    selectService: 'Pilih Layanan',
+    addService: 'Tambah Layanan',
+    removeService: 'Hapus Layanan',
     selected: 'Dipilih',
+    notSelected: 'Belum Dipilih',
     freeLabel: 'GRATIS',
-    quotationLabel: 'Sesuai Penawaran',
+    startingLabel: 'Mulai {{price}}',
     categories: {
       'root-modification': {
         label: 'Root & Modifikasi',
@@ -78,19 +79,13 @@ export const id: TranslationDictionary = {
         label: 'Custom ROM',
         shortLabel: 'Custom ROM',
         description:
-          'Instalasi, pembaruan, dan porting Custom ROM sesuai kompatibilitas perangkat.',
+          'Instalasi dan pembaruan Custom ROM sesuai kompatibilitas perangkat.',
       },
       troubleshooting: {
         label: 'Troubleshooting',
         shortLabel: 'Troubleshoot',
         description:
           'Diagnosis awal gratis dan pemulihan perangkat bootloop, softbrick, atau error sistem.',
-      },
-      bundling: {
-        label: 'Paket Bundling',
-        shortLabel: 'Bundling',
-        description:
-          'Paket terpadu dengan biaya lebih hemat untuk kebutuhan modifikasi menyeluruh.',
       },
     },
     services: {
@@ -149,11 +144,6 @@ export const id: TranslationDictionary = {
         description:
           'Pembaruan versi Custom ROM yang sudah terpasang tanpa merusak konfigurasi utama.',
       },
-      'port-rom': {
-        name: 'Port ROM',
-        description:
-          'Layanan porting atau penyesuaian Custom ROM khusus berdasarkan ketersediaan source dan chipset.',
-      },
       'initial-diagnosis': {
         name: 'Initial Diagnosis',
         description:
@@ -174,30 +164,6 @@ export const id: TranslationDictionary = {
         description:
           'Pemulihan sistem dari kondisi softbrick, stuck Fastboot, atau gagal flashing firmware.',
       },
-      'bundle-root': {
-        name: 'HK-Z Root Package',
-        description:
-          'Paket praktis untuk akses root lengkap dengan verifikasi status dan kestabilan sistem.',
-        includes: 'Root + Verification',
-      },
-      'bundle-performance': {
-        name: 'HK-Z Performance',
-        description:
-          'Kombinasi pembersihan bloatware dan tuning sistem untuk performa harian yang lebih ringan.',
-        includes: 'Debloat + Optimization',
-      },
-      'bundle-full': {
-        name: 'Full Package',
-        description:
-          'Setup lengkap mulai dari pemasangan custom Recovery, migrasi Custom ROM, hingga aktivasi root.',
-        includes: 'Custom ROM + Root + Recovery',
-      },
-      'bundle-full-mod': {
-        name: 'HK-Z Full Modification',
-        description:
-          'Solusi modifikasi terpadu mencakup akses root, pemasangan modul, dan optimasi menyeluruh.',
-        includes: 'Root + Module + Optimization',
-      },
     },
   },
   priceCalc: {
@@ -207,23 +173,20 @@ export const id: TranslationDictionary = {
     reset: 'Reset',
     selectedServices: 'Layanan Dipilih ({{count}})',
     emptyState:
-      'Belum ada layanan dipilih. Pilih layanan dari katalog atau pada Langkah 2.',
+      'Belum ada layanan dipilih. Pilih layanan individual dari katalog atau pada Langkah 2.',
     removeAria: 'Hapus {{name}}',
     estimatedTotal: 'Estimasi Total',
-    priceStatus: 'Status Harga',
+    startingTotal: 'Mulai {{total}}',
+    priceStatus: 'Status Konfirmasi Harga',
     additionalNotes: 'Catatan Tambahan',
     disclaimer:
-      'Estimasi harga dapat berubah berdasarkan kondisi perangkat, tingkat kesulitan, dan kebutuhan pengerjaan. Harga final akan dikonfirmasi oleh admin HK-Z LAB.',
+      'Estimasi harga dihitung dari layanan individual yang dipilih. Harga final untuk layanan berlabel "Mulai" akan dikonfirmasi oleh admin HK-Z LAB sesuai kondisi perangkat dan tingkat kesulitan.',
     status: {
       empty: 'Belum ada layanan dipilih',
-      free: 'Diagnosis awal tanpa biaya',
-      quotationOnly: 'Sesuai Penawaran — harga final dikonfirmasi admin',
-      quotationMixed:
-        'Estimasi awal + layanan Sesuai Penawaran (konfirmasi admin)',
-      starting: 'Estimasi awal — harga final dikonfirmasi admin',
-      fixed: 'Estimasi harga tetap (menunggu konfirmasi perangkat)',
+      free: 'Tanpa biaya — diagnosis awal gratis',
+      starting: 'Estimasi minimum — harga final wajib dikonfirmasi admin',
+      fixed: 'Estimasi harga tetap — menunggu pengecekan kompatibilitas perangkat',
     },
-    totalQuotation: 'Perlu Konfirmasi',
   },
   form: {
     kicker: 'Pemesanan Layanan Interaktif',
@@ -275,11 +238,11 @@ export const id: TranslationDictionary = {
     step2: {
       title: 'Langkah 2 — Pilihan Layanan',
       subtitle:
-        'Pilih satu atau lebih layanan. Layanan dengan tanda (+) atau Sesuai Penawaran akan dikonfirmasi harga akhirnya oleh admin.',
+        'Pilih layanan satu per satu. Layanan berlabel "Mulai" menampilkan estimasi minimum dan memerlukan konfirmasi harga final dari admin.',
       errorMinOne: 'Pilih minimal satu layanan untuk melanjutkan.',
       errorSummary: 'Pilih minimal satu layanan untuk melihat ringkasan.',
       confirmationNotice:
-        'Pilihan Anda mencakup layanan dengan harga mulai dari (+) atau Sesuai Penawaran. Harga final akan dikonfirmasi oleh admin HK-Z LAB setelah pemeriksaan perangkat.',
+        'Pilihan Anda mencakup layanan berlabel "Mulai". Total yang ditampilkan adalah estimasi minimum — harga final akan dikonfirmasi oleh admin HK-Z LAB setelah pemeriksaan perangkat.',
     },
     step3: {
       title: 'Langkah 3 — Deskripsi Kendala',
@@ -417,6 +380,10 @@ export const id: TranslationDictionary = {
     chipset: 'Chipset',
     servicesTitle: 'Layanan Dipilih',
     estimatedTotal: 'Estimasi Total',
+    priceStatus: 'Status Konfirmasi Harga',
+    removeAria: 'Hapus {{name}} dari ringkasan pesanan',
+    emptyServices: 'Belum ada layanan dipilih. Tambahkan minimal satu layanan untuk melengkapi pesanan.',
+    addServicesBtn: 'Pilih Layanan',
     problemTitle: 'Kendala & Kondisi',
     status: 'Status',
     accessTriLabel: 'Homescreen / Recovery / Fastboot',
@@ -608,7 +575,7 @@ export const id: TranslationDictionary = {
       {
         question: 'Apakah harga sudah termasuk semua kebutuhan?',
         answer:
-          'Harga pada katalog merupakan estimasi biaya jasa pengerjaan. Apabila ada kasus dengan tingkat kesulitan khusus, layanan berlabel (+), atau Port ROM (Sesuai Penawaran), harga final akan dikonfirmasi oleh admin sebelum sesi dimulai.',
+          'Harga pada katalog merupakan biaya jasa per layanan individual. Untuk layanan troubleshooting berlabel "Mulai" (Fix Bootloop, Software Troubleshooting, atau Software Recovery), harga final akan dikonfirmasi oleh admin sebelum sesi dimulai sesuai kondisi perangkat.',
       },
     ],
   },

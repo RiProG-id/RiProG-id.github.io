@@ -5,8 +5,10 @@ import {
   Edit3,
   ExternalLink,
   MessageCircle,
+  Plus,
   Send,
   AlertCircle,
+  Trash2,
 } from 'lucide-react';
 import { CONTACT } from '../data/services';
 import { formatTemplate, useLanguage } from '../i18n/LanguageContext';
@@ -23,6 +25,7 @@ interface OrderSummaryProps {
   formData: OrderFormData;
   calculation: PriceCalculationResult;
   onEdit: (step?: number) => void;
+  onRemoveService: (serviceId: string) => void;
   onNotify: (message: string, variant?: 'success' | 'error') => void;
 }
 
@@ -30,6 +33,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
   formData,
   calculation,
   onEdit,
+  onRemoveService,
   onNotify,
 }) => {
   const { t } = useLanguage();
@@ -158,32 +162,77 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
               {s.editShort}
             </button>
           </div>
-          <ul className="space-y-2 text-sm">
-            {calculation.selectedServices.map((service) => {
-              const localized = getLocalizedServiceEntry(service, t);
-              const priceLabel = getLocalizedServicePriceLabel(service, t);
-              return (
-                <li
-                  key={service.id}
-                  className="flex items-center justify-between gap-3"
-                >
-                  <span className="text-slate-200">{localized.name}</span>
-                  <span className="font-mono text-xs text-[#00D4FF] tabular-nums shrink-0">
-                    {priceLabel}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-baseline justify-between gap-3">
-            <span className="text-sm font-medium text-slate-300">
-              {s.estimatedTotal}
-            </span>
-            <span className="font-mono text-lg font-bold text-white tabular-nums">
-              {calculation.totalLabel}
-            </span>
+          {calculation.selectedServices.length === 0 ? (
+            <div className="rounded-lg border border-dashed border-slate-700 bg-[#111827] px-4 py-5 text-center space-y-3">
+              <p className="text-xs leading-relaxed text-slate-400">
+                {s.emptyServices}
+              </p>
+              <button
+                type="button"
+                onClick={() => onEdit(2)}
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#2583FF] px-4 text-xs font-semibold text-white hover:bg-[#3B93FF] cursor-pointer transition-colors"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                {s.addServicesBtn}
+              </button>
+            </div>
+          ) : (
+            <ul className="space-y-2.5 text-sm">
+              {calculation.selectedServices.map((service) => {
+                const localized = getLocalizedServiceEntry(service, t);
+                const priceLabel = getLocalizedServicePriceLabel(service, t);
+                return (
+                  <li
+                    key={service.id}
+                    className="flex items-center justify-between gap-2"
+                  >
+                    <span className="text-slate-200 min-w-0 truncate">
+                      {localized.name}
+                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="font-mono text-xs text-[#00D4FF] tabular-nums">
+                        {priceLabel}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onRemoveService(service.id)}
+                        aria-label={formatTemplate(s.removeAria, {
+                          name: localized.name,
+                        })}
+                        className="p-1.5 rounded-md text-slate-500 hover:text-rose-300 hover:bg-rose-500/10 cursor-pointer transition-colors"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="mt-4 pt-3 border-t border-slate-800/80 space-y-2">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-sm font-medium text-slate-300">
+                {s.estimatedTotal}
+              </span>
+              <span className="font-mono text-lg font-bold text-white tabular-nums">
+                {calculation.totalLabel}
+              </span>
+            </div>
+            <div className="flex items-start justify-between gap-3 text-xs">
+              <span className="text-slate-400 shrink-0">{s.priceStatus}</span>
+              <span
+                className={`text-right ${
+                  calculation.requiresAdminConfirmation
+                    ? 'text-amber-300'
+                    : calculation.hasFreeOnly
+                      ? 'text-[#00D4FF]'
+                      : 'text-slate-300'
+                }`}
+              >
+                {calculation.statusLabel}
+              </span>
+            </div>
           </div>
-          <p className="mt-1 text-xs text-slate-400">{calculation.statusLabel}</p>
         </div>
 
         {/* Problem Description */}

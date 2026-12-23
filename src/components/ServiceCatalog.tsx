@@ -4,7 +4,7 @@ import {
   Cpu,
   HardDriveDownload,
   Layers,
-  PackageCheck,
+  Minus,
   Plus,
   Wrench,
   ArrowRight,
@@ -29,7 +29,6 @@ const CATEGORY_ICON_MAP: Record<ServiceCategoryId, React.ElementType> = {
   'ubl-flashing': HardDriveDownload,
   'custom-rom': Layers,
   troubleshooting: Wrench,
-  bundling: PackageCheck,
 };
 
 export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
@@ -177,9 +176,7 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
                       className={`font-mono text-sm font-semibold tabular-nums whitespace-nowrap shrink-0 ${
                         service.priceType === 'free'
                           ? 'text-[#00D4FF]'
-                          : service.priceType === 'quotation'
-                            ? 'text-slate-200'
-                            : 'text-white'
+                          : 'text-white'
                       }`}
                     >
                       {priceLabel}
@@ -190,21 +187,27 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
                     {localized.name}
                   </h3>
 
-                  {localized.includes && (
-                    <p className="mt-1.5 font-mono text-xs text-[#00D4FF]">
-                      {localized.includes}
-                    </p>
-                  )}
-
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
                     {localized.description}
                   </p>
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
-                  <span className="text-xs text-slate-500">
-                    {t.catalog.priceTypes[service.priceType]}
-                  </span>
+                  <div className="flex flex-col gap-0.5 min-w-0">
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+                        isSelected ? 'text-[#00D4FF]' : 'text-slate-400'
+                      }`}
+                    >
+                      {isSelected && <Check className="h-3.5 w-3.5 shrink-0" />}
+                      <span className="truncate">
+                        {isSelected ? t.catalog.selected : t.catalog.notSelected}
+                      </span>
+                    </span>
+                    <span className="text-[11px] text-slate-500">
+                      {t.catalog.priceTypes[service.priceType]}
+                    </span>
+                  </div>
 
                   <button
                     type="button"
@@ -212,19 +215,19 @@ export const ServiceCatalog: React.FC<ServiceCatalogProps> = ({
                     aria-pressed={isSelected}
                     className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-[#2583FF] text-white hover:bg-[#3B93FF]'
-                        : 'border border-slate-700 bg-[#0B111E] text-slate-100 hover:border-[#2583FF] hover:text-white'
+                        ? 'border border-rose-500/45 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 hover:text-white'
+                        : 'bg-[#2583FF] text-white hover:bg-[#3B93FF]'
                     }`}
                   >
                     {isSelected ? (
                       <>
-                        <Check className="h-3.5 w-3.5" />
-                        {t.catalog.selected}
+                        <Minus className="h-3.5 w-3.5" />
+                        {t.catalog.removeService}
                       </>
                     ) : (
                       <>
                         <Plus className="h-3.5 w-3.5" />
-                        {t.catalog.selectService}
+                        {t.catalog.addService}
                       </>
                     )}
                   </button>

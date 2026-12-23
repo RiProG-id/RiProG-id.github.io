@@ -3,7 +3,6 @@ export type Language = 'en' | 'id';
 export interface ServiceTranslationEntry {
   name: string;
   description: string;
-  includes?: string;
 }
 
 export interface CategoryTranslationEntry {
@@ -87,12 +86,13 @@ export interface TranslationDictionary {
       fixed: string;
       starting: string;
       free: string;
-      quotation: string;
     };
-    selectService: string;
+    addService: string;
+    removeService: string;
     selected: string;
+    notSelected: string;
     freeLabel: string;
-    quotationLabel: string;
+    startingLabel: string;
     categories: Record<string, CategoryTranslationEntry>;
     services: Record<string, ServiceTranslationEntry>;
   };
@@ -105,18 +105,16 @@ export interface TranslationDictionary {
     emptyState: string;
     removeAria: string;
     estimatedTotal: string;
+    startingTotal: string;
     priceStatus: string;
     additionalNotes: string;
     disclaimer: string;
     status: {
       empty: string;
       free: string;
-      quotationOnly: string;
-      quotationMixed: string;
       starting: string;
       fixed: string;
     };
-    totalQuotation: string;
   };
   form: {
     kicker: string;
@@ -258,6 +256,10 @@ export interface TranslationDictionary {
     chipset: string;
     servicesTitle: string;
     estimatedTotal: string;
+    priceStatus: string;
+    removeAria: string;
+    emptyServices: string;
+    addServicesBtn: string;
     problemTitle: string;
     status: string;
     accessTriLabel: string;
