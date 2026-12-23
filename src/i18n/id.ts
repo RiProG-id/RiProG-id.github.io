@@ -2,11 +2,11 @@ import type { TranslationDictionary } from './types';
 
 export const id: TranslationDictionary = {
   meta: {
-    title: 'HK-Z LAB — Modifikasi & Perbaikan Android',
+    title: 'HK-Z LAB — Konsultasi Teknis Android',
     description:
-      'Layanan Modifikasi & Perbaikan Android Remote Profesional. Root, Unlock Bootloader, Flashing, Custom ROM, Optimasi, dan Troubleshooting melalui AnyDesk / RustDesk.',
+      'Konsultasi teknis Android dan pendampingan software remote secara langsung. Mulai konsultasi terpandu bersama HK-Z LAB untuk pemulihan kendala, modifikasi, firmware, dan Custom ROM.',
     ogDescription:
-      'Modify. Optimize. Restore. Layanan modifikasi Android dan perbaikan software remote profesional melalui AnyDesk / RustDesk.',
+      'Modify. Optimize. Restore. Mulai konsultasi teknis Android terpandu bersama HK-Z LAB melalui AnyDesk atau RustDesk.',
   },
   langSwitcher: {
     ariaLabel: 'Pemilih bahasa',
@@ -17,639 +17,667 @@ export const id: TranslationDictionary = {
   },
   nav: {
     ariaLabel: 'Navigasi utama',
-    services: 'Layanan',
-    request: 'Pesan',
-    process: 'Alur Kerja',
+    about: 'Tentang',
+    info: 'Info Layanan',
+    guide: 'Panduan Remote',
     faq: 'FAQ',
-    contact: 'Kontak',
-    requestService: 'Pesan Layanan',
+    terms: 'Syarat',
+    backHome: 'Kembali ke Beranda',
     openMenu: 'Buka menu',
     closeMenu: 'Tutup menu',
   },
   hero: {
     kicker: 'HK-Z LAB · Modifikasi & Perbaikan Android',
-    headline: 'Maksimalkan Potensi Penuh Perangkat Android Anda.',
+    headline: 'Konsultasi Teknis Android Secara Langsung.',
     tagline: 'Modify. Optimize. Restore.',
     description:
-      'Solusi modifikasi Android tingkat lanjut. Layanan remote profesional untuk Root, Unlock Bootloader, Flashing Firmware, Custom ROM, dan pemulihan software melalui AnyDesk atau RustDesk.',
-    requestCta: 'Pesan Layanan',
-    exploreCta: 'Jelajahi Layanan',
-    meta1: 'Layanan Remote Tersedia',
-    meta2: 'Diagnosis Awal Gratis',
-    meta3: 'Pendampingan Profesional',
+      'Tanpa katalog layanan dan tanpa formulir panjang. Ceritakan kondisi perangkat Android Anda lewat obrolan terpandu yang singkat, dapatkan arahan serta estimasi awal, lalu lanjutkan langsung bersama teknisi kami.',
+    startCta: 'Mulai Konsultasi',
+    meta1: 'Asisten Konsultasi Terpandu',
+    meta2: 'Remote via AnyDesk / RustDesk',
+    meta3: 'Diagnosis Awal Gratis',
     imageAlt:
       'Foto makro studio motherboard smartphone Android modern dan peralatan presisi di HK-Z LAB',
-    imageFallback: 'Diagnostik Hardware & Software HK-Z LAB',
+    imageFallback: 'Laboratorium Software Remote HK-Z LAB',
     captionLeft: 'AnyDesk · RustDesk',
     captionRight: 'Laboratorium Software Remote',
   },
-  catalog: {
-    kicker: 'Katalog Layanan',
-    heading: 'Pilih Layanan Sesuai Kebutuhan Perangkat',
-    description:
-      'Pilih layanan satu per satu sesuai kebutuhan perangkat Anda untuk memperbarui formulir dan estimasi biaya secara real-time.',
-    continueBtn: 'Lanjut Pesan ({{count}} · {{total}})',
-    filterAriaLabel: 'Filter kategori layanan',
-    allServices: 'Semua Layanan ({{count}})',
-    priceTypes: {
-      fixed: 'Harga tetap',
-      starting: 'Estimasi minimum',
-      free: 'Tanpa biaya',
+  chat: {
+    modalAria: 'Obrolan Konsultasi HK-Z LAB',
+    assistantName: 'Asisten HK-Z LAB',
+    assistantSubtitle: 'Konsultasi terpandu · Berjalan lokal',
+    stepLabel: 'Langkah {{current}} dari {{total}}',
+    back: 'Kembali',
+    next: 'Lanjut',
+    skip: 'Lewati',
+    edit: 'Ubah',
+    restart: 'Ulangi',
+    close: 'Tutup',
+    skippedValue: 'Dilewati',
+    optionalTag: 'Opsional',
+    requiredValidation: 'Silakan pilih salah satu opsi atau tulis jawaban singkat untuk melanjutkan.',
+    devicePlaceholder: 'Contoh: Xiaomi Redmi Note 10 Pro, Samsung A54',
+    namePlaceholder: 'Nama atau panggilan Anda',
+    androidPlaceholder: 'Contoh: Android 14 / HyperOS / One UI 6',
+    goalPlaceholder: 'Atau ceritakan kendala maupun kebutuhan Anda sendiri...',
+    conditionPlaceholder: 'Atau jelaskan bagaimana kondisi HP saat ini...',
+    issuePlaceholder: 'Ceritakan singkat apa yang terjadi atau ingin dicapai...',
+    priorActionsPlaceholder: 'Contoh: Restart paksa, wipe cache, pasang modul, belum coba apa pun...',
+    notesPlaceholder: 'Jadwal yang diinginkan, catatan tambahan, atau pertanyaan untuk teknisi...',
+    greeting1:
+      'Halo, selamat datang di HK-Z LAB. Saya asisten konsultasi terpandu — saya akan menanyakan beberapa hal singkat agar teknisi kami memahami kondisi perangkat Anda.',
+    greeting2:
+      'Tidak perlu hafal istilah teknis. Cukup ceritakan apa yang sedang terjadi atau pilih opsi yang paling sesuai di bawah ini.',
+    prompts: {
+      goal: 'Ada kendala atau kebutuhan apa dengan perangkat Android Anda hari ini?',
+      name: 'Sebelum lanjut, boleh tahu nama panggilan Anda? Langkah ini boleh dilewati.',
+      device: 'Apa merek dan model HP Android Anda?',
+      androidVersion:
+        'Apakah tahu versi Android atau ROM yang sedang dipakai (misalnya HyperOS, One UI, LineageOS)? Tidak apa-apa jika dilewati.',
+      condition: 'Bagaimana kondisi HP saat ini?',
+      issueDetail: {
+        repair: 'Boleh ceritakan singkat bagaimana awalnya atau gejala yang terlihat?',
+        root: 'Pengaturan atau modifikasi seperti apa yang sedang Anda rencanakan?',
+        ubl_flash: 'Langkah bootloader atau firmware apa yang sedang Anda butuhkan?',
+        custom_rom: 'Apakah ingin pasang Custom ROM baru atau memperbarui yang sudah terpasang?',
+        optimize: 'Apa yang paling mengganggu saat ini — aplikasi bawaan, performa terasa berat, atau keduanya?',
+        consult: 'Ceritakan sedikit kondisi perangkat atau hal yang ingin Anda tanyakan.',
+      },
+      priorActions:
+        'Apakah sebelumnya sudah mencoba tindakan tertentu, atau ada perubahan sebelum masalah muncul? (Opsional)',
+      remoteMethod:
+        'Seluruh pengerjaan HK-Z LAB dilakukan secara remote. Opsi mana yang tersedia di tempat Anda?',
+      notes:
+        'Ada informasi tambahan, perkiraan jadwal, atau pertanyaan lain untuk teknisi? (Opsional — jangan pernah tulis password, OTP, atau PIN.)',
+      summary:
+        'Terima kasih — berikut ringkasan konsultasi beserta arahan dan estimasi awal kami. Anda dapat meninjau semuanya, mengirim langsung ke WhatsApp, atau menyalinnya untuk Telegram.',
     },
-    addService: 'Tambah Layanan',
-    removeService: 'Hapus Layanan',
-    selected: 'Dipilih',
-    notSelected: 'Belum Dipilih',
-    freeLabel: 'GRATIS',
-    startingLabel: 'Mulai {{price}}',
-    categories: {
-      'root-modification': {
-        label: 'Root & Modifikasi',
-        shortLabel: 'Root & Mod',
-        description:
-          'Akses root bersih, konfigurasi modul, debloat sistem, dan optimasi performa harian.',
+    acks: {
+      goal: {
+        repair: 'Baik, mari kita catat detailnya agar teknisi dapat menentukan langkah pemulihan yang paling aman.',
+        root: 'Dimengerti. Kita kumpulkan sedikit informasi perangkat untuk memastikan kompatibilitasnya.',
+        ubl_flash: 'Siap. Beberapa detail singkat akan membantu teknisi menyiapkan langkah yang tepat.',
+        custom_rom: 'Baik, kita catat detail perangkatnya terlebih dahulu untuk pengecekan kompatibilitas ROM.',
+        optimize: 'Dimengerti. Membersihkan layanan latar dan penyesuaian sistem dapat membantu kenyamanan pemakaian harian.',
+        consult: 'Tidak masalah sama sekali. Kita lanjutkan beberapa pertanyaan singkat untuk konsultasi awal Anda.',
       },
-      'ubl-flashing': {
-        label: 'UBL & Flashing',
-        shortLabel: 'UBL & Flash',
-        description:
-          'Pendampingan unlock Bootloader, instalasi firmware resmi, dan custom Recovery.',
+      nameWithVal: 'Salam kenal, {{name}}.',
+      nameSkipped: 'Tidak masalah — kita lanjut tanpa mencantumkan nama.',
+      device: 'Dicatat: {{device}}.',
+      androidWithVal: 'Terima kasih, informasi sistem dicatat: {{value}}.',
+      androidSkipped: 'Tidak apa-apa — teknisi dapat memeriksanya saat pengecekan awal.',
+      condition: {
+        normal: 'Bagus jika perangkat masih dapat menyala dan dipakai normal.',
+        bootloop: 'Dimengerti — kondisi bootloop perlu diperiksa hati-hati sebelum menentukan tindakan.',
+        stuck_logo: 'Baik — berhenti di logo umumnya mengarah pada kendala boot atau software.',
+        stuck_mode: 'Dicatat. Informasi stuck di Fastboot atau Recovery sangat membantu diagnosis awal.',
+        softbrick: 'Dimengerti — kami akan meninjau opsi pemulihan software secara bertahap.',
+        system_error: 'Dicatat — error sistem atau konflik modul biasanya dapat ditelusuri saat sesi pemeriksaan.',
+        unknown: 'Tidak masalah — teknisi kami akan membantu memeriksa kondisi pastinya terlebih dahulu.',
       },
-      'custom-rom': {
-        label: 'Custom ROM',
-        shortLabel: 'Custom ROM',
-        description:
-          'Instalasi dan pembaruan Custom ROM sesuai kompatibilitas perangkat.',
+      conditionCustom: 'Terima kasih, kondisi tersebut sudah saya catat.',
+      issueDetail: 'Siap, detail tersebut sudah ditambahkan ke ringkasan Anda.',
+      priorActionsWithVal: 'Terima kasih — riwayat tindakan sebelumnya membantu mempercepat pemeriksaan awal.',
+      priorActionsSkipped: 'Baik, bagian tersebut kita kosongkan untuk ditinjau teknisi.',
+      remoteMethod: {
+        anydesk: 'AnyDesk sangat cocok untuk sesi remote langsung.',
+        rustdesk: 'RustDesk juga pilihan yang ringan dan terenkripsi.',
+        remote_flexible: 'Baik, aplikasi remote akan disesuaikan bersama teknisi.',
+        consultation_first: 'Tentu saja boleh — kita bisa mulai dari konsultasi awal terlebih dahulu.',
       },
-      troubleshooting: {
-        label: 'Troubleshooting',
-        shortLabel: 'Troubleshoot',
-        description:
-          'Diagnosis awal gratis dan pemulihan perangkat bootloop, softbrick, atau error sistem.',
+      notesWithVal: 'Catatan tambahan untuk teknisi sudah disimpan.',
+      notesSkipped: 'Semuanya sudah lengkap — saya siapkan ringkasan konsultasi Anda.',
+    },
+    goalOptions: [
+      {
+        id: 'repair',
+        label: 'HP stuck, bootloop, atau error software',
+        desc: 'Gagal masuk sistem, restart terus, atau crash',
+      },
+      {
+        id: 'root',
+        label: 'Root atau pasang modul sistem',
+        desc: 'Magisk, KernelSU, atau penyesuaian khusus',
+      },
+      {
+        id: 'ubl_flash',
+        label: 'Unlock bootloader atau flash firmware',
+        desc: 'Stock ROM, custom recovery, atau update firmware',
+      },
+      {
+        id: 'custom_rom',
+        label: 'Pasang atau update Custom ROM',
+        desc: 'Pindah atau perbarui ROM sesuai kompatibilitas',
+      },
+      {
+        id: 'optimize',
+        label: 'HP terasa berat atau banyak aplikasi bawaan',
+        desc: 'Bersihkan bloatware dan optimasi harian',
+      },
+      {
+        id: 'consult',
+        label: 'Belum yakin — ingin tanya-tanya dulu',
+        desc: 'Konsultasi awal gratis dan arahan aman',
+      },
+    ],
+    goalLabels: {
+      repair: 'Troubleshooting / Pemulihan Software',
+      root: 'Root & Modifikasi Sistem',
+      ubl_flash: 'Unlock Bootloader / Flashing',
+      custom_rom: 'Instalasi / Update Custom ROM',
+      optimize: 'Pembersihan & Optimasi Sistem',
+      consult: 'Konsultasi Umum',
+    },
+    conditionOptions: [
+      { id: 'normal', label: 'Masih menyala & dipakai normal' },
+      { id: 'bootloop', label: 'Bootloop (restart berulang)' },
+      { id: 'stuck_logo', label: 'Stuck di logo merek' },
+      { id: 'stuck_mode', label: 'Stuck di Fastboot / Recovery' },
+      { id: 'softbrick', label: 'Softbrick / gagal flashing' },
+      { id: 'system_error', label: 'Error sistem / aplikasi crash' },
+      { id: 'unknown', label: 'Belum yakin / tidak merespons' },
+    ],
+    conditionLabels: {
+      normal: 'Menyala normal',
+      bootloop: 'Bootloop (restart berulang)',
+      stuck_logo: 'Stuck di logo',
+      stuck_mode: 'Stuck di Fastboot / Recovery',
+      softbrick: 'Softbrick / gagal flash',
+      system_error: 'Error sistem / crash',
+      unknown: 'Perlu pemeriksaan awal',
+    },
+    detailChips: {
+      repair: [
+        'Terjadi setelah update sistem',
+        'Terjadi setelah pasang modul',
+        'Gagal saat flashing',
+        'Aplikasi / sistem sering crash',
+      ],
+      root: [
+        'Root Magisk',
+        'Root KernelSU',
+        'Pasang modul tertentu',
+        'Belum tahu metode yang cocok',
+      ],
+      ubl_flash: [
+        'Unlock Bootloader',
+        'Install ulang Stock ROM',
+        'Pasang Custom Recovery (TWRP / OrangeFox)',
+        'Update firmware',
+      ],
+      custom_rom: [
+        'Pasang Custom ROM pertama kali',
+        'Update Custom ROM yang sudah ada',
+        'Belum tahu ROM yang kompatibel',
+      ],
+      optimize: [
+        'Hapus aplikasi bawaan (debloat)',
+        'Tuning performa & baterai',
+        'Keduanya (debloat & optimasi)',
+      ],
+      consult: [
+        'Cek kompatibilitas perangkat',
+        'Tanya risiko & backup data',
+        'Bandingkan opsi yang paling aman',
+      ],
+    },
+    priorActionChips: [
+      'Belum mencoba apa pun',
+      'Restart paksa / wipe cache',
+      'Sempat pasang modul atau root',
+      'Sempat mencoba flash firmware',
+    ],
+    remoteOptions: [
+      {
+        id: 'anydesk',
+        label: 'AnyDesk',
+        desc: 'PC / laptop siap dengan AnyDesk',
+      },
+      {
+        id: 'rustdesk',
+        label: 'RustDesk',
+        desc: 'PC / laptop siap dengan RustDesk',
+      },
+      {
+        id: 'remote_flexible',
+        label: 'Remote assistance (fleksibel)',
+        desc: 'Ada PC, aplikasi bisa disesuaikan',
+      },
+      {
+        id: 'consultation_first',
+        label: 'Konsultasi dulu',
+        desc: 'Ingin pastikan solusi sebelum menyiapkan PC',
+      },
+    ],
+    remoteLabels: {
+      anydesk: 'AnyDesk (PC / laptop siap)',
+      rustdesk: 'RustDesk (PC / laptop siap)',
+      remote_flexible: 'Remote assistance (platform fleksibel)',
+      consultation_first: 'Konsultasi terlebih dahulu',
+    },
+    estimateFreeLabel: 'GRATIS (Diagnosis Awal)',
+    estimateStartingFormat: 'Mulai {{total}}',
+    estimateStatus: {
+      diagnosis: 'Pemeriksaan awal gratis — tanpa kewajiban lanjut',
+      estimated: 'Estimasi awal — menunggu cek kompatibilitas & konfirmasi teknisi',
+      minimum: 'Estimasi minimum — biaya akhir bergantung pada kondisi perangkat',
+    },
+    priceWarning:
+      'Estimasi biaya bukan harga final. Biaya akhir ditentukan setelah pemeriksaan kondisi perangkat dan konfirmasi teknisi HK-Z Lab.',
+    directions: {
+      bootloop_recovery: {
+        title: 'Diagnosis awal & peninjauan pemulihan bootloop',
+        explanation:
+          'Kami akan memeriksa terlebih dahulu apakah perangkat masih dapat masuk Fastboot atau Recovery serta meninjau perubahan terakhir sebelum memilih langkah pemulihan paling aman.',
+        nextNote: 'Hasil perbaikan tidak dapat dipastikan sebelum kendala dipastikan murni software.',
+      },
+      software_recovery: {
+        title: 'Diagnosis awal & peninjauan pemulihan software',
+        explanation:
+          'Teknisi akan memeriksa kondisi perangkat, ketersediaan firmware, dan kesiapan koneksi PC sebelum menyarankan tindakan pemulihan.',
+        nextNote: 'Sebagian langkah pemulihan dapat menghapus data internal tergantung kondisi perangkat.',
+      },
+      software_troubleshoot: {
+        title: 'Pemeriksaan kendala software & konflik sistem',
+        explanation:
+          'Kami akan menelusuri error sistem, aplikasi crash, atau konflik modul secara remote agar penanganannya tepat sasaran.',
+        nextNote: 'Cakupan tindakan final dikonfirmasi setelah gejala diperiksa bersama teknisi.',
+      },
+      root_magisk: {
+        title: 'Pengecekan kompatibilitas & setup root Magisk',
+        explanation:
+          'Status bootloader serta kesesuaian firmware akan diperiksa terlebih dahulu agar proses berjalan sesuai versi sistem Anda.',
+        nextNote: 'Unlock bootloader dan root umumnya dapat memengaruhi garansi dan beberapa aplikasi perbankan.',
+      },
+      root_kernelsu: {
+        title: 'Pengecekan kompatibilitas & setup KernelSU',
+        explanation:
+          'Karena KernelSU bergantung pada dukungan versi kernel, teknisi akan memverifikasi kecocokan perangkat Anda terlebih dahulu.',
+        nextNote: 'Jika kernel belum mendukung, kami akan membahas alternatif yang aman.',
+      },
+      module_install: {
+        title: 'Pengecekan kompatibilitas & pemasangan modul',
+        explanation:
+          'Kecocokan modul dengan versi Android dan metode root Anda akan ditinjau dulu untuk mengurangi risiko bootloop.',
+        nextNote: 'Disarankan mencadangkan data penting sebelum perubahan sistem.',
+      },
+      root_general: {
+        title: 'Rekomendasi metode root & cek kompatibilitas',
+        explanation:
+          'Teknisi akan meninjau model dan versi Android Anda untuk menyarankan opsi root yang paling sesuai (misalnya Magisk atau KernelSU).',
+        nextNote: 'Risiko garansi, data, dan deteksi aplikasi dijelaskan sebelum pengerjaan.',
+      },
+      ubl_assist: {
+        title: 'Panduan Unlock Bootloader & cek prosedur merek',
+        explanation:
+          'Setiap merek memiliki ketentuan dan masa tunggu unlock bootloader sendiri. Prosedur model Anda akan diperiksa lebih dulu.',
+        nextNote: 'Proses unlock bootloader umumnya menghapus seluruh data internal.',
+      },
+      stock_flash: {
+        title: 'Peninjauan instalasi ulang firmware resmi',
+        explanation:
+          'Versi firmware dan wilayah perangkat akan dicocokkan terlebih dahulu sebelum dilakukan flashing ulang.',
+        nextNote: 'Cadangkan data penting sebelumnya jika perangkat masih dapat diakses.',
+      },
+      custom_recovery: {
+        title: 'Cek kompatibilitas & flashing Custom Recovery',
+        explanation:
+          'Kami akan memeriksa ketersediaan Recovery stabil (seperti TWRP atau OrangeFox) untuk codename perangkat Anda.',
+        nextNote: 'Umumnya memerlukan bootloader yang sudah terbuka.',
+      },
+      firmware_update: {
+        title: 'Peninjauan pembaruan firmware / vendor',
+        explanation:
+          'Kami akan memastikan file firmware sesuai wilayah perangkat agar pembaruan berjalan bersih dan kompatibel.',
+        nextNote: 'Kecocokan file dikonfirmasi sebelum langkah flashing dimulai.',
+      },
+      ubl_flash_general: {
+        title: 'Konsultasi bootloader & flashing firmware',
+        explanation:
+          'Teknisi akan meninjau model dan status perangkat Anda untuk menentukan jalur unlock atau flashing paling aman.',
+        nextNote: 'Tidak ada tindakan yang dilakukan sebelum rencana dan biaya akhir Anda setujui.',
+      },
+      custom_rom_install: {
+        title: 'Cek kompatibilitas & instalasi Custom ROM',
+        explanation:
+          'Status bootloader, ketersediaan ROM sesuai codename, dan kebutuhan backup akan ditinjau sebelum clean flash.',
+        nextNote: 'Instalasi Custom ROM bersih umumnya menghapus data internal.',
+      },
+      custom_rom_update: {
+        title: 'Peninjauan pembaruan Custom ROM',
+        explanation:
+          'Versi ROM saat ini dan panduan pembaruan akan diperiksa agar konfigurasi Anda tetap terjaga sebaik mungkin.',
+        nextNote: 'Tahapan final menyesuaikan apakah diperlukan dirty flash atau clean flash.',
+      },
+      optimize_debloat: {
+        title: 'Peninjauan debloat sistem yang aman',
+        explanation:
+          'Aplikasi bawaan dan layanan latar akan dipilih dengan hati-hati agar fungsi utama perangkat tetap berjalan normal.',
+        nextNote: 'Disesuaikan dengan ROM serta kebutuhan penggunaan harian Anda.',
+      },
+      optimize_system: {
+        title: 'Peninjauan optimasi & tuning sistem',
+        explanation:
+          'Teknisi akan melihat kondisi ROM, manajemen RAM, dan penggunaan daya untuk menyarankan penyesuaian yang wajar.',
+        nextNote: 'Hasil sangat bergantung pada usia hardware, chipset, dan aplikasi yang terpasang.',
+      },
+      optimize_both: {
+        title: 'Peninjauan debloat & optimasi sistem',
+        explanation:
+          'Mengurangi aplikasi latar yang tidak perlu sekaligus tuning terukur dapat membantu responsivitas pemakaian harian.',
+        nextNote: 'Tidak ada tweak berisiko yang diterapkan tanpa persetujuan Anda.',
+      },
+      initial_diagnosis: {
+        title: 'Diagnosis awal & konsultasi gratis',
+        explanation:
+          'Karena kendala perlu dilihat lebih dekat, teknisi kami akan meninjau informasi perangkat Anda terlebih dahulu sebelum menentukan langkah atau biaya.',
+        nextNote: 'Tidak ada kewajiban memesan layanan setelah konsultasi awal.',
       },
     },
-    services: {
-      'magisk-root': {
-        name: 'Magisk Root',
-        description:
-          'Instalasi root menggunakan Magisk beserta konfigurasi awal Zygisk dan pengaturan hide dasar.',
-      },
-      'kernelsu-root': {
-        name: 'KernelSU Root',
-        description:
-          'Implementasi root berbasis kernel untuk perangkat dan kernel yang mendukung KernelSU.',
-      },
-      'install-module': {
-        name: 'Install Module',
-        description:
-          'Pemasangan dan verifikasi kompatibilitas modul Magisk atau KernelSU yang aman.',
-      },
-      'debloat-system': {
-        name: 'Debloat System',
-        description:
-          'Pembersihan aplikasi bawaan dan layanan latar yang membebani RAM serta baterai.',
-      },
-      'system-optimization': {
-        name: 'System Optimization',
-        description:
-          'Penyesuaian parameter sistem untuk responsivitas, manajemen memori, dan efisiensi daya.',
-      },
-      'ubl-assistance': {
-        name: 'UBL Assistance',
-        description:
-          'Pendampingan proses Unlock Bootloader sesuai prosedur resmi masing-masing merek.',
-      },
-      'stock-rom-flashing': {
-        name: 'Stock ROM Flashing',
-        description:
-          'Instalasi ulang firmware resmi pabrikan untuk memulihkan sistem ke kondisi standar.',
-      },
-      'custom-recovery': {
-        name: 'Custom Recovery',
-        description:
-          'Flashing TWRP, OrangeFox, atau custom Recovery kompatibel lainnya untuk kebutuhan modifikasi.',
-      },
-      'firmware-update': {
-        name: 'Firmware Update',
-        description:
-          'Pembaruan firmware, radio, atau vendor ke versi terbaru yang sesuai wilayah perangkat.',
-      },
-      'custom-rom-install': {
-        name: 'Custom ROM Installation',
-        description:
-          'Clean flash Custom ROM pilihan lengkap dengan verifikasi booting dan fungsi dasar.',
-      },
-      'custom-rom-update': {
-        name: 'Custom ROM Update',
-        description:
-          'Pembaruan versi Custom ROM yang sudah terpasang tanpa merusak konfigurasi utama.',
-      },
-      'initial-diagnosis': {
-        name: 'Initial Diagnosis',
-        description:
-          'Konsultasi dan pemeriksaan kondisi software awal untuk menentukan langkah penanganan paling aman.',
-      },
-      'fix-bootloop': {
-        name: 'Fix Bootloop',
-        description:
-          'Penanganan perangkat yang gagal masuk sistem atau restart berulang akibat error software.',
-      },
-      'software-troubleshooting': {
-        name: 'Software Troubleshooting',
-        description:
-          'Identifikasi dan perbaikan error sistem, crash aplikasi, atau konflik modul modifikasi.',
-      },
-      'software-recovery': {
-        name: 'Software Recovery',
-        description:
-          'Pemulihan sistem dari kondisi softbrick, stuck Fastboot, atau gagal flashing firmware.',
-      },
-    },
-  },
-  priceCalc: {
-    ariaLabel: 'Estimasi harga layanan',
-    heading: 'Ringkasan Estimasi Harga',
-    subtitle: 'Kalkulasi otomatis real-time',
-    reset: 'Reset',
-    selectedServices: 'Layanan Dipilih ({{count}})',
-    emptyState:
-      'Belum ada layanan dipilih. Pilih layanan individual dari katalog atau pada Langkah 2.',
-    removeAria: 'Hapus {{name}}',
-    estimatedTotal: 'Estimasi Total',
-    startingTotal: 'Mulai {{total}}',
-    priceStatus: 'Status Konfirmasi Harga',
-    additionalNotes: 'Catatan Tambahan',
-    disclaimer:
-      'Estimasi harga dihitung dari layanan individual yang dipilih. Harga final untuk layanan berlabel "Mulai" akan dikonfirmasi oleh admin HK-Z LAB sesuai kondisi perangkat dan tingkat kesulitan.',
-    status: {
-      empty: 'Belum ada layanan dipilih',
-      free: 'Tanpa biaya — diagnosis awal gratis',
-      starting: 'Estimasi minimum — harga final wajib dikonfirmasi admin',
-      fixed: 'Estimasi harga tetap — menunggu pengecekan kompatibilitas perangkat',
-    },
-  },
-  form: {
-    kicker: 'Pemesanan Layanan Interaktif',
-    heading: 'Ajukan Permintaan Layanan',
-    subtitle:
-      'Ceritakan kondisi perangkat Anda dan biarkan HK-Z LAB menangani selebihnya.',
-    steps: {
-      s1Short: 'Perangkat',
-      s1Label: 'Informasi Perangkat',
-      s2Short: 'Layanan',
-      s2Label: 'Pilihan Layanan',
-      s3Short: 'Kendala',
-      s3Label: 'Deskripsi Kendala',
-      s4Short: 'Metode',
-      s4Label: 'Metode Layanan',
-      s5Short: 'Detail',
-      s5Label: 'Informasi Tambahan',
-      s6Short: 'Ringkasan',
-    },
-    stepIndicator: 'Langkah {{current}} dari {{total}}',
-    back: 'Sebelumnya',
-    next: 'Selanjutnya',
-    reviewSummary: 'Tinjau Ringkasan Pesanan',
-    preparing: 'Menyiapkan...',
-    validationToast: 'Lengkapi kolom wajib yang ditandai terlebih dahulu.',
-    optionalTag: '(Opsional)',
-    step1: {
-      title: 'Langkah 1 — Informasi Perangkat',
-      subtitle:
-        'Masukkan detail spesifikasi perangkat Anda agar proses pengecekan kompatibilitas lebih akurat.',
-      brandLabel: 'Merek HP',
-      brandPlaceholder: 'Pilih merek perangkat',
-      brandError: 'Pilih merek perangkat Anda.',
-      modelLabel: 'Model HP',
-      modelPlaceholder: 'Contoh: Redmi Note 10 Pro, Galaxy A54',
-      modelError: 'Masukkan model perangkat Anda.',
-      codenameLabel: 'Codename',
-      codenamePlaceholder: 'Contoh: sweet, alioth, raphael',
-      androidLabel: 'Versi Android',
-      androidPlaceholder: 'Contoh: Android 13 / Android 14',
-      androidError: 'Masukkan versi Android saat ini.',
-      romLabel: 'ROM Saat Ini',
-      romPlaceholder: 'Contoh: MIUI 14, HyperOS, One UI 6, LineageOS',
-      romError: 'Masukkan ROM yang digunakan saat ini.',
-      chipsetLabel: 'Chipset',
-      chipsetPlaceholder: 'Contoh: Snapdragon 732G, Dimensity 8100',
-      othersBrand: 'Lainnya',
-    },
-    step2: {
-      title: 'Langkah 2 — Pilihan Layanan',
-      subtitle:
-        'Pilih layanan satu per satu. Layanan berlabel "Mulai" menampilkan estimasi minimum dan memerlukan konfirmasi harga final dari admin.',
-      errorMinOne: 'Pilih minimal satu layanan untuk melanjutkan.',
-      errorSummary: 'Pilih minimal satu layanan untuk melihat ringkasan.',
-      confirmationNotice:
-        'Pilihan Anda mencakup layanan berlabel "Mulai". Total yang ditampilkan adalah estimasi minimum — harga final akan dikonfirmasi oleh admin HK-Z LAB setelah pemeriksaan perangkat.',
-    },
-    step3: {
-      title: 'Langkah 3 — Deskripsi Kendala',
-      subtitle:
-        'Jelaskan kondisi perangkat saat ini untuk membantu proses pemeriksaan awal oleh admin.',
-      conditionLabel: 'Kondisi Perangkat Saat Ini',
-      issueSummaryLabel: 'Apa kendala HP Anda?',
-      issueSummaryPlaceholder:
-        'Contoh: Bootloop setelah install module / ingin root',
-      sinceWhenLabel: 'Sejak kapan masalah terjadi?',
-      sinceWhenPlaceholder: 'Contoh: Kemarin malam / Baru saja / Normal',
-      alreadyTriedLabel: 'Apa yang sudah dicoba?',
-      alreadyTriedPlaceholder:
-        'Contoh: Wipe cache, restart paksa, belum mencoba apa pun',
-      homescreenLabel: 'Apakah HP masih bisa masuk homescreen?',
-      recoveryLabel: 'Apakah masih bisa masuk mode Recovery?',
-      fastbootLabel: 'Apakah masih bisa masuk mode Fastboot?',
-      bootloaderLabel: 'Apakah Bootloader sudah terbuka?',
-      rootLabel: 'Apakah perangkat sudah di-root?',
-      detailsLabel: 'Penjelasan Lebih Detail',
-      detailsPlaceholder:
-        'Tuliskan kronologi atau kebutuhan spesifik Anda (misalnya Custom ROM yang diinginkan, modul tertentu, atau pesan error di layar)...',
-      triOptions: {
-        Ya: 'Ya',
-        Tidak: 'Tidak',
-        'Tidak yakin': 'Tidak yakin',
-      },
-      bootloaderOptions: {
-        Unlocked: 'Unlocked',
-        Locked: 'Locked',
-        'Tidak yakin': 'Tidak yakin',
-      },
-      rootOptions: {
-        Rooted: 'Rooted',
-        'Not Rooted': 'Belum Root',
-        'Tidak yakin': 'Tidak yakin',
-      },
-      conditions: {
-        'Normal / Need Modification': 'Normal / Butuh Modifikasi',
-        Bootloop: 'Bootloop',
-        'Stuck Logo': 'Stuck Logo',
-        Softbrick: 'Softbrick',
-        Hardbrick: 'Hardbrick',
-        'Stuck Fastboot': 'Stuck Fastboot',
-        'Stuck Recovery': 'Stuck Recovery',
-        'Error Flashing': 'Error Flashing',
-        'Root Failed': 'Gagal Root',
-        'System Error': 'Error Sistem',
-        Other: 'Lainnya',
-      },
-    },
-    step4: {
-      title: 'Langkah 4 — Metode Layanan',
-      subtitle:
-        'Pilih metode komunikasi dan akses remote yang paling nyaman bagi Anda.',
-      notice:
-        'Layanan remote membutuhkan koneksi internet yang stabil dan bantuan pengguna saat diperlukan (seperti menekan kombinasi tombol Fastboot atau Recovery pada perangkat).',
-      methods: {
-        AnyDesk: {
-          title: 'AnyDesk',
-          description:
-            'Sesi remote langsung melalui PC atau laptop menggunakan aplikasi AnyDesk.',
-          note: 'Direkomendasikan untuk flashing, UBL, dan root.',
-        },
-        RustDesk: {
-          title: 'RustDesk',
-          description:
-            'Alternatif remote open-source yang ringan dengan koneksi stabil dan terenkripsi.',
-          note: 'Ideal bagi Anda yang lebih memilih RustDesk.',
-        },
-        'Remote Assistance': {
-          title: 'Remote Assistance',
-          description:
-            'Pendampingan langkah demi langkah secara remote untuk proses teknis tertentu.',
-          note: 'Platform remote disepakati bersama admin.',
-        },
-        'Consultation First': {
-          title: 'Konsultasi Dulu',
-          description:
-            'Konsultasi awal terlebih dahulu sebelum menentukan metode pengerjaan terbaik.',
-          note: 'Cocok jika masih ragu dengan kondisi perangkat Anda.',
-        },
-      },
-    },
-    step5: {
-      title: 'Langkah 5 — Informasi Tambahan',
-      subtitle:
-        'Seluruh kolom di langkah ini bersifat opsional untuk memudahkan admin menghubungi Anda kembali.',
-      nameLabel: 'Nama Pelanggan',
-      namePlaceholder: 'Nama atau panggilan Anda',
-      whatsappLabel: 'Nomor WhatsApp',
-      whatsappPlaceholder: '08xxxxxxxxxx',
-      whatsappError:
-        'Format nomor WhatsApp tidak valid (contoh: 081234567890).',
-      telegramLabel: 'Username Telegram',
-      telegramPlaceholder: '@username',
-      scheduleLabel: 'Jadwal yang Diinginkan',
-      schedulePlaceholder: 'Contoh: Malam ini jam 20.00 WIB',
+    summary: {
+      heading: 'Ringkasan Konsultasi',
+      subtitle: 'Periksa kembali detail di bawah sebelum dikirim ke teknisi HK-Z LAB.',
+      directionLabel: 'Arahan Awal',
+      estimateLabel: 'Estimasi Biaya',
+      nameLabel: 'Nama',
+      deviceLabel: 'Perangkat',
+      androidLabel: 'Android / ROM',
+      goalLabel: 'Kebutuhan',
+      conditionLabel: 'Kondisi',
+      issueLabel: 'Detail Kendala',
+      priorActionsLabel: 'Tindakan Sebelumnya',
+      remoteLabel: 'Metode Remote',
       notesLabel: 'Catatan Tambahan',
-      notesPlaceholder: 'Catatan tambahan untuk admin...',
-      uploadLabel: 'Unggah Bukti / Foto Kondisi HP',
-      uploadOptional: '(Opsional, maks 3 gambar)',
-      uploadButton: 'Pilih Screenshot / Foto Kondisi Perangkat',
-      removePhotoAria: 'Hapus foto {{name}}',
-      uploadHint:
-        'Pratinjau foto hanya disimpan di browser Anda. Lampirkan secara manual setelah chat WhatsApp atau Telegram terbuka.',
-      securityNotice:
-        'Demi keamanan Anda, jangan pernah memasukkan password akun, kode OTP, PIN layar, atau kredensial sensitif lainnya di formulir ini.',
-      maxPhotosToast: 'Maksimal 3 foto dapat dilampirkan sebagai referensi.',
-      invalidImageToast: '{{name}} bukan file gambar yang didukung.',
-      fileTooLargeToast: 'Ukuran {{name}} melebihi batas 5 MB.',
+      sendWhatsApp: 'Kirim Ringkasan via WhatsApp',
+      copyTelegram: 'Salin untuk Telegram',
+      copiedBtn: 'Ringkasan Disalin',
+      openTelegram: 'Buka Telegram ({{handle}})',
+      telegramHint:
+        'Link publik Telegram tidak mengisi teks otomatis — klik Salin untuk Telegram, lalu tempel (paste) ke chat.',
+      restartBtn: 'Ulangi Konsultasi',
+      copiedToast: 'Ringkasan konsultasi disalin. Tempel di chat Telegram {{handle}}.',
+      copyFailToast: 'Gagal menyalin otomatis. Buka pratinjau teks untuk menyalin manual.',
+      previewToggleShow: 'Lihat pratinjau teks ringkasan',
+      previewToggleHide: 'Sembunyikan pratinjau teks',
+      localNotice:
+        'Ringkasan ini disusun secara lokal di browser Anda. Tidak ada data terkirim sebelum Anda membuka WhatsApp atau menyalinnya ke Telegram.',
     },
-    quickSend: {
-      label: 'Kirim Langsung',
-      whatsapp: 'Kirim via WhatsApp',
-      copyMessage: 'Salin Pesan',
-      telegram: 'Telegram',
-      copiedToast: 'Pesan disalin. Tempel di Telegram {{handle}}.',
-      copyFailToast: 'Gagal menyalin pesan. Silakan buka ringkasan pesanan.',
+    privacyNote: 'Jangan pernah memasukkan password akun, kode OTP, PIN layar, atau kunci pribadi.',
+    message: {
+      greeting: 'Halo HK-Z LAB!',
+      intro: 'Saya baru menyelesaikan konsultasi singkat dan ingin berdiskusi lebih lanjut dengan teknisi.',
+      detailsHeader: '[ RINGKASAN KONSULTASI ]',
+      name: 'Nama',
+      device: 'Perangkat',
+      androidVersion: 'Android / ROM',
+      goal: 'Kebutuhan Utama',
+      condition: 'Kondisi Perangkat',
+      issueDetail: 'Kendala / Permintaan',
+      priorActions: 'Tindakan Sebelumnya',
+      remoteMethod: 'Opsi Remote',
+      notes: 'Catatan Tambahan',
+      estimateHeader: '[ ESTIMASI AWAL ]',
+      direction: 'Arahan Awal',
+      estimate: 'Estimasi Biaya',
+      warningLabel: 'Peringatan',
+      closing: 'Mohon konfirmasi kompatibilitas, risiko, dan biaya finalnya. Terima kasih!',
     },
   },
-  summary: {
-    kicker: 'Ringkasan Pesanan',
-    heading: 'Periksa Ringkasan Pesanan Anda',
-    subtitle:
-      'Pastikan seluruh data perangkat dan layanan sudah benar sebelum dikirim ke admin HK-Z LAB.',
-    editAll: 'Ubah Informasi',
-    editShort: 'Ubah',
-    deviceTitle: 'Informasi Perangkat',
-    brand: 'Merek',
-    model: 'Model',
-    codename: 'Codename',
-    androidVersion: 'Versi Android',
-    currentRom: 'ROM Saat Ini',
-    chipset: 'Chipset',
-    servicesTitle: 'Layanan Dipilih',
-    estimatedTotal: 'Estimasi Total',
-    priceStatus: 'Status Konfirmasi Harga',
-    removeAria: 'Hapus {{name}} dari ringkasan pesanan',
-    emptyServices: 'Belum ada layanan dipilih. Tambahkan minimal satu layanan untuk melengkapi pesanan.',
-    addServicesBtn: 'Pilih Layanan',
-    problemTitle: 'Kendala & Kondisi',
-    status: 'Status',
-    accessTriLabel: 'Homescreen / Recovery / Fastboot',
-    bootloaderRootLabel: 'Bootloader / Root',
-    issueLabel: 'Kendala:',
-    sinceLabel: 'Sejak:',
-    triedLabel: 'Sudah dicoba:',
-    methodCustomerTitle: 'Metode & Pelanggan',
-    remoteMethod: 'Metode Remote',
-    name: 'Nama',
-    customerFallback: 'Pelanggan',
-    whatsapp: 'WhatsApp',
-    telegram: 'Telegram',
-    preferredSchedule: 'Jadwal Diinginkan',
-    attachedPhotos: 'Foto Terlampir',
-    attachedPhotosValue: '{{count}} file (kirim manual di chat)',
-    notesLabel: 'Catatan:',
-    photoNotice:
-      'Link WhatsApp dan Telegram hanya membawa teks pesanan. Setelah chat terbuka, silakan lampirkan {{count}} foto kondisi perangkat Anda secara manual.',
-    sendWhatsApp: 'Konfirmasi & Kirim via WhatsApp',
-    copyTelegram: 'Salin untuk Telegram',
-    copied: 'Pesan Disalin!',
-    openTelegram: 'Buka Telegram ({{handle}})',
-    showPreview: 'Lihat pratinjau teks pesan',
-    hidePreview: 'Sembunyikan pratinjau pesan',
-    telegramNotePrefix:
-      'Catatan: Telegram tidak mendukung pengisian pesan otomatis melalui link publik. Gunakan tombol',
-    telegramNoteStrong: 'Salin untuk Telegram',
-    telegramNoteMiddle: 'lalu tempel (paste) pesan ke chat',
-    previewTitle: 'Pratinjau Pesan Terformat',
-    copyText: 'Salin teks',
-    copiedToast:
-      'Pesan pesanan berhasil disalin. Silakan tempel (paste) pada chat Telegram @miuzuka_kiyotaka.',
-    copyFailToast:
-      'Gagal menyalin otomatis. Buka pratinjau pesan dan salin secara manual.',
-  },
-  whyChoose: {
-    kicker: 'Mengapa Memilih HK-Z LAB',
-    heading: 'Pendekatan Laboratorium untuk Modifikasi Android Anda',
-    description:
-      'Setiap perangkat ditangani secara terukur dengan pemeriksaan awal, estimasi terbuka, dan eksekusi remote yang dapat Anda pantau langsung.',
-    imageAlt:
-      'Meja kerja modifikasi Android remote dengan laptop gelap dan smartphone terhubung',
-    imageFallback: 'Sesi Remote AnyDesk & RustDesk',
-    caption: 'Sesi Remote Langsung · Alur Kerja Transparan',
-    items: [
-      {
-        number: '01',
-        title: 'Layanan Profesional',
-        description:
-          'Pengerjaan modifikasi Android dengan pendekatan teknis dan terstruktur.',
-      },
-      {
-        number: '02',
-        title: 'Pendampingan Remote',
-        description:
-          'Layanan praktis menggunakan AnyDesk dan RustDesk tanpa perlu mengirim perangkat.',
-      },
-      {
-        number: '03',
-        title: 'Diagnosis Awal Gratis',
-        description:
-          'Konsultasi dan pemeriksaan awal gratis sebelum Anda memutuskan pengerjaan.',
-      },
-      {
-        number: '04',
-        title: 'Harga Transparan',
-        description:
-          'Estimasi harga jelas sebelum pengerjaan dimulai dan dikonfirmasi admin.',
-      },
-      {
-        number: '05',
-        title: 'Dukungan Teknis',
-        description:
-          'Bantuan terarah untuk kebutuhan modifikasi dan pemulihan software Android.',
-      },
-    ],
-  },
-  process: {
-    kicker: 'Alur Kerja',
-    heading: 'Alur Pengerjaan Remote yang Terstruktur',
-    description:
-      'Klik setiap tahapan untuk melihat rincian proses dari pengajuan hingga verifikasi akhir perangkat Anda.',
-    stepPrefix: 'Langkah {{num}}',
-    detailPrefix: 'Tahap {{num}} · {{title}}',
-    steps: [
-      {
-        step: 1,
-        number: '01',
-        title: 'Kirim Permintaan',
-        description:
-          'Pelanggan mengisi informasi perangkat, layanan yang dibutuhkan, dan kendala.',
-        detail:
-          'Data terstruktur membantu mempercepat proses pengecekan kompatibilitas perangkat.',
-      },
-      {
-        step: 2,
-        number: '02',
-        title: 'Diagnosis Awal',
-        description:
-          'Admin melakukan pemeriksaan awal terhadap kondisi software dan status Bootloader.',
-        detail:
-          'Tahap ini gratis untuk memastikan tindakan teknis yang paling aman dan sesuai.',
-      },
-      {
-        step: 3,
-        number: '03',
-        title: 'Konfirmasi Harga',
-        description:
-          'Estimasi dan biaya final dikonfirmasi secara transparan sebelum pengerjaan.',
-        detail:
-          'Tidak ada biaya tersembunyi. Pengerjaan dimulai setelah kedua pihak setuju.',
-      },
-      {
-        step: 4,
-        number: '04',
-        title: 'Koneksi Remote',
-        description:
-          'Pelanggan terhubung menggunakan AnyDesk atau RustDesk melalui PC / laptop.',
-        detail:
-          'Pastikan koneksi internet stabil dan kabel data USB dalam kondisi baik.',
-      },
-      {
-        step: 5,
-        number: '05',
-        title: 'Eksekusi Layanan',
-        description:
-          'Proses modifikasi, flashing, atau perbaikan software dilakukan secara bertahap.',
-        detail:
-          'Anda dapat memantau seluruh proses secara langsung dari layar perangkat Anda.',
-      },
-      {
-        step: 6,
-        number: '06',
-        title: 'Verifikasi Akhir',
-        description:
-          'Pemeriksaan hasil akhir, kestabilan booting, dan konfirmasi kepada pelanggan.',
-        detail:
-          'Sesi selesai setelah fungsi utama dan modifikasi yang diminta terverifikasi.',
-      },
-    ],
-  },
-  faq: {
-    kicker: 'Pertanyaan Umum',
-    heading: 'Pertanyaan yang Sering Diajukan',
-    description:
-      'Informasi penting mengenai kompatibilitas perangkat, risiko teknis, dan alur pengerjaan remote di HK-Z LAB.',
-    items: [
-      {
-        question: 'Apakah layanan dilakukan secara remote?',
-        answer:
-          'Ya. Seluruh layanan HK-Z LAB dilakukan secara remote melalui AnyDesk atau RustDesk dengan pendampingan langsung selama sesi berlangsung. Anda tidak perlu mengirim perangkat fisik.',
-      },
-      {
-        question: 'Apakah harus menggunakan PC atau laptop?',
-        answer:
-          'Untuk layanan flashing, unlock Bootloader, pemasangan custom Recovery, root, dan pemulihan bootloop umumnya wajib menggunakan PC atau laptop Windows beserta kabel USB data yang stabil. Untuk konsultasi awal saja cukup menggunakan smartphone.',
-      },
-      {
-        question: 'Apakah semua tipe Android didukung?',
-        answer:
-          'Tidak semua model dan chipset memiliki dukungan unlock Bootloader, custom Recovery, atau firmware yang sama. Kompatibilitas perangkat Anda akan diperiksa terlebih dahulu saat diagnosis awal sebelum pengerjaan disetujui.',
-      },
-      {
-        question: 'Apakah Root dapat menyebabkan kehilangan garansi?',
-        answer:
-          'Pada umumnya proses Unlock Bootloader dan Root dapat memengaruhi kebijakan garansi resmi pabrikan. Selain itu, beberapa aplikasi perbankan atau layanan keamanan dapat mendeteksi modifikasi sistem. Kami akan menjelaskan risikonya terlebih dahulu sebelum eksekusi.',
-      },
-      {
-        question: 'Apakah data akan terhapus saat flashing?',
-        answer:
-          'Unlock Bootloader, instalasi Custom ROM (clean flash), dan sebagian proses flashing Stock ROM dapat menghapus seluruh data internal perangkat. Kami sangat menyarankan melakukan backup data penting terlebih dahulu jika perangkat masih dapat diakses.',
-      },
-      {
-        question: 'Apakah tersedia konsultasi gratis?',
-        answer:
-          'Ya. Initial Diagnosis dan konsultasi awal gratis tanpa kewajiban memesan layanan. Silakan kirimkan informasi merek, model, versi Android, dan kendala yang dialami.',
-      },
-      {
-        question: 'Bagaimana jika perangkat mengalami bootloop?',
-        answer:
-          'Lampirkan informasi kapan bootloop mulai terjadi, apa yang terakhir diubah (misalnya update atau modul tertentu), serta apakah perangkat masih dapat masuk ke mode Recovery atau Fastboot. Selama bukan kerusakan hardware, pemulihan software umumnya dapat diupayakan.',
-      },
-      {
-        question: 'Berapa lama proses pengerjaan?',
-        answer:
-          'Durasi sangat bergantung pada jenis layanan, kecepatan internet untuk pengunduhan file firmware, serta kondisi perangkat. Pengerjaan ringan seperti root atau debloat biasanya jauh lebih singkat dibanding instalasi ulang firmware berukuran besar atau penanganan softbrick.',
-      },
-      {
-        question: 'Apakah harga sudah termasuk semua kebutuhan?',
-        answer:
-          'Harga pada katalog merupakan biaya jasa per layanan individual. Untuk layanan troubleshooting berlabel "Mulai" (Fix Bootloop, Software Troubleshooting, atau Software Recovery), harga final akan dikonfirmasi oleh admin sebelum sesi dimulai sesuai kondisi perangkat.',
-      },
-    ],
-  },
-  contact: {
-    kicker: 'HK-Z LAB · MODIFIKASI & PERBAIKAN ANDROID',
-    tagline: 'Modify. Optimize. Restore.',
-    description:
-      'Hubungi langsung admin HK-Z LAB untuk konsultasi dan diagnosis awal gratis, atau isi formulir permintaan layanan agar estimasi lebih cepat disiapkan.',
-    whatsappLabel: 'WhatsApp',
-    telegramLabel: 'Telegram',
-    requestCta: 'Pesan Layanan',
-    chatWhatsApp: 'Chat WhatsApp',
-    telegramContact: 'Kontak Telegram',
-    quickWaMessage:
-      'Halo HK-Z LAB! Saya ingin berkonsultasi mengenai layanan Modifikasi & Perbaikan Android.',
+  pages: {
+    ctaPrompt: 'Siap mendiskusikan kondisi perangkat Anda?',
+    ctaButton: 'Mulai Konsultasi',
+    about: {
+      kicker: 'Tentang HK-Z LAB',
+      heading: 'Laboratorium Software Android Berbasis Konsultasi',
+      lead: 'HK-Z LAB membantu pengguna Android memahami kendala software, merencanakan modifikasi secara terukur, dan memulihkan perangkat secara remote — tanpa tebak-tebakan maupun daftar katalog yang membingungkan.',
+      imageAlt:
+        'Meja kerja modifikasi Android remote dengan laptop gelap dan smartphone terhubung',
+      imageFallback: 'Sesi Remote AnyDesk & RustDesk',
+      caption: 'Pendampingan Remote Langsung · Arahan Transparan',
+      principlesHeading: 'Cara Kami Menangani Setiap Perangkat',
+      principles: [
+        {
+          number: '01',
+          title: 'Diagnosis Sebelum Tindakan',
+          description:
+            'Setiap tipe dan chipset punya karakteristik berbeda. Kami memeriksa kondisi dan kompatibilitas perangkat sebelum mengusulkan langkah apa pun.',
+        },
+        {
+          number: '02',
+          title: 'Remote & Praktis',
+          description:
+            'Pengerjaan dilakukan langsung via AnyDesk atau RustDesk sehingga Anda dapat memantau seluruh proses dari layar tanpa mengirim perangkat fisik.',
+        },
+        {
+          number: '03',
+          title: 'Bahasa Sederhana',
+          description:
+            'Anda tidak perlu mengetahui istilah teknis di awal. Cukup ceritakan kondisi perangkat, lalu kami bantu terjemahkan menjadi opsi yang aman.',
+        },
+        {
+          number: '04',
+          title: 'Estimasi yang Jujur',
+          description:
+            'Seluruh perkiraan biaya selalu ditampilkan sebagai estimasi awal — biaya akhir baru dikonfirmasi setelah pemeriksaan teknisi.',
+        },
+        {
+          number: '05',
+          title: 'Persetujuan Transparan',
+          description:
+            'Risiko seperti garansi, deteksi aplikasi perbankan, atau penghapusan data dijelaskan terlebih dahulu sebelum pengerjaan dimulai.',
+        },
+      ],
+    },
+    info: {
+      kicker: 'Info Layanan',
+      heading: 'Hal yang Dapat Kami Bantu',
+      lead: 'Alih-alih memilih dari daftar harga seperti toko online, mulai konsultasi singkat agar teknisi kami mencocokkan solusi paling aman untuk perangkat Anda.',
+      noteNoCatalog:
+        'HK-Z LAB tidak menampilkan katalog pemesanan konvensional. Cakupan tindakan, kelayakan, dan biaya final selalu dikonfirmasi setelah pemeriksaan perangkat.',
+      domainsHeading: 'Cakupan Bantuan Teknis',
+      domains: [
+        {
+          title: 'Troubleshooting & Pemulihan Software',
+          summary:
+            'Pemeriksaan serta penanganan kendala error sistem, crash, bootloop, stuck logo, maupun kegagalan proses flashing.',
+          examples: 'Analisis bootloop · Cek Fastboot/Recovery · Rencana pemulihan softbrick',
+        },
+        {
+          title: 'Root & Modifikasi Sistem',
+          summary:
+            'Pengecekan kompatibilitas terstruktur dan pendampingan setup bagi pengguna yang membutuhkan akses sistem atau modul terverifikasi.',
+          examples: 'Cek Magisk & KernelSU · Kompatibilitas modul · Penyesuaian aman',
+        },
+        {
+          title: 'Bootloader & Firmware Resmi',
+          summary:
+            'Pendampingan remote bertahap untuk prosedur unlock bootloader resmi, pembaruan firmware, custom recovery, dan instalasi ulang stock firmware.',
+          examples: 'Panduan prosedur unlock · Pencocokan firmware wilayah · Setup recovery',
+        },
+        {
+          title: 'Custom ROM & Optimasi',
+          summary:
+            'Dukungan instalasi dan pembaruan Custom ROM yang kompatibel, serta pembersihan sistem agar pemakaian harian terasa lebih ringan.',
+          examples: 'Cek kompatibilitas ROM · Pembersihan bloatware · Tuning sistem',
+        },
+      ],
+      processHeading: 'Alur Konsultasi hingga Pengerjaan',
+      processLead: 'Dari pesan pertama hingga pengecekan akhir, seluruh tahapan berlangsung jelas.',
+      steps: [
+        {
+          step: 1,
+          number: '01',
+          title: 'Konsultasi Terpandu',
+          description: 'Ceritakan spesifikasi, gejala, dan kebutuhan perangkat melalui obrolan konsultasi.',
+          detail: 'Hanya perlu sekitar dua menit dan pertanyaan yang tidak relevan otomatis dilewati.',
+        },
+        {
+          step: 2,
+          number: '02',
+          title: 'Peninjauan Teknisi',
+          description: 'Kirim ringkasan ke WhatsApp atau Telegram untuk pengecekan kompatibilitas awal secara gratis.',
+          detail: 'Kami menjelaskan opsi realistis serta persiapan teknis yang diperlukan.',
+        },
+        {
+          step: 3,
+          number: '03',
+          title: 'Konfirmasi Risiko & Biaya',
+          description: 'Risiko penghapusan data, garansi, serta biaya final dikonfirmasi sebelum mulai.',
+          detail: 'Tidak ada biaya tersembunyi dan tanpa kewajiban lanjut.',
+        },
+        {
+          step: 4,
+          number: '04',
+          title: 'Sesi Remote',
+          description: 'Terhubung via AnyDesk atau RustDesk melalui PC atau laptop sambil memantau langsung.',
+          detail: 'Anda tetap memegang kendali penuh selama sesi berlangsung.',
+        },
+        {
+          step: 5,
+          number: '05',
+          title: 'Eksekusi & Verifikasi',
+          description: 'Langkah software yang disepakati dijalankan secara bertahap dan diperiksa kestabilannya.',
+          detail: 'Fungsi utama perangkat dicek kembali sebelum sesi selesai.',
+        },
+      ],
+    },
+    guide: {
+      kicker: 'Panduan Remote',
+      heading: 'Persiapan Sebelum Sesi Remote',
+      lead: 'Beberapa persiapan sederhana membantu sesi pendampingan berjalan lancar dan aman.',
+      steps: [
+        {
+          number: '01',
+          title: 'Siapkan PC atau Laptop Windows',
+          description:
+            'Sebagian besar proses flashing, pemulihan, unlock, dan root memerlukan PC atau laptop Windows. Untuk konsultasi awal saja cukup menggunakan smartphone.',
+        },
+        {
+          number: '02',
+          title: 'Gunakan Kabel Data USB yang Stabil',
+          description:
+            'Hindari kabel khusus charger atau kabel yang longgar. Koneksi stabil mencegah terputusnya perangkat saat proses penting.',
+        },
+        {
+          number: '03',
+          title: 'Pasang AnyDesk atau RustDesk',
+          description:
+            'Unduh aplikasi remote pilihan Anda sebelum jadwal sesi dimulai bersama teknisi.',
+        },
+        {
+          number: '04',
+          title: 'Cadangkan Data Penting',
+          description:
+            'Jika perangkat masih dapat diakses, cadangkan foto, chat, dan dokumen penting sebelum unlock, clean flash, atau pemulihan besar.',
+        },
+        {
+          number: '05',
+          title: 'Pastikan Baterai & Internet Stabil',
+          description:
+            'Usahakan daya baterai mencukupi (idealnya di atas 50%) serta koneksi internet stabil untuk mengunduh file resmi yang dibutuhkan.',
+        },
+      ],
+      safetyHeading: 'Pengingat Privasi & Keamanan',
+      safetyItems: [
+        'Jangan pernah membagikan password akun, kode OTP, atau PIN kunci layar di dalam obrolan.',
+        'Biarkan layar sesi remote tetap terbuka agar Anda dapat memantau setiap tindakan dan memutus koneksi kapan saja.',
+        'Ikuti arahan kombinasi tombol (Fastboot / Recovery) secara hati-hati saat diminta teknisi.',
+      ],
+    },
+    faq: {
+      kicker: 'FAQ',
+      heading: 'Pertanyaan yang Sering Diajukan',
+      lead: 'Jawaban singkat seputar konsultasi HK-Z LAB, pengecekan kompatibilitas, dan alur sesi remote.',
+      items: [
+        {
+          question: 'Apakah website ini menggunakan AI atau mengirim jawaban ke server?',
+          answer:
+            'Tidak. Asisten konsultasi berjalan sepenuhnya secara lokal di browser menggunakan alur percakapan terpandu tanpa API AI eksternal maupun database. Tidak ada data yang terkirim sebelum Anda memilih mengirim ringkasan ke WhatsApp atau menyalinnya ke Telegram.',
+        },
+        {
+          question: 'Bagaimana jika saya tidak tahu nama layanan atau istilah teknisnya?',
+          answer:
+            'Anda tidak perlu menghafal istilah teknis apa pun. Mulai konsultasi, ceritakan kondisi perangkat dengan bahasa sehari-hari, lalu teknisi kami akan membantu meninjau opsi yang paling tepat.',
+        },
+        {
+          question: 'Apakah biaya yang muncul di chatbot adalah harga final?',
+          answer:
+            'Bukan. Estimasi biaya bukan harga final. Biaya akhir ditentukan setelah pemeriksaan kondisi perangkat dan konfirmasi teknisi HK-Z Lab.',
+        },
+        {
+          question: 'Apakah seluruh pengerjaan dilakukan secara remote?',
+          answer:
+            'Ya. Pendampingan dilakukan secara remote melalui AnyDesk atau RustDesk sehingga Anda tidak perlu mengirim perangkat fisik.',
+        },
+        {
+          question: 'Apakah harus selalu menggunakan PC atau laptop?',
+          answer:
+            'Untuk konsultasi awal cukup menggunakan smartphone. Namun pengerjaan teknis seperti flashing, unlock bootloader, pemasangan recovery, atau root umumnya memerlukan PC/laptop Windows beserta kabel data USB.',
+        },
+        {
+          question: 'Apakah data internal akan terhapus?',
+          answer:
+            'Unlock bootloader, instalasi Custom ROM bersih, atau sebagian proses pemulihan Stock ROM dapat menghapus data internal. Selalu cadangkan data penting terlebih dahulu jika perangkat masih bisa diakses.',
+        },
+        {
+          question: 'Apakah root dapat memengaruhi garansi atau aplikasi bank?',
+          answer:
+            'Ya, proses unlock bootloader dan root umumnya memengaruhi kebijakan garansi resmi serta dapat terdeteksi oleh sebagian aplikasi perbankan atau keamanan. Risiko ini akan dijelaskan sebelum pengerjaan dimulai.',
+        },
+        {
+          question: 'Apakah hasil perbaikan atau kompatibilitas selalu dijamin?',
+          answer:
+            'Tidak ada jaminan hasil perbaikan, kompatibilitas, maupun biaya pasti sebelum teknisi memeriksa model perangkat, ketersediaan firmware, dan memastikan kendala tidak disebabkan kerusakan hardware.',
+        },
+        {
+          question: 'Bagaimana cara menghubungi teknisi HK-Z LAB?',
+          answer:
+            'Tekan tombol "Mulai Konsultasi" dan selesaikan obrolan singkat. Di bagian akhir, tersedia opsi langsung untuk mengirim ringkasan via WhatsApp atau menyalinnya untuk Telegram.',
+        },
+      ],
+    },
+    terms: {
+      kicker: 'Syarat & Ketentuan',
+      heading: 'Ketentuan Konsultasi & Layanan',
+      lead: 'Aturan yang transparan membantu menjaga keamanan perangkat dan kejelasan bagi kedua pihak.',
+      sections: [
+        {
+          title: '1. Estimasi Biaya Bukan Harga Final',
+          body: 'Seluruh angka biaya yang ditampilkan asisten konsultasi bersifat estimasi awal. Biaya akhir ditentukan setelah pemeriksaan kondisi perangkat dan konfirmasi langsung dari teknisi HK-Z Lab.',
+        },
+        {
+          title: '2. Tidak Ada Janji Hasil Sebelum Diagnosis',
+          body: 'Keberhasilan pengerjaan software bergantung pada kompatibilitas perangkat, kebijakan bootloader, ketersediaan firmware, serta kondisi hardware. HK-Z Lab tidak menjanjikan hasil perbaikan, kompatibilitas, atau biaya pasti tanpa diagnosis awal.',
+        },
+        {
+          title: '3. Persetujuan Pelanggan & Tanggung Jawab Data',
+          body: 'Seluruh tindakan remote hanya dijalankan atas persetujuan pemilik perangkat. Karena sebagian prosedur software dapat menghapus data internal, pelanggan sangat disarankan melakukan backup data terlebih dahulu jika perangkat masih bisa diakses.',
+        },
+        {
+          title: '4. Garansi & Kebijakan Aplikasi Pihak Ketiga',
+          body: 'Unlock bootloader, root, dan modifikasi firmware dapat memengaruhi masa garansi resmi pabrikan serta memicu deteksi keamanan pada aplikasi perbankan, pembayaran, atau streaming tertentu.',
+        },
+        {
+          title: '5. Privasi & Kredensial',
+          body: 'Pelanggan tidak boleh mencantumkan password akun, kode OTP, PIN perangkat, maupun kunci pribadi di dalam pesan konsultasi maupun ringkasan obrolan.',
+        },
+        {
+          title: '6. Fitur Konsultasi Berjalan Lokal',
+          body: 'Asisten konsultasi berjalan statis di browser tanpa API AI eksternal, backend, ataupun database penyimpanan. Ringkasan hanya dibagikan saat Anda sendiri mengirimkannya melalui WhatsApp atau Telegram.',
+        },
+      ],
+    },
   },
   footer: {
     copyright: 'HK-Z LAB © 2026',
-    subtitle: 'Modifikasi & Perbaikan Android.',
+    subtitle: 'Konsultasi Teknis Android.',
     tagline: 'Modify. Optimize. Restore.',
-    remoteInfo: 'Layanan Remote — AnyDesk / RustDesk.',
+    remoteInfo: 'Pendampingan Remote — AnyDesk / RustDesk.',
     navAriaLabel: 'Navigasi footer',
     disclaimer:
-      'Seluruh layanan dikerjakan atas persetujuan pelanggan. Hasil akhir bergantung pada kompatibilitas perangkat, ketersediaan firmware, dan kondisi perangkat.',
-  },
-  floating: {
-    whatsappAria: 'Chat WhatsApp HK-Z LAB',
-    whatsappAriaMobile: 'Chat WhatsApp',
-    whatsappLabel: 'WhatsApp',
-    requestService: 'Pesan Layanan',
-    quickWaMessage:
-      'Halo HK-Z LAB! Saya ingin konsultasi layanan Modifikasi & Perbaikan Android.',
+      'Estimasi biaya selama konsultasi bukan harga final. Seluruh pengerjaan remote memerlukan persetujuan pelanggan dan pemeriksaan awal teknisi.',
   },
   toast: {
     closeAria: 'Tutup notifikasi',
-  },
-  message: {
-    greeting: 'Halo HK-Z LAB!',
-    intro: 'Saya ingin melakukan request layanan Android.',
-    deviceHeader: '[ INFORMASI PERANGKAT ]',
-    brand: 'Merek',
-    model: 'Model',
-    codename: 'Codename',
-    androidVersion: 'Versi Android',
-    currentRom: 'ROM Saat Ini',
-    chipset: 'Chipset',
-    serviceHeader: '[ LAYANAN YANG DIMINTA ]',
-    noService: '- Belum ada layanan dipilih',
-    conditionHeader: '[ KONDISI PERANGKAT ]',
-    status: 'Status',
-    homescreen: 'Masuk Homescreen',
-    recovery: 'Masuk Recovery',
-    fastboot: 'Masuk Fastboot',
-    bootloader: 'Bootloader',
-    rootStatus: 'Status Root',
-    problemHeader: '[ DESKRIPSI KENDALA ]',
-    sinceWhen: 'Sejak kapan',
-    alreadyTried: 'Yang sudah dicoba',
-    additionalDetails: 'Detail tambahan',
-    methodHeader: '[ METODE PENGERJAAN ]',
-    customerHeader: '[ INFORMASI PELANGGAN ]',
-    name: 'Nama',
-    customerFallback: 'Pelanggan',
-    whatsapp: 'WhatsApp',
-    telegram: 'Telegram',
-    schedule: 'Jadwal',
-    notes: 'Catatan',
-    photoAttachments: 'Lampiran Foto',
-    photoAttachmentsValue: '{{count}} file dipilih (akan dikirim manual di chat)',
-    priceHeader: '[ ESTIMASI BIAYA ]',
-    estimatedTotal: 'Estimasi Total',
-    priceStatus: 'Status Harga',
-    closing:
-      'Saya ingin konsultasi dan melakukan pengerjaan melalui HK-Z LAB.',
-    thanks: 'Terima kasih!',
   },
 };

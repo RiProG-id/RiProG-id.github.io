@@ -2,11 +2,11 @@ import type { TranslationDictionary } from './types';
 
 export const en: TranslationDictionary = {
   meta: {
-    title: 'HK-Z LAB — Android Modification & Repair',
+    title: 'HK-Z LAB — Android Technical Consultation',
     description:
-      'Advanced Android Modification & Remote Repair Service. Root, Unlock Bootloader, Flashing, Custom ROM, Optimization, and Troubleshooting via AnyDesk / RustDesk.',
+      'Direct Android technical consultation and remote software assistance. Start a guided consultation with HK-Z LAB for troubleshooting, modification, firmware, and Custom ROM guidance.',
     ogDescription:
-      'Modify. Optimize. Restore. Professional remote Android modification and software repair service via AnyDesk / RustDesk.',
+      'Modify. Optimize. Restore. Start a guided Android technical consultation with HK-Z LAB via AnyDesk or RustDesk.',
   },
   langSwitcher: {
     ariaLabel: 'Language selector',
@@ -17,637 +17,667 @@ export const en: TranslationDictionary = {
   },
   nav: {
     ariaLabel: 'Primary navigation',
-    services: 'Services',
-    request: 'Request',
-    process: 'Process',
+    about: 'About',
+    info: 'Service Info',
+    guide: 'Remote Guide',
     faq: 'FAQ',
-    contact: 'Contact',
-    requestService: 'Request Service',
+    terms: 'Terms',
+    backHome: 'Back to Home',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
   hero: {
     kicker: 'HK-Z LAB · Android Modification & Repair',
-    headline: "Unlock Your Android's Full Potential.",
+    headline: 'Direct Android Technical Consultation.',
     tagline: 'Modify. Optimize. Restore.',
     description:
-      'Advanced Android solutions with professional remote service for Root, Bootloader Unlock, Firmware Flashing, Custom ROM, and software recovery via AnyDesk or RustDesk.',
-    requestCta: 'Request Service',
-    exploreCta: 'Explore Services',
-    meta1: 'Remote Service Available',
-    meta2: 'Free Initial Diagnosis',
-    meta3: 'Professional Assistance',
+      'No catalogs or confusing technical forms. Tell us what is happening with your Android device through a short guided chat, get a clear direction and cost estimate, then continue directly with a technician.',
+    startCta: 'Start Consultation',
+    meta1: 'Guided Consultation Assistant',
+    meta2: 'Remote via AnyDesk / RustDesk',
+    meta3: 'Free Initial Diagnosis',
     imageAlt:
       'Macro studio view of a modern Android smartphone motherboard and precision tools at HK-Z LAB',
-    imageFallback: 'HK-Z LAB Hardware & Software Diagnostics',
+    imageFallback: 'HK-Z LAB Remote Software Laboratory',
     captionLeft: 'AnyDesk · RustDesk',
     captionRight: 'Remote Software Laboratory',
   },
-  catalog: {
-    kicker: 'Service Catalog',
-    heading: 'Choose Services Tailored to Your Device',
-    description:
-      'Select individual services one by one to automatically update your order form and real-time price estimate.',
-    continueBtn: 'Continue Request ({{count}} · {{total}})',
-    filterAriaLabel: 'Filter service categories',
-    allServices: 'All Services ({{count}})',
-    priceTypes: {
-      fixed: 'Fixed price',
-      starting: 'Minimum estimate',
-      free: 'No charge',
-    },
-    addService: 'Add Service',
-    removeService: 'Remove Service',
-    selected: 'Selected',
-    notSelected: 'Not Selected',
-    freeLabel: 'FREE',
-    startingLabel: 'From {{price}}',
-    categories: {
-      'root-modification': {
-        label: 'Root & Modification',
-        shortLabel: 'Root & Mod',
-        description:
-          'Clean root access, module configuration, system debloat, and everyday performance tuning.',
-      },
-      'ubl-flashing': {
-        label: 'UBL & Flashing',
-        shortLabel: 'UBL & Flash',
-        description:
-          'Bootloader unlock assistance, official firmware installation, and custom Recovery setup.',
-      },
-      'custom-rom': {
-        label: 'Custom ROM',
-        shortLabel: 'Custom ROM',
-        description:
-          'Installation and updates for Custom ROMs matched to device compatibility.',
-      },
-      troubleshooting: {
-        label: 'Troubleshooting',
-        shortLabel: 'Troubleshoot',
-        description:
-          'Free initial diagnosis and recovery for bootloop, softbrick, or system errors.',
-      },
-    },
-    services: {
-      'magisk-root': {
-        name: 'Magisk Root',
-        description:
-          'Root installation using Magisk with initial Zygisk setup and basic hide configuration.',
-      },
-      'kernelsu-root': {
-        name: 'KernelSU Root',
-        description:
-          'Kernel-level root implementation for devices and kernels compatible with KernelSU.',
-      },
-      'install-module': {
-        name: 'Install Module',
-        description:
-          'Safe installation and compatibility checks for Magisk or KernelSU modules.',
-      },
-      'debloat-system': {
-        name: 'Debloat System',
-        description:
-          'Removal of unnecessary preinstalled apps and background services draining RAM and battery.',
-      },
-      'system-optimization': {
-        name: 'System Optimization',
-        description:
-          'System parameter tuning for smoother responsiveness, memory management, and power efficiency.',
-      },
-      'ubl-assistance': {
-        name: 'UBL Assistance',
-        description:
-          'Guided Bootloader unlock procedure following each brand’s official requirements.',
-      },
-      'stock-rom-flashing': {
-        name: 'Stock ROM Flashing',
-        description:
-          'Clean reinstallation of official manufacturer firmware to restore factory software stability.',
-      },
-      'custom-recovery': {
-        name: 'Custom Recovery',
-        description:
-          'Flashing TWRP, OrangeFox, or compatible custom Recovery for modification workflows.',
-      },
-      'firmware-update': {
-        name: 'Firmware Update',
-        description:
-          'Updating firmware, radio, or vendor partitions to the latest version matching your region.',
-      },
-      'custom-rom-install': {
-        name: 'Custom ROM Installation',
-        description:
-          'Clean flash of your selected Custom ROM with boot verification and core function checks.',
-      },
-      'custom-rom-update': {
-        name: 'Custom ROM Update',
-        description:
-          'Updating an existing Custom ROM build while preserving your main configuration.',
-      },
-      'initial-diagnosis': {
-        name: 'Initial Diagnosis',
-        description:
-          'Initial software consultation and inspection to determine the safest action plan.',
-      },
-      'fix-bootloop': {
-        name: 'Fix Bootloop',
-        description:
-          'Repairing devices stuck restarting or failing to boot due to software or module issues.',
-      },
-      'software-troubleshooting': {
-        name: 'Software Troubleshooting',
-        description:
-          'Diagnosing and fixing system errors, app crashes, or modification module conflicts.',
-      },
-      'software-recovery': {
-        name: 'Software Recovery',
-        description:
-          'System restoration from softbrick, stuck Fastboot, or failed firmware flashing.',
-      },
-    },
-  },
-  priceCalc: {
-    ariaLabel: 'Service price estimate',
-    heading: 'Estimated Price Summary',
-    subtitle: 'Automatic real-time calculation',
-    reset: 'Reset',
-    selectedServices: 'Selected Services ({{count}})',
-    emptyState:
-      'No services selected yet. Choose individual services from the catalog or in Step 2.',
-    removeAria: 'Remove {{name}}',
-    estimatedTotal: 'Estimated Total',
-    startingTotal: 'From {{total}}',
-    priceStatus: 'Price Confirmation Status',
-    additionalNotes: 'Additional Notes',
-    disclaimer:
-      'Estimated pricing reflects individual services selected. Final pricing for starting-price services will be confirmed by HK-Z LAB admin based on device condition and complexity.',
-    status: {
-      empty: 'No services selected yet',
-      free: 'No charge — free initial diagnosis',
-      starting: 'Minimum estimate — final price requires admin confirmation',
-      fixed: 'Fixed estimate — pending device compatibility check',
-    },
-  },
-  form: {
-    kicker: 'Interactive Service Order',
-    heading: 'Request Your Service',
-    subtitle: 'Tell us about your device and let HK-Z LAB handle the rest.',
-    steps: {
-      s1Short: 'Device',
-      s1Label: 'Device Information',
-      s2Short: 'Services',
-      s2Label: 'Service Selection',
-      s3Short: 'Problem',
-      s3Label: 'Problem Description',
-      s4Short: 'Method',
-      s4Label: 'Service Method',
-      s5Short: 'Details',
-      s5Label: 'Additional Info',
-      s6Short: 'Summary',
-    },
-    stepIndicator: 'Step {{current}} of {{total}}',
-    back: 'Previous',
+  chat: {
+    modalAria: 'HK-Z LAB Consultation Chat',
+    assistantName: 'HK-Z LAB Assistant',
+    assistantSubtitle: 'Guided consultation · No external AI',
+    stepLabel: 'Step {{current}} of {{total}}',
+    back: 'Back',
     next: 'Next',
-    reviewSummary: 'Review Order Summary',
-    preparing: 'Preparing...',
-    validationToast: 'Please complete the highlighted required fields first.',
-    optionalTag: '(Optional)',
-    step1: {
-      title: 'Step 1 — Device Information',
-      subtitle:
-        'Enter your device specifications so we can perform an accurate compatibility check.',
-      brandLabel: 'Device Brand',
-      brandPlaceholder: 'Select device brand',
-      brandError: 'Please select your device brand.',
-      modelLabel: 'Device Model',
-      modelPlaceholder: 'Example: Redmi Note 10 Pro, Galaxy A54',
-      modelError: 'Please enter your device model.',
-      codenameLabel: 'Codename',
-      codenamePlaceholder: 'Example: sweet, alioth, raphael',
-      androidLabel: 'Android Version',
-      androidPlaceholder: 'Example: Android 13 / Android 14',
-      androidError: 'Please enter your current Android version.',
-      romLabel: 'Current ROM',
-      romPlaceholder: 'Example: MIUI 14, HyperOS, One UI 6, LineageOS',
-      romError: 'Please enter your current ROM.',
-      chipsetLabel: 'Chipset',
-      chipsetPlaceholder: 'Example: Snapdragon 732G, Dimensity 8100',
-      othersBrand: 'Others',
+    skip: 'Skip',
+    edit: 'Edit',
+    restart: 'Restart',
+    close: 'Close',
+    skippedValue: 'Skipped',
+    optionalTag: 'Optional',
+    requiredValidation: 'Please share a brief answer or choose an option to continue.',
+    devicePlaceholder: 'Example: Xiaomi Redmi Note 10 Pro, Samsung A54',
+    namePlaceholder: 'Your name or nickname',
+    androidPlaceholder: 'Example: Android 14 / HyperOS / One UI 6',
+    goalPlaceholder: 'Or describe your issue or goal in your own words...',
+    conditionPlaceholder: 'Or describe how the phone behaves right now...',
+    issuePlaceholder: 'Describe briefly what happened or what you want to achieve...',
+    priorActionsPlaceholder: 'Example: Restarted, wiped cache, installed a module, nothing yet...',
+    notesPlaceholder: 'Preferred schedule, extra context, or questions for the technician...',
+    greeting1:
+      'Hi, welcome to HK-Z LAB. I am the guided consultation assistant — I will ask a few short questions so our technician understands your phone before we talk.',
+    greeting2:
+      'No need to know technical service names. Just tell me what is going on or pick the closest option below.',
+    prompts: {
+      goal: 'What brings you here today?',
+      name: 'Before we go further, what should we call you? You can skip this if you prefer.',
+      device: 'What brand and model is your Android phone?',
+      androidVersion:
+        'Do you happen to know the current Android version or ROM (e.g. HyperOS, One UI, LineageOS)? Totally fine to skip if unsure.',
+      condition: 'How is the phone behaving right now?',
+      issueDetail: {
+        repair: 'Could you briefly share what happened or what symptoms you see?',
+        root: 'What kind of setup or adjustment are you aiming for?',
+        ubl_flash: 'Which firmware or bootloader step do you need help with?',
+        custom_rom: 'Are you looking to install a Custom ROM for the first time or update an existing one?',
+        optimize: 'What bothers you most right now — preinstalled bloatware, sluggish performance, or both?',
+        consult: 'Tell me a little about what you are experiencing or thinking about doing.',
+      },
+      priorActions:
+        'Have you already tried anything on the phone, or was something changed right before this started? (Optional)',
+      remoteMethod:
+        'All HK-Z LAB work is done remotely. Which option works best on your side?',
+      notes:
+        'Any extra notes, preferred time, or questions for our technician? (Optional — please never share passwords, OTP codes, or PINs.)',
+      summary:
+        'Thank you — here is your consultation summary along with our initial direction and estimate. You can review everything, send it straight to WhatsApp, or copy it for Telegram.',
     },
-    step2: {
-      title: 'Step 2 — Service Selection',
-      subtitle:
-        'Select individual services one by one. Items marked "From" show a minimum estimate and require final price confirmation from our admin.',
-      errorMinOne: 'Select at least one service to continue.',
-      errorSummary: 'Select at least one service to view the summary.',
-      confirmationNotice:
-        'Your selection includes starting-price services. The total shown is a minimum estimate — final pricing will be confirmed by HK-Z LAB admin after checking your device.',
+    acks: {
+      goal: {
+        repair: 'Got it — let us check what happened so we can look at the safest recovery direction.',
+        root: 'Understood. Let us gather a quick picture of your device to check compatibility.',
+        ubl_flash: 'Sounds good. A few quick details will help our technician prepare the right steps.',
+        custom_rom: 'Nice — let us note your device details first so we can check ROM compatibility.',
+        optimize: 'Got it. Cleaning up background apps and tuning the system can help daily responsiveness.',
+        consult: 'No problem at all. Let us walk through a few quick details for your initial consultation.',
+      },
+      nameWithVal: 'Nice to meet you, {{name}}.',
+      nameSkipped: 'No problem — we can continue without a name.',
+      device: 'Noted: {{device}}.',
+      androidWithVal: 'Thanks, noted system info: {{value}}.',
+      androidSkipped: 'No worries — our technician can check that during the initial review.',
+      condition: {
+        normal: 'Good to know the device still boots normally.',
+        bootloop: 'Understood — bootloop issues need careful inspection before choosing a recovery step.',
+        stuck_logo: 'Got it — being stuck on the logo usually points to a boot or software fault.',
+        stuck_mode: 'Noted. Being stuck in Fastboot or Recovery helps narrow down the diagnosis.',
+        softbrick: 'Understood — we will review software recovery options carefully first.',
+        system_error: 'Noted — crashes or module conflicts are usually traceable once reviewed.',
+        unknown: 'Totally fine — our technician can help check the exact condition first.',
+      },
+      conditionCustom: 'Thanks for sharing that condition.',
+      issueDetail: 'Got it, I have added that detail to your summary.',
+      priorActionsWithVal: 'Thanks — knowing what has already been tried saves time during diagnosis.',
+      priorActionsSkipped: 'Understood, we will leave that open for the technician.',
+      remoteMethod: {
+        anydesk: 'AnyDesk is a great fit for direct remote sessions.',
+        rustdesk: 'RustDesk works well too — lightweight and encrypted.',
+        remote_flexible: 'Flexible remote access noted — we will confirm the best app with you.',
+        consultation_first: 'That is completely fine — we can start with a free consultation before anything else.',
+      },
+      notesWithVal: 'Added your note for the technician.',
+      notesSkipped: 'All set — putting together your summary now.',
     },
-    step3: {
-      title: 'Step 3 — Problem Description',
-      subtitle:
-        'Describe your device condition to help our admin complete the initial diagnosis.',
-      conditionLabel: 'Current Device Condition',
-      issueSummaryLabel: 'What issue are you experiencing?',
-      issueSummaryPlaceholder:
-        'Example: Bootloop after installing a module / want to root',
-      sinceWhenLabel: 'When did the issue start?',
-      sinceWhenPlaceholder: 'Example: Last night / Just now / Normal',
-      alreadyTriedLabel: 'What have you tried so far?',
-      alreadyTriedPlaceholder:
-        'Example: Wipe cache, forced restart, haven’t tried anything yet',
-      homescreenLabel: 'Can the device boot to the homescreen?',
-      recoveryLabel: 'Can it enter Recovery mode?',
-      fastbootLabel: 'Can it enter Fastboot mode?',
-      bootloaderLabel: 'Is the Bootloader unlocked?',
-      rootLabel: 'Is the device currently rooted?',
-      detailsLabel: 'More Details',
-      detailsPlaceholder:
-        'Share timeline details or specific requests (desired Custom ROM, modules, or on-screen error messages)...',
-      triOptions: {
-        Ya: 'Yes',
-        Tidak: 'No',
-        'Tidak yakin': 'Not sure',
+    goalOptions: [
+      {
+        id: 'repair',
+        label: 'Stuck, bootloop, or software problem',
+        desc: 'Won’t boot normally, keeps restarting, or crashes',
       },
-      bootloaderOptions: {
-        Unlocked: 'Unlocked',
-        Locked: 'Locked',
-        'Tidak yakin': 'Not sure',
+      {
+        id: 'root',
+        label: 'Root or add system modules',
+        desc: 'Magisk, KernelSU, or custom tweaks',
       },
-      rootOptions: {
-        Rooted: 'Rooted',
-        'Not Rooted': 'Not Rooted',
-        'Tidak yakin': 'Not sure',
+      {
+        id: 'ubl_flash',
+        label: 'Unlock bootloader or flash firmware',
+        desc: 'Stock ROM, custom recovery, or firmware update',
       },
-      conditions: {
-        'Normal / Need Modification': 'Normal / Need Modification',
-        Bootloop: 'Bootloop',
-        'Stuck Logo': 'Stuck on Logo',
-        Softbrick: 'Softbrick',
-        Hardbrick: 'Hardbrick',
-        'Stuck Fastboot': 'Stuck in Fastboot',
-        'Stuck Recovery': 'Stuck in Recovery',
-        'Error Flashing': 'Flashing Error',
-        'Root Failed': 'Root Failed',
-        'System Error': 'System Error',
-        Other: 'Other',
+      {
+        id: 'custom_rom',
+        label: 'Install or update a Custom ROM',
+        desc: 'Switch to or update a custom Android ROM',
+      },
+      {
+        id: 'optimize',
+        label: 'Phone feels slow or full of bloatware',
+        desc: 'Debloat apps and tune performance',
+      },
+      {
+        id: 'consult',
+        label: 'Not sure yet — I just want to ask',
+        desc: 'Free initial check and guidance',
+      },
+    ],
+    goalLabels: {
+      repair: 'Troubleshooting / Software Recovery',
+      root: 'Root & System Modification',
+      ubl_flash: 'Bootloader Unlock / Flashing',
+      custom_rom: 'Custom ROM Installation / Update',
+      optimize: 'System Cleanup & Optimization',
+      consult: 'General Consultation',
+    },
+    conditionOptions: [
+      { id: 'normal', label: 'Boots normally & can be used' },
+      { id: 'bootloop', label: 'Bootloop (keeps restarting)' },
+      { id: 'stuck_logo', label: 'Stuck on brand logo' },
+      { id: 'stuck_mode', label: 'Stuck in Fastboot / Recovery' },
+      { id: 'softbrick', label: 'Softbrick / failed flashing' },
+      { id: 'system_error', label: 'System errors / app crashes' },
+      { id: 'unknown', label: 'Not sure / won’t respond' },
+    ],
+    conditionLabels: {
+      normal: 'Boots normally',
+      bootloop: 'Bootloop (keeps restarting)',
+      stuck_logo: 'Stuck on logo',
+      stuck_mode: 'Stuck in Fastboot / Recovery',
+      softbrick: 'Softbrick / failed flash',
+      system_error: 'System error / crashes',
+      unknown: 'Needs inspection',
+    },
+    detailChips: {
+      repair: [
+        'Happened after system update',
+        'Happened after installing a module',
+        'Failed during flashing',
+        'Random crashes / errors',
+      ],
+      root: [
+        'Magisk root',
+        'KernelSU root',
+        'Install a module',
+        'Not sure which method fits',
+      ],
+      ubl_flash: [
+        'Unlock Bootloader',
+        'Reinstall Stock ROM',
+        'Install Custom Recovery (TWRP / OrangeFox)',
+        'Update firmware',
+      ],
+      custom_rom: [
+        'First-time Custom ROM install',
+        'Update existing Custom ROM',
+        'Not sure which ROM is compatible',
+      ],
+      optimize: [
+        'Remove bloatware apps',
+        'Performance & battery tuning',
+        'Both debloat and tuning',
+      ],
+      consult: [
+        'Check device compatibility',
+        'Ask about risks & backup',
+        'Compare safe options',
+      ],
+    },
+    priorActionChips: [
+      'Nothing tried yet',
+      'Forced restart / wiped cache',
+      'Installed a module or root app',
+      'Tried flashing firmware',
+    ],
+    remoteOptions: [
+      {
+        id: 'anydesk',
+        label: 'AnyDesk',
+        desc: 'PC / laptop ready with AnyDesk',
+      },
+      {
+        id: 'rustdesk',
+        label: 'RustDesk',
+        desc: 'PC / laptop ready with RustDesk',
+      },
+      {
+        id: 'remote_flexible',
+        label: 'Remote assistance (flexible)',
+        desc: 'Have a PC, flexible on the app',
+      },
+      {
+        id: 'consultation_first',
+        label: 'Consultation first',
+        desc: 'Just checking options before preparing a PC',
+      },
+    ],
+    remoteLabels: {
+      anydesk: 'AnyDesk (PC / laptop ready)',
+      rustdesk: 'RustDesk (PC / laptop ready)',
+      remote_flexible: 'Remote assistance (flexible platform)',
+      consultation_first: 'Consultation first',
+    },
+    estimateFreeLabel: 'FREE (Initial Diagnosis)',
+    estimateStartingFormat: 'From {{total}}',
+    estimateStatus: {
+      diagnosis: 'Free initial check — no obligation to proceed',
+      estimated: 'Estimated baseline — pending compatibility & technician review',
+      minimum: 'Minimum estimate — final cost depends on device condition',
+    },
+    priceWarning:
+      'Cost estimates are not final prices. Final pricing is determined after inspecting your device condition and confirmation from an HK-Z Lab technician.',
+    directions: {
+      bootloop_recovery: {
+        title: 'Initial diagnosis & bootloop recovery review',
+        explanation:
+          'We will first check whether the phone can still enter Fastboot or Recovery and review the last change made before deciding the safest recovery path.',
+        nextNote: 'Do not guarantee results before confirming whether the fault is software-only.',
+      },
+      software_recovery: {
+        title: 'Initial diagnosis & software recovery review',
+        explanation:
+          'Our technician will review your device state, firmware availability, and PC connection readiness before recommending a recovery procedure.',
+        nextNote: 'Some recovery steps may erase internal storage depending on device condition.',
+      },
+      software_troubleshoot: {
+        title: 'Software troubleshooting & conflict review',
+        explanation:
+          'We will inspect system errors, app crashes, or module conflicts remotely to identify the cleanest fix without unnecessary resets.',
+        nextNote: 'Final scope is confirmed after reviewing your exact error symptoms.',
+      },
+      root_magisk: {
+        title: 'Magisk root compatibility & setup review',
+        explanation:
+          'We will verify bootloader status and firmware availability first to ensure the rooting flow matches your exact build.',
+        nextNote: 'Note that unlocking the bootloader or rooting may affect warranty and banking apps.',
+      },
+      root_kernelsu: {
+        title: 'KernelSU compatibility & setup review',
+        explanation:
+          'Because KernelSU depends on supported kernel versions, our technician will verify device compatibility before proceeding.',
+        nextNote: 'If your kernel is unsupported, we will discuss safe alternatives first.',
+      },
+      module_install: {
+        title: 'Module compatibility & installation review',
+        explanation:
+          'We will check module compatibility with your Android version and root setup before applying changes to reduce bootloop risk.',
+        nextNote: 'Backup important data before modifying system modules.',
+      },
+      root_general: {
+        title: 'Root method recommendation & compatibility check',
+        explanation:
+          'Our technician will review your model and Android version to suggest the most suitable root method (for example Magisk or KernelSU).',
+        nextNote: 'We explain bootloader, warranty, and app detection considerations upfront.',
+      },
+      ubl_assist: {
+        title: 'Bootloader unlock guidance & eligibility check',
+        explanation:
+          'Each brand has its own bootloader unlock rules and waiting periods. We will check your model’s procedure before starting.',
+        nextNote: 'Unlocking a bootloader typically wipes internal storage.',
+      },
+      stock_flash: {
+        title: 'Official firmware flashing review',
+        explanation:
+          'We will match your exact region and build before performing a clean firmware reinstall.',
+        nextNote: 'Back up important files beforehand whenever the device is still accessible.',
+      },
+      custom_recovery: {
+        title: 'Custom Recovery compatibility & flashing review',
+        explanation:
+          'We will verify whether a stable Recovery build (such as TWRP or OrangeFox) is available for your exact codename.',
+        nextNote: 'Requires an unlocked bootloader on most Android devices.',
+      },
+      firmware_update: {
+        title: 'Firmware / vendor update review',
+        explanation:
+          'We will check the correct regional firmware version so the update matches your installed system cleanly.',
+        nextNote: 'Device compatibility is confirmed before any flashing step begins.',
+      },
+      ubl_flash_general: {
+        title: 'Bootloader & firmware consultation',
+        explanation:
+          'Our technician will review your phone model and current status to confirm the safest flashing or unlock path.',
+        nextNote: 'No changes are made until you approve the plan and final cost.',
+      },
+      custom_rom_install: {
+        title: 'Custom ROM compatibility & installation review',
+        explanation:
+          'We will confirm bootloader status, ROM availability for your codename, and backup needs before starting a clean flash.',
+        nextNote: 'Clean flashing a Custom ROM usually wipes internal data.',
+      },
+      custom_rom_update: {
+        title: 'Custom ROM update review',
+        explanation:
+          'We will check your current ROM build and update instructions to keep your setup as smooth as possible.',
+        nextNote: 'Final procedure depends on whether a dirty or clean flash is required.',
+      },
+      optimize_debloat: {
+        title: 'Safe system debloat review',
+        explanation:
+          'We will review preinstalled apps and background services that can be safely trimmed without breaking core system functions.',
+        nextNote: 'Tailored to your device ROM and daily usage needs.',
+      },
+      optimize_system: {
+        title: 'System optimization & tuning review',
+        explanation:
+          'Our technician will check your current ROM, RAM, and battery behavior to recommend sensible tuning adjustments.',
+        nextNote: 'Results vary by hardware age, chipset, and installed apps.',
+      },
+      optimize_both: {
+        title: 'Combined debloat & optimization review',
+        explanation:
+          'Removing unnecessary background apps alongside measured system tuning can help improve everyday responsiveness.',
+        nextNote: 'No risky tweaks are applied without explaining them first.',
+      },
+      initial_diagnosis: {
+        title: 'Free initial diagnosis & consultation',
+        explanation:
+          'Since your request needs a closer look, our technician will review your device details first and share realistic options before any work or cost applies.',
+        nextNote: 'There is no obligation to book a service after the initial consultation.',
       },
     },
-    step4: {
-      title: 'Step 4 — Service Method',
-      subtitle:
-        'Choose your preferred communication and remote access method.',
-      notice:
-        'Remote service requires a stable internet connection and occasional user assistance (such as pressing Fastboot or Recovery button combinations on your device).',
-      methods: {
-        AnyDesk: {
-          title: 'AnyDesk',
-          description:
-            'Direct remote session on your PC or laptop using AnyDesk.',
-          note: 'Recommended for flashing, UBL, and root.',
-        },
-        RustDesk: {
-          title: 'RustDesk',
-          description:
-            'Lightweight open-source remote alternative with stable, encrypted connections.',
-          note: 'Ideal if you prefer RustDesk.',
-        },
-        'Remote Assistance': {
-          title: 'Remote Assistance',
-          description:
-            'Guided step-by-step remote assistance for specific technical procedures.',
-          note: 'Remote platform will be agreed upon with admin.',
-        },
-        'Consultation First': {
-          title: 'Consultation First',
-          description:
-            'Initial consultation before deciding the best service method.',
-          note: 'Best if you are unsure about your device status.',
-        },
-      },
-    },
-    step5: {
-      title: 'Step 5 — Additional Information',
-      subtitle:
-        'All fields in this step are optional and help our admin reach you more easily.',
-      nameLabel: 'Customer Name',
-      namePlaceholder: 'Your name or nickname',
-      whatsappLabel: 'WhatsApp Number',
-      whatsappPlaceholder: '08xxxxxxxxxx',
-      whatsappError: 'Invalid WhatsApp number format (example: 081234567890).',
-      telegramLabel: 'Telegram Username',
-      telegramPlaceholder: '@username',
-      scheduleLabel: 'Preferred Schedule',
-      schedulePlaceholder: 'Example: Tonight at 20:00 WIB',
+    summary: {
+      heading: 'Consultation Summary',
+      subtitle: 'Review your details before sending them to an HK-Z LAB technician.',
+      directionLabel: 'Initial Direction',
+      estimateLabel: 'Estimated Cost',
+      nameLabel: 'Name',
+      deviceLabel: 'Device',
+      androidLabel: 'Android / ROM',
+      goalLabel: 'Need',
+      conditionLabel: 'Condition',
+      issueLabel: 'Details',
+      priorActionsLabel: 'Previous Steps',
+      remoteLabel: 'Remote Option',
       notesLabel: 'Additional Notes',
-      notesPlaceholder: 'Extra notes for admin...',
-      uploadLabel: 'Upload Proof / Device Condition Photos',
-      uploadOptional: '(Optional, max 3 images)',
-      uploadButton: 'Choose Screenshot / Device Photo',
-      removePhotoAria: 'Remove photo {{name}}',
-      uploadHint:
-        'Photo previews stay strictly inside your browser. Attach them manually once your WhatsApp or Telegram chat opens.',
-      securityNotice:
-        'For your safety, never enter account passwords, OTP codes, screen PINs, or any sensitive credentials in this form.',
-      maxPhotosToast: 'A maximum of 3 reference photos can be attached.',
-      invalidImageToast: '{{name}} is not a supported image file.',
-      fileTooLargeToast: '{{name}} exceeds the 5 MB file size limit.',
+      sendWhatsApp: 'Send Summary via WhatsApp',
+      copyTelegram: 'Copy for Telegram',
+      copiedBtn: 'Summary Copied',
+      openTelegram: 'Open Telegram ({{handle}})',
+      telegramHint:
+        'Telegram public links do not pre-fill text automatically — click Copy for Telegram, then paste into chat.',
+      restartBtn: 'Restart Consultation',
+      copiedToast: 'Consultation summary copied. Paste it into Telegram {{handle}}.',
+      copyFailToast: 'Could not copy automatically. Open the preview to copy manually.',
+      previewToggleShow: 'Preview formatted summary text',
+      previewToggleHide: 'Hide text preview',
+      localNotice:
+        'This summary is prepared locally in your browser. Nothing is sent until you choose WhatsApp or copy it for Telegram.',
     },
-    quickSend: {
-      label: 'Direct Send',
-      whatsapp: 'Send via WhatsApp',
-      copyMessage: 'Copy Message',
-      telegram: 'Telegram',
-      copiedToast: 'Message copied. Paste it into Telegram {{handle}}.',
-      copyFailToast: 'Failed to copy message. Please open the order summary.',
+    privacyNote: 'Never enter passwords, OTP codes, screen PINs, or private account keys.',
+    message: {
+      greeting: 'Hello HK-Z LAB!',
+      intro: 'I just completed the consultation chat and would like to speak with a technician.',
+      detailsHeader: '[ CONSULTATION DETAILS ]',
+      name: 'Name',
+      device: 'Device',
+      androidVersion: 'Android / ROM',
+      goal: 'Main Goal',
+      condition: 'Device Condition',
+      issueDetail: 'Issue / Request',
+      priorActions: 'Previous Actions',
+      remoteMethod: 'Remote Option',
+      notes: 'Additional Notes',
+      estimateHeader: '[ INITIAL ESTIMATE ]',
+      direction: 'Suggested Direction',
+      estimate: 'Estimated Cost',
+      warningLabel: 'Notice',
+      closing: 'Please confirm compatibility, risks, and final pricing when available. Thank you!',
     },
   },
-  summary: {
-    kicker: 'Order Summary',
-    heading: 'Review Your Order Summary',
-    subtitle:
-      'Double-check your device details and selected services before sending to HK-Z LAB admin.',
-    editAll: 'Edit Information',
-    editShort: 'Edit',
-    deviceTitle: 'Device Information',
-    brand: 'Brand',
-    model: 'Model',
-    codename: 'Codename',
-    androidVersion: 'Android Version',
-    currentRom: 'Current ROM',
-    chipset: 'Chipset',
-    servicesTitle: 'Selected Services',
-    estimatedTotal: 'Estimated Total',
-    priceStatus: 'Price Confirmation Status',
-    removeAria: 'Remove {{name}} from order summary',
-    emptyServices: 'No services selected yet. Add at least one service to complete your order.',
-    addServicesBtn: 'Select Services',
-    problemTitle: 'Problem & Condition',
-    status: 'Status',
-    accessTriLabel: 'Homescreen / Recovery / Fastboot',
-    bootloaderRootLabel: 'Bootloader / Root',
-    issueLabel: 'Issue:',
-    sinceLabel: 'Since:',
-    triedLabel: 'Tried:',
-    methodCustomerTitle: 'Method & Customer',
-    remoteMethod: 'Remote Method',
-    name: 'Name',
-    customerFallback: 'Customer',
-    whatsapp: 'WhatsApp',
-    telegram: 'Telegram',
-    preferredSchedule: 'Preferred Schedule',
-    attachedPhotos: 'Attached Photos',
-    attachedPhotosValue: '{{count}} file(s) (send manually in chat)',
-    notesLabel: 'Notes:',
-    photoNotice:
-      'WhatsApp and Telegram links carry text only. After the chat opens, please manually attach your {{count}} device photo(s).',
-    sendWhatsApp: 'Confirm & Send via WhatsApp',
-    copyTelegram: 'Copy for Telegram',
-    copied: 'Message Copied!',
-    openTelegram: 'Open Telegram ({{handle}})',
-    showPreview: 'Show message text preview',
-    hidePreview: 'Hide message preview',
-    telegramNotePrefix:
-      'Note: Telegram does not support pre-filled messages via public links. Click',
-    telegramNoteStrong: 'Copy for Telegram',
-    telegramNoteMiddle: 'and paste the message into the chat with',
-    previewTitle: 'Formatted Message Preview',
-    copyText: 'Copy text',
-    copiedToast:
-      'Order message copied. Paste it into the Telegram chat @miuzuka_kiyotaka.',
-    copyFailToast:
-      'Automatic copy failed. Open the message preview and copy it manually.',
-  },
-  whyChoose: {
-    kicker: 'Why Choose HK-Z LAB',
-    heading: 'A Laboratory Approach to Android Modification',
-    description:
-      'Every device is handled methodically with initial diagnostics, transparent estimates, and live remote execution you can monitor.',
-    imageAlt:
-      'Remote Android modification workstation with dark laptop and connected smartphone',
-    imageFallback: 'AnyDesk & RustDesk Remote Session',
-    caption: 'Direct Remote Session · Transparent Workflow',
-    items: [
-      {
-        number: '01',
-        title: 'Professional Service',
-        description:
-          'Android modifications executed with a structured, technical approach.',
-      },
-      {
-        number: '02',
-        title: 'Remote Assistance',
-        description:
-          'Convenient service via AnyDesk and RustDesk with no need to ship your device.',
-      },
-      {
-        number: '03',
-        title: 'Free Initial Diagnosis',
-        description:
-          'Complimentary consultation and initial software check before you commit.',
-      },
-      {
-        number: '04',
-        title: 'Transparent Pricing',
-        description:
-          'Clear cost estimates presented upfront and confirmed by our admin before work starts.',
-      },
-      {
-        number: '05',
-        title: 'Technical Support',
-        description:
-          'Dedicated assistance for Android modification and software recovery needs.',
-      },
-    ],
-  },
-  process: {
-    kicker: 'Working Process',
-    heading: 'Structured Remote Workflow',
-    description:
-      'Select any step to inspect the process from request submission to final device verification.',
-    stepPrefix: 'Step {{num}}',
-    detailPrefix: 'Stage {{num}} · {{title}}',
-    steps: [
-      {
-        step: 1,
-        number: '01',
-        title: 'Submit Request',
-        description:
-          'Share your device specifications, required services, and current issue.',
-        detail:
-          'Structured details help speed up device compatibility verification.',
-      },
-      {
-        step: 2,
-        number: '02',
-        title: 'Initial Diagnosis',
-        description:
-          'Our admin checks your software condition and Bootloader status.',
-        detail:
-          'This stage is completely free to ensure the safest technical plan.',
-      },
-      {
-        step: 3,
-        number: '03',
-        title: 'Price Confirmation',
-        description:
-          'Estimates and final pricing are transparently confirmed before starting.',
-        detail:
-          'No hidden fees. Work begins only after both sides confirm.',
-      },
-      {
-        step: 4,
-        number: '04',
-        title: 'Remote Connection',
-        description:
-          'Connect via AnyDesk or RustDesk using your PC or laptop.',
-        detail:
-          'Make sure you have a stable internet connection and a reliable USB data cable.',
-      },
-      {
-        step: 5,
-        number: '05',
-        title: 'Service Execution',
-        description:
-          'Modification, flashing, or software repair is carried out step by step.',
-        detail:
-          'You can watch the entire procedure live directly on your screen.',
-      },
-      {
-        step: 6,
-        number: '06',
-        title: 'Final Verification',
-        description:
-          'Final result inspection, boot stability test, and customer sign-off.',
-        detail:
-          'The session concludes once core functions and requested modifications are verified.',
-      },
-    ],
-  },
-  faq: {
-    kicker: 'Frequently Asked Questions',
-    heading: 'Frequently Asked Questions',
-    description:
-      'Key details about device compatibility, technical risks, and remote service sessions at HK-Z LAB.',
-    items: [
-      {
-        question: 'Are services performed remotely?',
-        answer:
-          'Yes. All HK-Z LAB services are carried out remotely via AnyDesk or RustDesk with live guidance during the session. You do not need to ship your device.',
-      },
-      {
-        question: 'Do I need a PC or laptop?',
-        answer:
-          'Flashing, Bootloader unlocking, custom Recovery installation, rooting, and bootloop recovery generally require a Windows PC or laptop and a reliable USB data cable. For initial consultation only, a smartphone is enough.',
-      },
-      {
-        question: 'Are all Android models supported?',
-        answer:
-          'Bootloader unlock, custom Recovery, and firmware support vary by model and chipset. We check your device compatibility during the initial diagnosis before any work is approved.',
-      },
-      {
-        question: 'Does rooting void my warranty?',
-        answer:
-          'Bootloader unlocking and rooting typically affect official manufacturer warranty policies. Some banking or security apps may also detect system modifications. We explain all risks beforehand.',
-      },
-      {
-        question: 'Will my data be erased during flashing?',
-        answer:
-          'Unlocking the Bootloader, clean flashing a Custom ROM, and certain Stock ROM flashes can wipe internal storage. Please back up important files beforehand whenever your device is still accessible.',
-      },
-      {
-        question: 'Is initial consultation free?',
-        answer:
-          'Yes. Initial Diagnosis and consultation are completely free with no obligation to book a service. Simply share your brand, model, Android version, and issue.',
-      },
-      {
-        question: 'What if my phone is stuck in a bootloop?',
-        answer:
-          'Let us know when the bootloop began, the last change made (such as an update or module), and whether the device still enters Recovery or Fastboot mode. As long as there is no hardware damage, software recovery can usually be attempted.',
-      },
-      {
-        question: 'How long does the process take?',
-        answer:
-          'Duration depends on the selected service, internet speed for downloading firmware, and device state. Straightforward jobs like rooting or debloating are much faster than large firmware reinstalls or softbrick recovery.',
-      },
-      {
-        question: 'Do catalog prices cover everything?',
-        answer:
-          'Catalog prices reflect individual service labor fees. For troubleshooting services marked "From" (Fix Bootloop, Software Troubleshooting, or Software Recovery), final pricing will be confirmed by our admin before the session begins based on device condition.',
-      },
-    ],
-  },
-  contact: {
-    kicker: 'HK-Z LAB · ANDROID MODIFICATION & REPAIR',
-    tagline: 'Modify. Optimize. Restore.',
-    description:
-      'Contact HK-Z LAB admin directly for free consultation and initial diagnosis, or submit the service request form for a faster estimate.',
-    whatsappLabel: 'WhatsApp',
-    telegramLabel: 'Telegram',
-    requestCta: 'Request Service',
-    chatWhatsApp: 'Chat WhatsApp',
-    telegramContact: 'Telegram Contact',
-    quickWaMessage:
-      'Hello HK-Z LAB! I would like to consult about Android Modification & Repair services.',
+  pages: {
+    ctaPrompt: 'Ready to talk through your device?',
+    ctaButton: 'Start Consultation',
+    about: {
+      kicker: 'About HK-Z LAB',
+      heading: 'A Consultation-First Android Software Laboratory',
+      lead: 'HK-Z LAB helps Android users diagnose software issues, plan safe modifications, and restore devices remotely — without guesswork or confusing service menus.',
+      imageAlt:
+        'Remote Android modification workstation with dark laptop and connected smartphone',
+      imageFallback: 'AnyDesk & RustDesk Remote Session',
+      caption: 'Direct Remote Assistance · Transparent Guidance',
+      principlesHeading: 'How We Approach Every Device',
+      principles: [
+        {
+          number: '01',
+          title: 'Diagnosis Before Action',
+          description:
+            'Every phone and chipset behaves differently. We review your device condition and compatibility before proposing any technical step.',
+        },
+        {
+          number: '02',
+          title: 'Remote & Convenient',
+          description:
+            'Work is carried out live via AnyDesk or RustDesk so you can observe every step directly from your screen without shipping your phone.',
+        },
+        {
+          number: '03',
+          title: 'Plain Language First',
+          description:
+            'You never need to know technical service names upfront. Describe what your phone is doing, and we translate it into safe options.',
+        },
+        {
+          number: '04',
+          title: 'Honest Cost Estimates',
+          description:
+            'Estimates are always framed transparently as estimates — final pricing is confirmed only after technician review.',
+        },
+        {
+          number: '05',
+          title: 'Informed Consent',
+          description:
+            'Risks such as warranty impact, banking app detection, or potential data wipes are explained clearly before execution begins.',
+        },
+      ],
+    },
+    info: {
+      kicker: 'Service Information',
+      heading: 'What Our Technicians Help With',
+      lead: 'Instead of browsing a static price list, start a consultation and we will match your situation to the safest technical direction.',
+      noteNoCatalog:
+        'HK-Z LAB does not operate as a self-service store. Scope, feasibility, and final costs are always confirmed after reviewing your device.',
+      domainsHeading: 'Areas of Technical Assistance',
+      domains: [
+        {
+          title: 'Software Troubleshooting & Recovery',
+          summary:
+            'Investigation and recovery guidance for devices experiencing software errors, crashes, bootloops, stuck logos, or failed flashing.',
+          examples: 'Bootloop review · Fastboot/Recovery checks · Softbrick recovery planning',
+        },
+        {
+          title: 'Root & System Modification',
+          summary:
+            'Structured compatibility checks and setup guidance for users who need advanced system access or verified modules.',
+          examples: 'Magisk & KernelSU compatibility · Module checks · Safe tweaks',
+        },
+        {
+          title: 'Bootloader & Official Firmware',
+          summary:
+            'Step-by-step remote assistance for official bootloader unlock flows, firmware updates, custom recovery setup, or stock firmware reinstalls.',
+          examples: 'Unlock procedure guidance · Regional firmware matching · Recovery setup',
+        },
+        {
+          title: 'Custom ROM & Optimization',
+          summary:
+            'Support for compatible Custom ROM installations and updates, plus measured system cleanup for sluggish daily performance.',
+          examples: 'ROM compatibility review · Bloatware cleanup · System tuning',
+        },
+      ],
+      processHeading: 'How Consultation Works',
+      processLead: 'From your first message to final verification, every step stays transparent.',
+      steps: [
+        {
+          step: 1,
+          number: '01',
+          title: 'Guided Consultation',
+          description: 'Share your device details, symptoms, and goals through the consultation chat.',
+          detail: 'Takes less than two minutes and skips irrelevant questions automatically.',
+        },
+        {
+          step: 2,
+          number: '02',
+          title: 'Technician Review',
+          description: 'Send your summary via WhatsApp or Telegram for a free initial compatibility check.',
+          detail: 'We explain realistic options and technical prerequisites clearly.',
+        },
+        {
+          step: 3,
+          number: '03',
+          title: 'Risk & Price Confirmation',
+          description: 'Data wipe risks, warranty impact, and final pricing are confirmed before anything starts.',
+          detail: 'No hidden charges and zero obligation to proceed.',
+        },
+        {
+          step: 4,
+          number: '04',
+          title: 'Remote Session',
+          description: 'Connect via AnyDesk or RustDesk using your PC or laptop while watching live.',
+          detail: 'You stay in control of the session from start to finish.',
+        },
+        {
+          step: 5,
+          number: '05',
+          title: 'Execution & Checks',
+          description: 'Agreed software steps are performed carefully and verified for boot stability.',
+          detail: 'Core device functions are reviewed before closing the session.',
+        },
+      ],
+    },
+    guide: {
+      kicker: 'Remote Service Guide',
+      heading: 'Preparing for a Remote Session',
+      lead: 'A smooth remote session starts with a few simple preparations on your end.',
+      steps: [
+        {
+          number: '01',
+          title: 'Prepare a Windows PC or Laptop',
+          description:
+            'Most flashing, recovery, unlock, and root procedures require a Windows PC or laptop. For consultation alone, a phone is completely fine.',
+        },
+        {
+          number: '02',
+          title: 'Use a Reliable USB Data Cable',
+          description:
+            'Avoid charging-only or loose cables. A stable data cable prevents unexpected disconnects during critical steps.',
+        },
+        {
+          number: '03',
+          title: 'Install AnyDesk or RustDesk',
+          description:
+            'Download your preferred remote app ahead of time once a session schedule is confirmed with the technician.',
+        },
+        {
+          number: '04',
+          title: 'Back Up Important Files',
+          description:
+            'Whenever the device still turns on, back up photos, chats, and personal data before unlocking, clean flashing, or major repairs.',
+        },
+        {
+          number: '05',
+          title: 'Ensure Battery & Stable Internet',
+          description:
+            'Keep the phone charged (ideally above 50%) and use a steady internet connection for downloading required official files.',
+        },
+      ],
+      safetyHeading: 'Privacy & Safety Reminders',
+      safetyItems: [
+        'Never share account passwords, OTP verification codes, or screen lock PINs in chat.',
+        'Keep the remote window open so you can monitor every action live and disconnect at any time.',
+        'Follow button-combination prompts (Fastboot / Recovery) carefully when guided by the technician.',
+      ],
+    },
+    faq: {
+      kicker: 'FAQ',
+      heading: 'Frequently Asked Questions',
+      lead: 'Straight answers about how HK-Z LAB consultations, compatibility checks, and remote sessions work.',
+      items: [
+        {
+          question: 'Does this website use AI or send my answers to a server?',
+          answer:
+            'No. The consultation assistant runs completely locally in your browser using predefined guided logic. Nothing is sent anywhere until you choose to send your summary via WhatsApp or copy it for Telegram.',
+        },
+        {
+          question: 'How do I know which service or technical term I need?',
+          answer:
+            'You do not need to know any technical names. Start a consultation, describe what your phone is doing in plain language, and our technician will review the best path with you.',
+        },
+        {
+          question: 'Are the prices shown in the chat final quotes?',
+          answer:
+            'No. Any amount shown inside the consultation summary is strictly an estimate. Final pricing is determined after inspecting your device condition and confirmation from an HK-Z LAB technician.',
+        },
+        {
+          question: 'Are all services performed remotely?',
+          answer:
+            'Yes. Assistance is provided remotely via AnyDesk or RustDesk so you never have to ship your phone.',
+        },
+        {
+          question: 'Do I always need a PC or laptop?',
+          answer:
+            'Initial consultation can be done from a smartphone. Technical work such as flashing, unlocking, recovery, or rooting generally requires a Windows PC or laptop and a stable USB data cable.',
+        },
+        {
+          question: 'Will my data be erased?',
+          answer:
+            'Unlocking a bootloader, clean flashing a Custom ROM, or certain Stock ROM recoveries can erase internal storage. Always back up important files beforehand when your device is still accessible.',
+        },
+        {
+          question: 'Can rooting affect warranty or banking apps?',
+          answer:
+            'Yes, unlocking the bootloader and rooting commonly affect official warranty policies and may trigger security checks in some banking or payment apps. We review these risks before any work begins.',
+        },
+        {
+          question: 'Can you guarantee my phone will be fixed or compatible?',
+          answer:
+            'No technician can honestly guarantee results or compatibility before checking the exact model, firmware availability, and whether the issue is software or hardware related. Initial review comes first.',
+        },
+        {
+          question: 'How do I reach HK-Z LAB?',
+          answer:
+            'Click "Start Consultation" to complete the short guided chat. At the end, you will get ready-to-use WhatsApp and Telegram handoff options with your summary already prepared.',
+        },
+      ],
+    },
+    terms: {
+      kicker: 'Terms & Conditions',
+      heading: 'Consultation & Service Terms',
+      lead: 'Clear expectations protect both you and your device throughout every remote session.',
+      sections: [
+        {
+          title: '1. Estimates Are Not Final Offers',
+          body: 'Any cost figure generated by the guided consultation assistant is an initial estimate only. Final pricing is confirmed directly by an HK-Z LAB technician after reviewing your exact device model, software condition, and technical complexity.',
+        },
+        {
+          title: '2. No Guaranteed Outcomes Before Diagnosis',
+          body: 'Software outcomes depend on device compatibility, bootloader policies, firmware availability, and whether underlying hardware is healthy. HK-Z LAB does not promise repair outcomes, compatibility, or final pricing prior to initial inspection.',
+        },
+        {
+          title: '3. Customer Authorization & Data Responsibility',
+          body: 'All remote procedures are executed only with the device owner’s explicit authorization. Certain software procedures may erase internal data; customers are strongly advised to back up important files beforehand whenever possible.',
+        },
+        {
+          title: '4. Warranty & Third-Party App Policies',
+          body: 'Bootloader unlocking, rooting, and custom firmware modifications may affect official manufacturer warranty coverage and trigger detection in banking, streaming, or security applications.',
+        },
+        {
+          title: '5. Privacy & Credentials',
+          body: 'Customers should never provide account passwords, OTP codes, banking PINs, or private security keys inside consultation messages or chat summaries.',
+        },
+        {
+          title: '6. Local-Only Consultation Tool',
+          body: 'The consultation chat runs statically in your browser without external AI APIs, backend storage, or tracking databases. Summaries are shared only when you actively send them through WhatsApp or Telegram.',
+        },
+      ],
+    },
   },
   footer: {
     copyright: 'HK-Z LAB © 2026',
-    subtitle: 'Android Modification & Repair.',
+    subtitle: 'Android Technical Consultation.',
     tagline: 'Modify. Optimize. Restore.',
-    remoteInfo: 'Remote Service — AnyDesk / RustDesk.',
+    remoteInfo: 'Remote Assistance — AnyDesk / RustDesk.',
     navAriaLabel: 'Footer navigation',
     disclaimer:
-      'All services are performed with customer authorization. Service outcomes depend on device compatibility, firmware availability, and device condition.',
-  },
-  floating: {
-    whatsappAria: 'Chat WhatsApp HK-Z LAB',
-    whatsappAriaMobile: 'Chat WhatsApp',
-    whatsappLabel: 'WhatsApp',
-    requestService: 'Request Service',
-    quickWaMessage:
-      'Hello HK-Z LAB! I would like to consult about Android Modification & Repair services.',
+      'Estimates shown during consultation are not final quotes. All remote work requires customer authorization and initial technician review.',
   },
   toast: {
     closeAria: 'Close notification',
-  },
-  message: {
-    greeting: 'Hello HK-Z LAB!',
-    intro: 'I would like to request an Android service.',
-    deviceHeader: '[ DEVICE INFORMATION ]',
-    brand: 'Brand',
-    model: 'Model',
-    codename: 'Codename',
-    androidVersion: 'Android Version',
-    currentRom: 'Current ROM',
-    chipset: 'Chipset',
-    serviceHeader: '[ SERVICE REQUEST ]',
-    noService: '- No services selected yet',
-    conditionHeader: '[ DEVICE CONDITION ]',
-    status: 'Status',
-    homescreen: 'Boot to Homescreen',
-    recovery: 'Enter Recovery',
-    fastboot: 'Enter Fastboot',
-    bootloader: 'Bootloader',
-    rootStatus: 'Root Status',
-    problemHeader: '[ PROBLEM DESCRIPTION ]',
-    sinceWhen: 'Since when',
-    alreadyTried: 'Already tried',
-    additionalDetails: 'Additional details',
-    methodHeader: '[ PREFERRED METHOD ]',
-    customerHeader: '[ CUSTOMER INFORMATION ]',
-    name: 'Name',
-    customerFallback: 'Customer',
-    whatsapp: 'WhatsApp',
-    telegram: 'Telegram',
-    schedule: 'Schedule',
-    notes: 'Notes',
-    photoAttachments: 'Photo Attachments',
-    photoAttachmentsValue: '{{count}} file(s) selected (will send manually in chat)',
-    priceHeader: '[ PRICE ESTIMATION ]',
-    estimatedTotal: 'Estimated Total',
-    priceStatus: 'Price Status',
-    closing:
-      'I would like to consult and proceed with this service through HK-Z LAB.',
-    thanks: 'Thank you!',
   },
 };
