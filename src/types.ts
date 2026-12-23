@@ -23,6 +23,66 @@ export interface ServiceCategory {
   description: string;
 }
 
+export type TriStateAnswer = 'Ya' | 'Tidak' | 'Tidak yakin';
+export type BootloaderStatus = 'Unlocked' | 'Locked' | 'Tidak yakin';
+export type RootStatus = 'Rooted' | 'Not Rooted' | 'Tidak yakin';
+
+export type DeviceCondition =
+  | 'Normal / Need Modification'
+  | 'Bootloop'
+  | 'Stuck Logo'
+  | 'Softbrick'
+  | 'Hardbrick'
+  | 'Stuck Fastboot'
+  | 'Stuck Recovery'
+  | 'Error Flashing'
+  | 'Root Failed'
+  | 'System Error'
+  | 'Other';
+
+export type ServiceMethod =
+  | 'AnyDesk'
+  | 'RustDesk'
+  | 'Remote Assistance'
+  | 'Consultation First';
+
+export interface AttachedPhoto {
+  id: string;
+  name: string;
+  size: number;
+  previewUrl: string;
+}
+
+export interface OrderFormData {
+  // Step 1 — Device Information
+  brand: string;
+  model: string;
+  codename: string;
+  androidVersion: string;
+  currentRom: string;
+  chipset: string;
+  // Step 3 — Problem Description
+  condition: DeviceCondition;
+  issueSummary: string;
+  sinceWhen: string;
+  alreadyTried: string;
+  canEnterHomescreen: TriStateAnswer;
+  canEnterRecovery: TriStateAnswer;
+  canEnterFastboot: TriStateAnswer;
+  bootloaderStatus: BootloaderStatus;
+  rootStatus: RootStatus;
+  detailedDescription: string;
+  // Step 4 — Service Method
+  serviceMethod: ServiceMethod;
+  // Step 5 — Additional Information
+  customerName: string;
+  whatsapp: string;
+  telegram: string;
+  preferredSchedule: string;
+  additionalNotes: string;
+  attachedPhotos: AttachedPhoto[];
+}
+
 export interface PriceCalculationResult {
   selectedServices: ServiceItem[];
   numericTotal: number;
@@ -31,81 +91,4 @@ export interface PriceCalculationResult {
   totalLabel: string;
   statusLabel: string;
   requiresAdminConfirmation: boolean;
-}
-
-export type PageId = 'home' | 'about' | 'info' | 'guide' | 'faq' | 'terms';
-
-export type ConsultationGoalId =
-  | 'repair'
-  | 'root'
-  | 'ubl_flash'
-  | 'custom_rom'
-  | 'optimize'
-  | 'consult';
-
-export type ConditionId =
-  | 'normal'
-  | 'bootloop'
-  | 'stuck_logo'
-  | 'stuck_mode'
-  | 'softbrick'
-  | 'system_error'
-  | 'unknown';
-
-export type RemoteOptionId =
-  | 'anydesk'
-  | 'rustdesk'
-  | 'remote_flexible'
-  | 'consultation_first';
-
-export type ConsultationStepId =
-  | 'goal'
-  | 'name'
-  | 'device'
-  | 'androidVersion'
-  | 'condition'
-  | 'issueDetail'
-  | 'priorActions'
-  | 'remoteMethod'
-  | 'notes'
-  | 'summary';
-
-export interface ConsultationAnswers {
-  goal: ConsultationGoalId | null;
-  goalCustomText: string;
-  name: string;
-  device: string;
-  androidVersion: string;
-  condition: ConditionId | null;
-  conditionCustomText: string;
-  issueDetail: string;
-  priorActions: string;
-  remoteMethod: RemoteOptionId | null;
-  notes: string;
-}
-
-export interface ConsultationRecommendation {
-  internalServiceIds: string[];
-  directionKey:
-    | 'bootloop_recovery'
-    | 'software_recovery'
-    | 'software_troubleshoot'
-    | 'root_magisk'
-    | 'root_kernelsu'
-    | 'module_install'
-    | 'root_general'
-    | 'ubl_assist'
-    | 'stock_flash'
-    | 'custom_recovery'
-    | 'firmware_update'
-    | 'ubl_flash_general'
-    | 'custom_rom_install'
-    | 'custom_rom_update'
-    | 'optimize_debloat'
-    | 'optimize_system'
-    | 'optimize_both'
-    | 'initial_diagnosis';
-  calculation: PriceCalculationResult;
-  estimateIsMinimum: boolean;
-  isFreeDiagnosis: boolean;
 }

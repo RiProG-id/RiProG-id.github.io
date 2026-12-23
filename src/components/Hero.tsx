@@ -4,36 +4,40 @@ import { HERO_IMAGE_PATH } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface HeroProps {
-  onStartConsultation: () => void;
+  onExploreServices: () => void;
+  onRequestService: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onStartConsultation }) => {
+export const Hero: React.FC<HeroProps> = ({
+  onExploreServices,
+  onRequestService,
+}) => {
   const { t } = useLanguage();
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden lab-grid-bg min-h-[calc(100svh-4rem)] flex items-center"
+      className="relative overflow-hidden border-b border-slate-800/60 lab-grid-bg"
     >
       <div
         className="pointer-events-none absolute inset-0 lab-glow-top"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left column: Minimal brand identity & single primary CTA */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-10">
-            <div className="my-auto">
-              <p className="font-mono text-xs tracking-[0.18em] text-[#00D4FF] mb-5">
+          {/* Left column: Brand proposition & primary CTAs */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-8">
+            <div>
+              <p className="font-mono text-xs tracking-[0.18em] text-[#00D4FF] mb-4">
                 {t.hero.kicker}
               </p>
 
               <h1
-                className="font-bold tracking-tight text-white leading-[1.06]"
+                className="font-bold tracking-tight text-white leading-[1.08]"
                 style={{
-                  fontSize: 'clamp(2.35rem, 4.3vw, 3.85rem)',
+                  fontSize: 'clamp(2.25rem, 4.2vw, 3.6rem)',
                   textWrap: 'balance',
                 }}
               >
@@ -44,25 +48,32 @@ export const Hero: React.FC<HeroProps> = ({ onStartConsultation }) => {
                 {t.hero.tagline}
               </p>
 
-              <p className="mt-3.5 max-w-lg text-[15px] sm:text-base leading-relaxed text-slate-400">
+              <p className="mt-3 max-w-xl text-[15px] sm:text-base leading-relaxed text-slate-400">
                 {t.hero.description}
               </p>
 
-              {/* Single primary CTA */}
-              <div className="mt-9">
+              {/* Action buttons */}
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
-                  onClick={onStartConsultation}
-                  className="inline-flex h-12 sm:h-[52px] items-center justify-center gap-2.5 rounded-lg bg-[#2583FF] px-7 text-sm sm:text-[15px] font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#3B93FF] active:scale-[0.98] transition-all"
+                  onClick={onRequestService}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#2583FF] px-6 text-sm font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#3B93FF] active:scale-[0.98] transition-all"
                 >
-                  <span>{t.hero.startCta}</span>
+                  {t.hero.requestCta}
                   <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onExploreServices}
+                  className="inline-flex h-12 items-center justify-center rounded-lg border border-slate-700/90 bg-[#111827]/70 px-6 text-sm font-semibold text-slate-100 whitespace-nowrap shrink-0 cursor-pointer hover:border-[#2583FF]/60 hover:bg-[#111827] transition-all"
+                >
+                  {t.hero.exploreCta}
                 </button>
               </div>
             </div>
 
-            {/* Quiet unboxed metadata line */}
-            <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-[13px] text-slate-400">
+            {/* Clean unboxed metadata strip (no pills, no pulsing dots) */}
+            <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-[13px] text-slate-300">
               <span>{t.hero.meta1}</span>
               <span className="text-slate-600" aria-hidden="true">
                 ·
@@ -77,7 +88,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartConsultation }) => {
 
           {/* Right column: Hardware laboratory photograph */}
           <div className="lg:col-span-6 flex">
-            <div className="relative w-full overflow-hidden rounded-2xl border border-slate-800/80 bg-[#111827] min-h-[260px] sm:min-h-[340px] lg:min-h-[440px]">
+            <div className="relative w-full overflow-hidden rounded-2xl border border-slate-800/80 bg-[#111827] min-h-[280px] sm:min-h-[340px] lg:min-h-full">
               {!imageFailed ? (
                 <img
                   src={HERO_IMAGE_PATH}
@@ -95,6 +106,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartConsultation }) => {
                 </div>
               )}
 
+              {/* Subtle bottom scrim with quiet technical caption */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080B12]/90 via-[#080B12]/45 to-transparent p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
                   <span className="font-mono text-[#00D4FF]">
