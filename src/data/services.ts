@@ -1,4 +1,4 @@
-import { DeviceCondition, ServiceCategory, ServiceItem, ServiceMethod } from '../types';
+import { ServiceCategory, ServiceItem } from '../types';
 import heroLabImage from '../assets/images/hkz_hero_lab_1797946691306.jpg';
 import remoteBenchImage from '../assets/images/hkz_remote_bench_1797946694514.jpg';
 
@@ -15,69 +15,10 @@ export const CONTACT = {
 export const HERO_IMAGE_PATH = heroLabImage;
 export const BENCH_IMAGE_PATH = remoteBenchImage;
 
-export const DEVICE_BRANDS: string[] = [
-  'Xiaomi',
-  'Redmi',
-  'POCO',
-  'Samsung',
-  'Realme',
-  'OPPO',
-  'Vivo',
-  'OnePlus',
-  'Google Pixel',
-  'ASUS',
-  'Infinix',
-  'Tecno',
-  'Motorola',
-  'Others',
-];
-
-export const DEVICE_CONDITIONS: DeviceCondition[] = [
-  'Normal / Need Modification',
-  'Bootloop',
-  'Stuck Logo',
-  'Softbrick',
-  'Hardbrick',
-  'Stuck Fastboot',
-  'Stuck Recovery',
-  'Error Flashing',
-  'Root Failed',
-  'System Error',
-  'Other',
-];
-
-export const SERVICE_METHODS: {
-  id: ServiceMethod;
-  title: string;
-  description: string;
-  note: string;
-}[] = [
-  {
-    id: 'AnyDesk',
-    title: 'AnyDesk',
-    description: 'Sesi remote langsung melalui PC atau laptop menggunakan aplikasi AnyDesk.',
-    note: 'Direkomendasikan untuk flashing, UBL, dan root.',
-  },
-  {
-    id: 'RustDesk',
-    title: 'RustDesk',
-    description: 'Alternatif remote open-source yang ringan dengan koneksi stabil dan terenkripsi.',
-    note: 'Ideal bagi pengguna yang lebih memilih RustDesk.',
-  },
-  {
-    id: 'Remote Assistance',
-    title: 'Remote Assistance',
-    description: 'Pendampingan langkah demi langkah secara remote untuk proses teknis tertentu.',
-    note: 'Platform remote ditentukan bersama admin.',
-  },
-  {
-    id: 'Consultation First',
-    title: 'Consultation First',
-    description: 'Konsultasi awal terlebih dahulu sebelum menentukan metode pengerjaan terbaik.',
-    note: 'Cocok jika masih ragu dengan kondisi perangkat.',
-  },
-];
-
+/**
+ * Internal hidden service catalog — used solely by the local consultation
+ * engine to compute transparent cost estimates (never rendered as a storefront).
+ */
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     id: 'root-modification',
@@ -247,131 +188,5 @@ export const SERVICES: ServiceItem[] = [
     price: 65000,
     priceType: 'starting',
     priceLabel: 'Mulai Rp65.000',
-  },
-];
-
-export const WHY_CHOOSE_ITEMS = [
-  {
-    number: '01',
-    title: 'Professional Service',
-    description:
-      'Pengerjaan Android modification dengan pendekatan teknis dan terstruktur.',
-  },
-  {
-    number: '02',
-    title: 'Remote Assistance',
-    description:
-      'Layanan praktis menggunakan AnyDesk dan RustDesk tanpa perlu mengirim perangkat.',
-  },
-  {
-    number: '03',
-    title: 'Free Initial Diagnosis',
-    description:
-      'Konsultasi dan diagnosis awal gratis sebelum Anda memutuskan pengerjaan.',
-  },
-  {
-    number: '04',
-    title: 'Transparent Pricing',
-    description:
-      'Estimasi harga jelas sebelum pengerjaan dimulai dan dikonfirmasi admin.',
-  },
-  {
-    number: '05',
-    title: 'Technical Support',
-    description:
-      'Bantuan untuk kebutuhan modifikasi dan pemulihan software Android.',
-  },
-];
-
-export const WORKING_PROCESS_STEPS = [
-  {
-    step: 1,
-    number: '01',
-    title: 'Submit Request',
-    description: 'Pelanggan mengisi informasi perangkat, layanan yang dibutuhkan, dan kendala.',
-    detail: 'Data terstruktur membantu mempercepat proses pengecekan kompatibilitas perangkat.',
-  },
-  {
-    step: 2,
-    number: '02',
-    title: 'Initial Diagnosis',
-    description: 'Admin melakukan pemeriksaan awal terhadap kondisi software dan bootloader.',
-    detail: 'Tahap ini gratis untuk memastikan tindakan teknis yang paling aman dan sesuai.',
-  },
-  {
-    step: 3,
-    number: '03',
-    title: 'Price Confirmation',
-    description: 'Estimasi dan biaya final dikonfirmasi secara transparan sebelum pengerjaan.',
-    detail: 'Tidak ada biaya tersembunyi. Pengerjaan dimulai setelah kedua pihak setuju.',
-  },
-  {
-    step: 4,
-    number: '04',
-    title: 'Remote Connection',
-    description: 'Pelanggan terhubung menggunakan AnyDesk atau RustDesk melalui PC / laptop.',
-    detail: 'Pastikan koneksi internet stabil dan kabel data dalam kondisi baik.',
-  },
-  {
-    step: 5,
-    number: '05',
-    title: 'Service Execution',
-    description: 'Proses modifikasi, flashing, atau perbaikan software dilakukan secara bertahap.',
-    detail: 'Anda dapat memantau seluruh proses secara langsung dari layar perangkat Anda.',
-  },
-  {
-    step: 6,
-    number: '06',
-    title: 'Final Verification',
-    description: 'Pemeriksaan hasil akhir, kestabilan booting, dan konfirmasi kepada pelanggan.',
-    detail: 'Sesi selesai setelah fungsi utama dan modifikasi yang diminta terverifikasi.',
-  },
-];
-
-export const FAQ_ITEMS = [
-  {
-    question: 'Apakah layanan dilakukan secara remote?',
-    answer:
-      'Ya. Seluruh layanan HK-Z LAB dilakukan secara remote melalui AnyDesk atau RustDesk dengan pendampingan langsung selama sesi berlangsung. Anda tidak perlu mengirim perangkat fisik.',
-  },
-  {
-    question: 'Apakah harus menggunakan PC atau laptop?',
-    answer:
-      'Untuk layanan flashing, unlock bootloader, pemasangan custom recovery, root, dan pemulihan bootloop umumnya wajib menggunakan PC atau laptop Windows beserta kabel USB data yang stabil. Untuk konsultasi awal saja cukup menggunakan smartphone.',
-  },
-  {
-    question: 'Apakah semua tipe Android didukung?',
-    answer:
-      'Tidak semua model dan chipset memiliki dukungan bootloader unlock, recovery, atau firmware yang sama. Kompatibilitas perangkat Anda akan diperiksa terlebih dahulu saat diagnosis awal sebelum pengerjaan disetujui.',
-  },
-  {
-    question: 'Apakah Root dapat menyebabkan kehilangan garansi?',
-    answer:
-      'Pada umumnya proses Unlock Bootloader dan Root dapat memengaruhi kebijakan garansi resmi pabrikan. Selain itu, beberapa aplikasi perbankan atau layanan keamanan dapat mendeteksi modifikasi sistem. Kami akan menjelaskan risikonya terlebih dahulu sebelum eksekusi.',
-  },
-  {
-    question: 'Apakah data akan terhapus saat flashing?',
-    answer:
-      'Unlock Bootloader, instalasi Custom ROM (clean flash), dan sebagian proses flashing Stock ROM dapat menghapus seluruh data internal perangkat. Kami sangat menyarankan melakukan backup data penting terlebih dahulu jika perangkat masih dapat diakses.',
-  },
-  {
-    question: 'Apakah tersedia konsultasi gratis?',
-    answer:
-      'Ya. Initial Diagnosis dan konsultasi awal gratis tanpa kewajiban memesan layanan. Silakan kirimkan informasi merek, model, versi Android, dan kendala yang dialami.',
-  },
-  {
-    question: 'Bagaimana jika perangkat mengalami bootloop?',
-    answer:
-      'Lampirkan informasi kapan bootloop mulai terjadi, apa yang terakhir diubah (misalnya update atau modul tertentu), serta apakah perangkat masih dapat masuk ke Recovery atau Fastboot mode. Selama bukan kerusakan hardware, pemulihan software umumnya dapat diupayakan.',
-  },
-  {
-    question: 'Berapa lama proses pengerjaan?',
-    answer:
-      'Durasi sangat bergantung pada jenis layanan, kecepatan internet untuk pengunduhan file firmware, serta kondisi perangkat. Pengerjaan ringan seperti root atau debloat biasanya jauh lebih singkat dibanding instalasi ulang firmware berukuran besar atau penanganan softbrick.',
-  },
-  {
-    question: 'Apakah harga sudah termasuk semua kebutuhan?',
-    answer:
-      'Harga pada katalog merupakan biaya jasa per layanan individual. Untuk layanan berlabel "Mulai" seperti Fix Bootloop, Software Troubleshooting, atau Software Recovery, harga final akan dikonfirmasi oleh admin sebelum sesi dimulai sesuai kondisi perangkat.',
   },
 ];
