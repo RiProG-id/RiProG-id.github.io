@@ -35,8 +35,6 @@ jobs:
           fi
 
       - name: Type-check and build static site
-        env:
-          NODE_ENV: production
         run: |
           npm run lint
           npm run build
